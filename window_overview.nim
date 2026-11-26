@@ -5,7 +5,7 @@ const
   OverviewLimit = 30
   OverviewGap = 10.cint
   OverviewBorder = 2.cint
-  OverviewDuration = 170.0
+  OverviewDuration = 100.0 # Milliseconds.
   OverviewScrim = [0.018.cfloat, 0.024, 0.035, 0.93]
   OverviewCardColor = [0.045.cfloat, 0.052, 0.070, 1.0]
   OverviewFrameColor = [0.42.cfloat, 0.46, 0.53, 1.0]
@@ -211,9 +211,10 @@ proc drawOverviewCard(entry: var OverviewEntry): bool =
     snapshotOverview(source, tile, scale, -source.x, -source.y,
       OverviewBorder + (innerWidth - cint(round(width.float64 * scale))) div 2,
       OverviewBorder + TitlebarHeight + (previewHeight - cint(round(height.float64 * scale))) div 2)
-  for side in entry.outline.mitems:
-    side = overviewRect(overviewFrames, wlr_box(width: 1, height: 1), OverviewFrameColor)
-    if side == nil: return false
+  if overviewFrames != nil:
+    for side in entry.outline.mitems:
+      side = overviewRect(overviewFrames, wlr_box(width: 1, height: 1), OverviewFrameColor)
+      if side == nil: return false
   true
 
 proc closeWindowOverview() =
@@ -355,21 +356,23 @@ proc toggleWindowOverview(arg: ptr Arg) {.cdecl.} =
       if total == 0: "No windows" else: $(total - count) & " more windows")
   if count > 0:
     overviewCards = wlr_scene_tree_create(overviewRoot)
-    overviewFrames = wlr_scene_tree_create(overviewRoot)
-    if overviewCards == nil or overviewFrames == nil:
+    if activeConfig.windowAnimations:
+      overviewFrames = wlr_scene_tree_create(overviewRoot)
+    if overviewCards == nil or (activeConfig.windowAnimations and overviewFrames == nil):
       closeWindowOverview()
       return
-    wlr_scene_node_set_enabled(addr overviewCards.node, false)
+    wlr_scene_node_set_enabled(addr overviewCards.node, overviewFrames == nil)
     for i in 0 ..< count:
       if not drawOverviewCard(overviewEntries[i]):
         closeWindowOverview()
         return
-      drawOverviewFrame(overviewEntries[i], 0)
+      if overviewFrames != nil: drawOverviewFrame(overviewEntries[i], 0)
     highlightOverview(selected)
-    overviewStart = overviewNow()
-    overviewTimer = wl_event_loop_add_timer(event_loop, animateOverview, nil)
-    if overviewTimer == nil or wl_event_source_timer_update(overviewTimer, 16) != 0:
-      settleOverview()
+    if overviewFrames != nil:
+      overviewStart = overviewNow()
+      overviewTimer = wl_event_loop_add_timer(event_loop, animateOverview, nil)
+      if overviewTimer == nil or wl_event_source_timer_update(overviewTimer, 16) != 0:
+        settleOverview()
   wlr_seat_pointer_notify_clear_focus(seat)
   cursorconstrain(nil)
   wlr_cursor_set_xcursor(cursor, cursor_mgr, "default")

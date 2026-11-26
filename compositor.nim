@@ -89,6 +89,8 @@ proc clientSceneLayer(c: ptr Client): ptr wlr_scene_tree =
 proc applygeom*(c: ptr Client) {.cdecl.} =
   var clip: wlr_box
   wlr_scene_node_reparent(addr(c.scene.node), clientSceneLayer(c))
+  if c.zoneMoveStart != 0: return
+  destroyZoneFrameSnapshot(c)
   c.current = c.geom
   if c.snapshot != nil:
     wlr_scene_node_destroy(c.snapshot)
@@ -98,6 +100,7 @@ proc applygeom*(c: ptr Client) {.cdecl.} =
   let top = client_top_inset(c)
   wlr_scene_node_set_position(addr(c.scene_surface.node), cint(c.bw), top)
   if c.xdgPopups != nil:
+    wlr_scene_node_set_enabled(addr c.xdgPopups.node, true)
     wlr_scene_node_set_position(addr(c.xdgPopups.node), cint(c.bw), top)
   wlr_scene_rect_set_size(c.border[0], c.geom.width, cint(c.bw))
   wlr_scene_node_set_enabled(addr(c.border[0].node), c.bw != 0 and client_title_height(c) == 0)
@@ -548,10 +551,16 @@ proc handleXdgSurfaceCommit*(listener: ptr wl_listener; data: pointer) {.cdecl.}
       client_set_tiled(c, uint32(WLR_EDGE_TOP or WLR_EDGE_BOTTOM or
           WLR_EDGE_LEFT or WLR_EDGE_RIGHT))
     return
-  if c.late_serial != 0 and c.surface.xdg.current.configure_serial >= c.late_serial:
+  # An XDG client can acknowledge a configure without attaching a new
+  # buffer. Keep the animated snapshot until the redraw is committed.
+  const SurfaceCommitBuffer = 1'u32 shl 0 # WLR_SURFACE_STATE_BUFFER
+  let redraw = c.zoneMoveStart == 0 or
+    (client_surface(c).current.committed and SurfaceCommitBuffer) != 0
+  if redraw and c.late_serial != 0 and c.surface.xdg.current.configure_serial >= c.late_serial:
     c.late_serial = 0
+    if c.zoneMoveLanded and c.zoneMoveStart != 0: transactionschedule()
     discard wl_event_loop_add_idle(event_loop, refocuspointer, nil)
-  transactioncommit(c, cint(c.resize_serial != 0 and
+  transactioncommit(c, cint(redraw and c.resize_serial != 0 and
       c.surface.xdg.current.configure_serial >= c.resize_serial))
   resize(c, c.geom, cint(client_places_manually(c) and c.isfullscreen == 0))
 
@@ -588,6 +597,7 @@ proc commitpopup*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
           wlr_xdg_popup_destroy(popup)
           return
         wlr_scene_node_set_position(addr(c.xdgPopups.node), contentX, contentY)
+        if c.zoneMoveStart != 0: wlr_scene_node_set_enabled(addr c.xdgPopups.node, false)
       parentTree = c.xdgPopups
     dec(box.x, c.scene.node.x + contentX - c.surface.xdg.geometry.x)
     dec(box.y, c.scene.node.y + contentY - c.surface.xdg.geometry.y)
@@ -1677,6 +1687,11 @@ proc moveresize*(arg: ptr Arg) {.cdecl.} =
   xytonode(cursor.x, cursor.y, nil, addr(grabc), nil, nil, nil)
   if grabc == nil or client_is_unmanaged(grabc) != 0 or grabc.isfullscreen != 0:
     return
+  if grabc.zoneMoveStart != 0:
+    stopZoneAnimation(grabc)
+    grabc.geom.x = grabc.current.x
+    grabc.geom.y = grabc.current.y
+    applygeom(grabc)
   if grabc.ismaximized:
     let moving = grabc
     setWindowMaximized(moving, false)
@@ -1864,6 +1879,12 @@ proc refocuspointer*(data: pointer) {.cdecl.} =
 proc rendermon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   var m: ptr Monitor
   m = wl_container_of(listener, m, frame)
+  animateZoneMoves(m)
+  # Request another frame after this commit, even if rounding left the scene
+  # unchanged. The animation clock must not depend on scene damage.
+  defer:
+    if m.zoneMoves != 0 and m.wlr_output.enabled:
+      wlr_output_schedule_frame(m.wlr_output)
   if pendingLock() != nil and m.lockFrame == LockFrameNeeded:
     # Arm before committing: some backends report presentation synchronously.
     var state: wlr_output_state
@@ -1907,23 +1928,33 @@ proc requestmonstate*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   dec outputLayoutUpdates
   updatemons(nil, nil)
 
-proc resize*(c: ptr Client; geo: wlr_box; interact: cint) {.cdecl.} =
+proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool) =
   var bbox: ptr wlr_box
   var serial: uint32
   if c.mon == nil or not client_surface(c).mapped:
     return
   bbox = if interact != 0 and c.mon != addr(parkingMonitor): addr(sgeom) else: addr(c.mon.w)
-  discard client_set_bounds(c, max(0, geo.width - 2 * cint(c.bw)),
-    max(0, geo.height - client_frame_height(c)))
+  let previous = c.geom
   c.geom = geo
   applybounds(c, bbox)
   if interact != 0 and c == grabc and cursor_mode == CurResize:
     c.geom.x = if grabResizeLeft: grabcx - c.geom.width else: grabcx
     c.geom.y = if grabResizeTop: grabcy - c.geom.height else: grabcy
+  if c.zoneMoveStart != 0 and c != grabc and previous == c.geom and
+      not c.ismaximized and c.isfullscreen == 0:
+    return
+  if not animateZone or not startZoneAnimation(c):
+    stopZoneAnimation(c)
+  discard client_set_bounds(c, max(0, geo.width - 2 * cint(c.bw)),
+    max(0, geo.height - client_frame_height(c)))
   serial = client_set_size(c, uint32(c.geom.width - 2 * cint(c.bw)),
       uint32(c.geom.height - client_frame_height(c)))
   if serial != 0:
     c.resize_serial = serial
+  if c.zoneMoveStart != 0:
+    if c.resize_serial != 0: client_send_frame_done(c)
+    transactionschedule()
+    return
   if interact != 0 or
       (c.resize_serial == 0 and wlr_box_equal(addr(c.geom), addr(c.current))):
     let movedStackMember = interact != 0 and not wlr_box_equal(addr c.current, addr c.geom)
@@ -1938,6 +1969,9 @@ proc resize*(c: ptr Client; geo: wlr_box; interact: cint) {.cdecl.} =
         wlr_scene_node_set_enabled(addr(c.scene_surface.node), false)
     client_send_frame_done(c)
   transactionschedule()
+
+proc resize*(c: ptr Client; geo: wlr_box; interact: cint) {.cdecl.} =
+  resizeClient(c, geo, interact, false)
 
 proc run*(startup_cmd: cstring) {.cdecl.} =
   let socket: cstring = wl_display_add_socket_auto(dpy)
@@ -2034,6 +2068,7 @@ proc setmon*(c: ptr Client; m: ptr Monitor; newtags: uint32) {.cdecl.} =
   var oldmon: ptr Monitor = c.mon
   if oldmon == m:
     return
+  stopZoneAnimation(c)
   forgetOutputPlacement(c)
   if oldmon != nil and m != nil:
     c.maximizeRestore.x += m.w.x - oldmon.w.x
@@ -2366,6 +2401,11 @@ proc transactionapply*() {.cdecl.} =
       wlr_scene_node_set_enabled(addr(c.scene.node), VISIBLEON(c, c.mon) and
         (fullscreen == nil or fullscreen.isfullscreen == 0 or top == fullscreen or
           (top != nil and client_get_parent(top) == fullscreen)))
+    if c.zoneMoveStart != 0 and
+        (not activeConfig.windowAnimations or locked != 0 or
+          not c.mon.wlr_output.enabled or not c.scene.node.enabled or
+          (c.zoneMoveLanded and zoneRedrawReady(c))):
+      stopZoneAnimation(c)
     if c.scene.node.parent != clientSceneLayer(c): layersChanged = true
     applygeom(c)
     c = wl_list_next_link(c)
@@ -2444,6 +2484,8 @@ proc unmapnotify*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   c = wl_container_of(listener, c, unmap)
   if cyclePreview == c: cyclePreview = nil
   if overviewHasClient(c): closeWindowOverview()
+  stopZoneAnimation(c)
+  destroyZoneFrameSnapshot(c)
   var
     ghost: ptr wlr_scene_node
     slot: ptr ptr wlr_scene_node
@@ -2757,9 +2799,12 @@ when defined(XWAYLAND):
     var c: ptr Client
     c = wl_container_of(listener, c, commit)
     var surface: ptr wlr_surface = client_surface(c)
-    transactioncommit(c, cint(surface.current.width ==
-        c.geom.width - 2 * cint(c.bw) and
-        surface.current.height == c.geom.height - client_frame_height(c)))
+    let ready = surface.current.width == c.geom.width - 2 * cint(c.bw) and
+      surface.current.height == c.geom.height - client_frame_height(c)
+    if ready and c.late_serial != 0:
+      c.late_serial = 0
+      if c.zoneMoveStart != 0 and c.zoneMoveLanded: transactionschedule()
+    transactioncommit(c, cint(ready))
 
   proc configurex11*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
     var c: ptr Client

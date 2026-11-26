@@ -11,6 +11,26 @@ var attempts = 0
 var timer: ptr wl_event_source
 let runtimeDir = headlessRuntime("nimzo-zones-", 2)
 var droppedGeometry: wlr_box
+var animationOrigin: wlr_box
+var sawZoneSlide, sawZoneFrame: bool
+var zoneConfigure: wl_listener
+var lastZoneSize: array[2, cint]
+var zoneSizeChanges: int
+var movingSnapshot: ptr wlr_scene_node
+var movingBuffer: ptr wlr_scene_buffer
+var originalBufferWidth: cint
+var zoneOutputCommit: wl_listener
+var zoneSlideFrames: int
+var lastSlideX: cint
+var pausedZoneClient: pid_t
+
+proc wl_client_get_credentials(client: ptr wl_client; pid: ptr pid_t;
+    uid, gid: ptr cuint) {.cdecl, importc.}
+
+proc resumeZoneClient() =
+  if pausedZoneClient > 0:
+    discard execShellCmd("kill -CONT " & $pausedZoneClient)
+    pausedZoneClient = 0
 let configPathForTest = runtimeDir / "config"
 let baseText = """
 layout zones
@@ -50,6 +70,34 @@ exec "$NIMZO_ZONE_CLIENT" hint-fixed fixed
 """
 writeFile(configPathForTest, baseText)
 
+proc observeZoneSize(listener: ptr wl_listener; data: pointer) {.cdecl.} =
+  let top = app("alpha").surface.xdg.toplevel
+  let size = [cint(top.scheduled.width), cint(top.scheduled.height)]
+  if size != lastZoneSize:
+    lastZoneSize = size
+    inc zoneSizeChanges
+
+proc snapshotBuffer(node: ptr wlr_scene_node): ptr wlr_scene_buffer =
+  case node.type_field
+  of WLR_SCENE_NODE_BUFFER:
+    return wlr_scene_buffer_from_node(node)
+  of WLR_SCENE_NODE_TREE:
+    let children = addr wlr_scene_tree_from_node(node).children
+    var child = wl_list_first_link(children, cast[ptr wlr_scene_node](nil))
+    while wl_list_more_link(child, children):
+      result = snapshotBuffer(child)
+      if result != nil: return
+      child = wl_list_next_link(child)
+  of WLR_SCENE_NODE_RECT: discard
+
+proc observeZoneFrame(listener: ptr wl_listener; data: pointer) {.cdecl.} =
+  let c = app("alpha")
+  if c.zoneMoveStart == 0 or c.scene.node.x == c.geom.x or c.scene.node.x == lastSlideX:
+    return
+  doAssert c.scene.node.x < lastSlideX
+  lastSlideX = c.scene.node.x
+  inc zoneSlideFrames
+
 proc monitor(name: string): ptr Monitor =
   var m: ptr Monitor
   m = wl_list_first_link(addr mons, m)
@@ -62,7 +110,7 @@ proc ready(count: int): bool =
   var c: ptr Client
   c = wl_list_first_link(addr clients, c)
   while wl_list_more_link(c, addr clients):
-    if c.resize_serial != 0: return false
+    if c.resize_serial != 0 or c.zoneMoveStart != 0: return false
     c = wl_list_next_link(c)
   true
 
@@ -121,7 +169,7 @@ proc checkStage(): bool =
   let c = app("gamma")
   let fixed = app("rule-fixed")
   let hinted = app("hint-fixed")
-  if not ready(if stage >= 4: 4 else: 5): return false
+  if stage != 28 and not ready(if stage >= 4: 4 else: 5): return false
   doAssert first != nil and second != nil and a != nil and b != nil
   case stage
   of 0:
@@ -539,9 +587,69 @@ proc checkStage(): bool =
     doAssert $clientZoneName(b) == "R" and b.tags == 2
     doAssert $clientZoneName(hinted) == "R" and hinted.isminimized
     doAssert fixed.mon == second and $clientZoneName(fixed) == "L"
+  of 26:
+    focus(a)
+    setfloating(a, 1)
+    resize(a, wlr_box(x: 520, y: 100, width: 500, height: 180), 0)
+  of 27:
+    animationOrigin = a.current
+    let top = a.surface.xdg.toplevel
+    lastZoneSize = [cint(top.scheduled.width), cint(top.scheduled.height)]
+    LISTEN(addr a.surface.xdg.events.configure, addr zoneConfigure, observeZoneSize)
+    lastSlideX = animationOrigin.x
+    LISTEN(addr first.wlr_output.events.commit, addr zoneOutputCommit, observeZoneFrame)
+    var left = Arg(i: cint(zoneIndex(activeConfig.zones, "L")))
+    wl_client_get_credentials(wl_resource_get_client(top.resource), addr pausedZoneClient, nil, nil)
+    doAssert pausedZoneClient > 0 and execShellCmd("kill -STOP " & $pausedZoneClient) == 0
+    moveToZone(addr left)
+    doAssert a.current == animationOrigin and a.geom.x < animationOrigin.x
+    doAssert a.geom.width < animationOrigin.width and a.geom.height > animationOrigin.height
+    doAssert top.scheduled.width == a.geom.width - 2 * cint(a.bw)
+    doAssert top.scheduled.height == a.geom.height - client_frame_height(a)
+    movingSnapshot = a.snapshot
+    doAssert movingSnapshot != nil and not a.scene_surface.node.enabled
+    movingBuffer = snapshotBuffer(movingSnapshot)
+    doAssert movingBuffer != nil
+    originalBufferWidth = movingBuffer.dst_width
+    if originalBufferWidth == 0: originalBufferWidth = movingBuffer.buffer.width
+  of 28:
+    if a.zoneMoveStart != 0:
+      doAssert zoneSizeChanges <= 1
+      doAssert a.snapshot == movingSnapshot and not a.scene_surface.node.enabled
+      if a.scene.node.x < animationOrigin.x and a.scene.node.x > a.geom.x:
+        sawZoneSlide = true
+        if a.current.width < animationOrigin.width and a.current.width > a.geom.width:
+          doAssert movingBuffer.dst_width < originalBufferWidth
+          doAssert a.current.height > animationOrigin.height and a.current.height < a.geom.height
+          sawZoneFrame = true
+      if a.zoneMoveLanded and pausedZoneClient > 0:
+        doAssert a.current == a.geom
+        doAssert a.mon.zoneMoves == 0
+        doAssert zoneSizeChanges == 1
+        resumeZoneClient()
+      return false
+  of 29:
+    doAssert sawZoneSlide and sawZoneFrame and zoneSizeChanges == 1
+    doAssert zoneSlideFrames >= 3, "expected multiple distinct positions in output commits"
+    doAssert a.current == a.geom and a.zoneFrameSnapshot == nil
+    doAssert a.snapshot == nil and a.scene_surface.node.enabled
+    wl_list_remove(addr zoneConfigure.link)
+    wl_list_remove(addr zoneOutputCommit.link)
+    writeFile(configPathForTest, readFile(configPathForTest) & "\nwindow_animations off\n")
+    reloadconfig(nil)
+    doAssert not activeConfig.windowAnimations
+    var right = Arg(i: cint(zoneIndex(activeConfig.zones, "R")))
+    moveToZone(addr right)
+    doAssert $clientZoneName(a) == "R" and a.zoneMoveStart == 0
+  of 30:
+    doAssert a.scene.node.x == a.geom.x and a.current == a.geom
+    toggleWindowOverview(nil)
+    doAssert overviewRoot != nil and overviewCards.node.enabled and overviewTimer == nil
+    overviewKey(XKB_KEY_Escape, 0)
+    doAssert overviewRoot == nil and focused_client == a
     finishTestKeyboard()
     wl_display_terminate(dpy)
-    echo "PASS: zone drops, zone swap, focus last, always-on-top, snapping, and workspace scroll"
+    echo "PASS: zone animation, zone drops, zone swap, focus, snapping, and workspace scroll"
   else: discard
   true
 
@@ -550,8 +658,9 @@ proc tick(data: pointer): cint {.cdecl.} =
     inc attempts
     if attempts > 120: raise newException(ValueError, "zone clients did not reach the expected state at stage " & $stage)
     if checkStage(): inc stage
-    if stage <= 25: discard wl_event_source_timer_update(timer, 50)
+    if stage <= 30: discard wl_event_source_timer_update(timer, if stage == 28: 4 else: 50)
   except Exception as error:
+    resumeZoneClient()
     discard fprintf(stderr, "FAIL: %s\n", error.msg.cstring)
     exit(1)
   0

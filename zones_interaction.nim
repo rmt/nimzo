@@ -156,7 +156,7 @@ proc finishPointerInteraction() =
       if manual:
         if index != zoneClientIndex(c): recordClientZone(c, index)
       else:
-        assignClientZone(c, index)
+        placeClientInZone(c, index, true)
     focusclient(c, nil, 1)
   wlr_seat_pointer_clear_focus(seat)
   motionnotify(0, nil, 0, 0, 0, 0)

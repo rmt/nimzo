@@ -15,6 +15,12 @@
 * Add the configurable `window_overview` action. It animates window frames
   into a snapshot picker for up to 30 windows on the selected workspace
   and output. Select a minimized window to restore it.
+* Shorten the window overview opening animation from 170 ms to 100 ms.
+* Move and resize zone snapshots together over 75 to 120 ms. Send one
+  final-size resize request before the animation. Keep the scaled snapshot
+  until the window reaches its destination and the client commits its redraw.
+* Add `window_animations off` to disable zone and overview animations.
+  Animations are on by default. Changes take effect on reload.
 
 ## nimzo 0.9.3
 

@@ -13,6 +13,7 @@ proc titlebarStackInset(c: ptr Client): cint =
 proc updateTitlebar(c: ptr Client; force: bool) =
   if c == nil or c.scene == nil or client_is_unmanaged(c) != 0 or
       client_surface(c) == nil or not client_surface(c).mapped: return
+  if c.zoneMoveStart != 0: return
   if not client_wants_titlebar(c):
     if c.titlebar != nil:
       wlr_scene_node_destroy(addr c.titlebar.node)

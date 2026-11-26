@@ -80,28 +80,34 @@ proc centerInArea(c: ptr Client; area: ZoneBox): ZoneBox {.inline.} =
     return
   ZoneBox(x: x.int32, y: y.int32, width: width.int32, height: height.int32)
 
-proc resizeZoneClient(c: ptr Client; placement: ZoneBox) {.inline.} =
+proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool)
+
+proc resizeZoneClient(c: ptr Client; placement: ZoneBox; animate = false) {.inline.} =
   if c == nil or not zoneBoxValid(placement) or c.mon == nil or
       client_surface(c) == nil or not client_surface(c).mapped or
       c.isfullscreen != 0:
     return
-  resize(c, wlrBoxFromZone(placement), 0)
+  resizeClient(c, wlrBoxFromZone(placement), 0, animate)
 
 proc recordClientZone(c: ptr Client; index: int) =
   forgetOutputPlacement(c)
   setClientZoneName(c, activeConfig.zones[index])
   c.zoneInitialized = true
 
-proc assignClientZone*(c: ptr Client; index: int) =
+proc placeClientInZone(c: ptr Client; index: int; animate: bool) =
   if c == nil or c.mon == nil or c.alwaysOnTop or index < 0 or index >= activeConfig.zones.len:
     return
+  let moving = animate and (index != zoneClientIndex(c) or c.isfloating != 0)
   recordClientZone(c, index)
   # An explicit zone command or a normal drop restores automatic placement.
   c.isfloating = 0
   if c.isfullscreen == 0:
     let placement = zonePlacementFor(c, index, c.mon)
-    resizeZoneClient(c, placement)
+    resizeZoneClient(c, placement, moving)
   arrange(c.mon)
+
+proc assignClientZone*(c: ptr Client; index: int) =
+  placeClientInZone(c, index, false)
 
 proc initializeZoneClient*(c: ptr Client) =
   if c == nil or c.zoneInitialized or c.mon == nil or
@@ -182,7 +188,7 @@ proc moveToZone*(arg: ptr Arg) {.cdecl.} =
   let c = focusedWindowForCommand()
   if c == nil or c.isfullscreen != 0 or arg == nil or arg.i < 0 or int(arg.i) >= activeConfig.zones.len:
     return
-  assignClientZone(c, int(arg.i))
+  placeClientInZone(c, int(arg.i), true)
 
 proc setClientFixedSize(c: ptr Client; value: cint) =
   if c == nil: return
@@ -234,7 +240,9 @@ proc swapZones(target: int; focusSource: bool) =
             int64(low(cint)), int64(high(cint))))
           frame.y = cint(clamp(int64(frame.y) + (if outgoing: dy else: -dy),
             int64(low(cint)), int64(high(cint))))
-          resize(c, frame, 0)
+          resizeClient(c, frame, 0, true)
+        else:
+          resizeZoneClient(c, zonePlacementFor(c, zoneClientIndex(c), m), true)
     c = wl_list_next_flink(c)
   arrange(m)
   focusclient(if focusSource and incoming != nil: incoming else: current, nil, 1)

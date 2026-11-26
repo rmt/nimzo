@@ -31,6 +31,7 @@ type
     asleep*: cint
     ipcId*: int64
     unavailable: bool
+    zoneMoves: int
 
   INNER_C_UNION_dwl_2* {.bycopy, union.} = object
     xdg*: ptr wlr_xdg_surface
@@ -78,6 +79,12 @@ type
     prev*: wlr_box
     current*: wlr_box
     snapshot*: ptr wlr_scene_node
+    zoneMoveStart: float64
+    zoneMoveOrigin: wlr_box
+    zoneMoveMs: float64
+    zoneMoveLanded: bool
+    zoneFrameSnapshot: ptr wlr_scene_tree
+    zoneSnapshotParts: wl_array
     resize_serial*: uint32
     late_serial*: uint32
     bounds*: wlr_box

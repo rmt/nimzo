@@ -16,6 +16,7 @@ include input_method_relay
 include output_rules
 include wayland_access
 include runtime_apply
+include zone_animation
 include zones_runtime
 include zones_interaction
 include output_recovery
