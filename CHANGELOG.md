@@ -34,6 +34,8 @@
 * Add reloadable window border width. The default is two logical pixels.
 * Draw the straight sides of rounded window borders separately from the
   corner mask so they use normal output clipping at screen edges.
+* Add configurable inner and outer zone margins. The default leaves a
+  2-logical-pixel gap between adjacent zones and no gap at usable output edges.
 
 ## nimzo 0.9.3
 

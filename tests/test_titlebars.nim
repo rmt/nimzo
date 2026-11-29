@@ -27,6 +27,7 @@ border_width 1
 client.focused #8b0000 #8b0000 #ffffff #8b0000 #8b0000 #c84040
 client.unfocused #500000 #500000 #dddddd #500000 #500000 #702020
 layout zones
+zone_inner_margin 0
 zone L 0% 0% 50% 100%
 zone R 50% 0% 50% 100%
 zone Middle 25% 0% 50% 100%

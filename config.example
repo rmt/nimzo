@@ -58,6 +58,9 @@ floating_modifier $mod
 
 # Percentages use each output's usable area, excluding panels.
 layout zones
+# Margins are per window edge, in logical pixels.
+zone_inner_margin 1
+zone_outer_margin 0
 snap_distance 16
 zone C 12.5% 12.5% 75% 75%
 # Uncomment to place new windows in C instead of choosing a zone automatically.

@@ -20,6 +20,27 @@ suite "zones geometry":
     check rightBox.width == 500
     check leftBox.x + leftBox.width == rightBox.x
 
+  test "each adjacent frame contributes an inner margin on odd outputs":
+    let west = ZoneDef(x: 0, y: 0, width: 50, height: 100)
+    let east = ZoneDef(x: 50, y: 0, width: 50, height: 100)
+    let left = zonePlacement(west, area, ZoneBox(), false)
+    let right = zonePlacement(east, area, ZoneBox(), false)
+    check left == ZoneBox(x: -100, y: 20, width: 500, height: 601)
+    check right == ZoneBox(x: 402, y: 20, width: 499, height: 601)
+    check right.x - (left.x + left.width) == 2
+
+  test "outer margins follow the usable area and fixed windows keep their size":
+    let west = ZoneDef(x: 0, y: 0, width: 50, height: 100)
+    let margins = ZoneMargins(inner: 3, outer: 8)
+    let fixed = ZoneBox(width: 200, height: 100)
+    check zonePlacement(west, area, fixed, false, margins) ==
+      ZoneBox(x: -92, y: 28, width: 490, height: 585)
+    check zonePlacement(west, area, fixed, true, margins) ==
+      ZoneBox(x: -92, y: 270, width: 200, height: 100)
+    let tiny = ZoneBox(x: 0, y: 0, width: 3, height: 3)
+    check zoneFrameBox(tiny, tiny, ZoneMargins(outer: high(int32))) ==
+      ZoneBox(x: 1, y: 1, width: 1, height: 1)
+
   test "best zone prefers greatest overlap":
     let zones = [
       ZoneDef(name: "a", x: 0, y: 0, width: 50, height: 100),

@@ -321,6 +321,17 @@ Reloading this setting does not move windows already assigned to a zone.
 .Bd -literal -offset indent
 default_zone C
 .Ed
+.It Cm zone_inner_margin Ar PIXELS
+Inset each window frame edge that does not touch the output's usable area boundary.
+The default is 1 logical pixel per edge, giving a 2-pixel gap between adjacent zones.
+.It Cm zone_outer_margin Ar PIXELS
+Inset each window frame edge that touches the boundary of the usable area,
+which excludes reserved space such as a panel.
+The default is 0 logical pixels.
+Both margins accept nonnegative integers and take effect on reload.
+They affect zone placement and previews, not fullscreen or maximized windows.
+Fixed-size windows keep their size.
+For mouse snapping, both the inset zone edges and the usable area boundary remain targets.
 .It Cm snap_distance Ar PIXELS
 Set mouse move and resize edge snapping in logical pixels.
 The value is a nonnegative integer; the default is 32.

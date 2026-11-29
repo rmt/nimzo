@@ -80,6 +80,7 @@ type
     defaultZoneIndex*: int
     layout*: string
     snapDistance*: int
+    zoneMargins*: ZoneMargins
     rules*: seq[WindowRule]
 
 const
@@ -114,6 +115,7 @@ proc baseRuntimeConfig(): RuntimeConfig =
     windowStackPicker: false,
     windowAnimations: true,
     swayIpcRestricted: true, waylandProtocolsRestricted: true,
+    zoneMargins: DefaultZoneMargins,
     floatingModifiers: modifierSuper, defaultZoneIndex: -1, layout: "zones", snapDistance: 32)
 
 proc defaultRuntimeConfig*(): RuntimeConfig =
@@ -623,13 +625,16 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
         if values.len != 1 or values[0] notin ["monocle", "zones"]:
           raise valueError("layout requires monocle or zones")
         result.layout = values[0]
-      of "snap_distance":
+      of "snap_distance", "zone_inner_margin", "zone_outer_margin":
         let values = words(remainder)
         if values.len != 1:
-          raise valueError("snap_distance requires an integer")
-        let distance = int32Value(parseInteger(values[0], "snap_distance"), "snap_distance")
-        if distance < 0: raise valueError("snap_distance must be nonnegative")
-        result.snapDistance = distance
+          raise valueError(directive & " requires an integer")
+        let distance = int32Value(parseInteger(values[0], directive), directive)
+        if distance < 0: raise valueError(directive & " must be nonnegative")
+        case directive
+        of "zone_inner_margin": result.zoneMargins.inner = int32(distance)
+        of "zone_outer_margin": result.zoneMargins.outer = int32(distance)
+        else: result.snapDistance = distance
       of "zone":
         result.zones.addZone(parseZone(remainder))
       of "default_zone":

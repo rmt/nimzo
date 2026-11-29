@@ -248,6 +248,19 @@ Click the badge, then select a window to bring it to the front without
 moving or resizing it. Use the mouse wheel or the arrow keys to browse
 the list, Enter to select, or Esc to close it.
 
+## Set zone margins
+
+```text
+zone_inner_margin 1
+zone_outer_margin 0
+```
+
+These are the defaults, in logical pixels per window edge. The inner margin
+leaves a 2-pixel gap between neighboring zones. The outer margin applies
+where a zone meets the output's usable area boundary, including the edge
+of a reserved panel area. Set both to `0` for flush placement. Reload the
+configuration to apply changes.
+
 ## Access restrictions
 
 Both restrictions default to `on`. Set either to `off` in your Nimzo config

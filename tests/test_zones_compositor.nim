@@ -36,6 +36,8 @@ let baseText = """
 layout zones
 default_zone R
 snap_distance 32
+# Keep the exact edge coordinates used by the pointer scenarios below.
+zone_inner_margin 0
 zone L 0% 0% 50% 100%
 zone R 50% 0% 50% 100%
 zone C 12.5% 12.5% 75% 75%
@@ -155,8 +157,9 @@ proc stopMove(keepGeometry = false) =
 
 proc checkPreview(m: ptr Monitor; name: string; opacity: cfloat) =
   doAssert zonePreview != nil and zonePreview.node.enabled
-  let target = zoneBox(activeConfig.zones[zoneIndex(activeConfig.zones, name)],
-    zoneBoxFromWlr(m.w))
+  let area = zoneBoxFromWlr(m.w)
+  let target = zoneFrameBox(zoneBox(activeConfig.zones[zoneIndex(activeConfig.zones, name)],
+    area), area, activeConfig.zoneMargins)
   doAssert zonePreview.node.x == target.x and zonePreview.node.y == target.y
   doAssert zonePreview.width == target.width and zonePreview.height == target.height
   for i, channel in focuscolor:
@@ -648,6 +651,19 @@ proc checkStage(): bool =
     doAssert overviewRoot != nil and overviewCards.node.enabled and overviewTimer == nil
     overviewKey(XKB_KEY_Escape, 0)
     doAssert overviewRoot == nil and focused_client == a
+    writeFile(configPathForTest, readFile(configPathForTest) &
+      "\nzone_inner_margin 3\nzone_outer_margin 7\n")
+    reloadconfig(nil)
+  of 31:
+    let m = a.mon
+    let middle = m.w.x + (m.w.width + 1) div 2
+    let right = m.w.x + m.w.width
+    let expected = wlr_box(x: middle + 3, y: m.w.y + 7,
+      width: right - 7 - (middle + 3), height: m.w.height - 14)
+    doAssert a.current == expected
+    var nearEdge = expected
+    nearEdge.x -= 2
+    doAssert snapGeometry(a, m, nearEdge, false) == expected
     finishTestKeyboard()
     wl_display_terminate(dpy)
     echo "PASS: zone animation, zone drops, zone swap, focus, snapping, and workspace scroll"
@@ -659,7 +675,7 @@ proc tick(data: pointer): cint {.cdecl.} =
     inc attempts
     if attempts > 120: raise newException(ValueError, "zone clients did not reach the expected state at stage " & $stage)
     if checkStage(): inc stage
-    if stage <= 30: discard wl_event_source_timer_update(timer, if stage == 28: 4 else: 50)
+    if stage <= 31: discard wl_event_source_timer_update(timer, if stage == 28: 4 else: 50)
   except Exception as error:
     resumeZoneClient()
     discard fprintf(stderr, "FAIL: %s\n", error.msg.cstring)

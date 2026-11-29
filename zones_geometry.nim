@@ -13,6 +13,11 @@ type
   ZoneBox* = object
     x*, y*, width*, height*: int32
 
+  ZoneMargins* = object
+    inner*, outer*: int32
+
+const DefaultZoneMargins* = ZoneMargins(inner: 1)
+
 proc valid(box: ZoneBox): bool {.inline.} =
   box.width > 0 and box.height > 0
 
@@ -39,6 +44,24 @@ proc zoneBox*(zone: ZoneDef; area: ZoneBox): ZoneBox =
     return
   ZoneBox(x: left.int32, y: top.int32, width: (right - left).int32,
     height: (bottom - top).int32)
+
+proc insetAxis(origin, extent: int32; leading, trailing: int32): tuple[origin, extent: int32] {.inline.} =
+  let available = extent.int64 - 1
+  let total = leading.int64 + trailing.int64
+  let start = if total > available: leading.int64 * available div total else: leading.int64
+  (int32(origin.int64 + start), int32(extent.int64 - min(total, available)))
+
+proc zoneFrameBox*(zone, area: ZoneBox; margins: ZoneMargins): ZoneBox =
+  ## Classify edges on the rounded grid, before applying margins. If both
+  ## margins would consume the zone, reduce them proportionally.
+  if not zone.valid or not area.valid: return
+  let (x, width) = insetAxis(zone.x, zone.width,
+    if zone.x == area.x: margins.outer else: margins.inner,
+    if zone.x.int64 + zone.width == area.x.int64 + area.width: margins.outer else: margins.inner)
+  let (y, height) = insetAxis(zone.y, zone.height,
+    if zone.y == area.y: margins.outer else: margins.inner,
+    if zone.y.int64 + zone.height == area.y.int64 + area.height: margins.outer else: margins.inner)
+  ZoneBox(x: x, y: y, width: width, height: height)
 
 proc sizeDifference(target, window: ZoneBox): float64 {.inline.} =
   let widthScale = max(target.width.float64, max(window.width.float64, 1.0))
@@ -140,11 +163,12 @@ proc clampInt64(value, lower, upper: int64): int64 {.inline.} =
   if value < lower: lower elif value > upper: upper else: value
 
 proc zonePlacement*(zone: ZoneDef; area, window: ZoneBox;
-    fixedSize: bool): ZoneBox =
+    fixedSize: bool; margins = DefaultZoneMargins): ZoneBox =
   ## Return the outer frame. Normal windows fill the zone; fixed-size windows
   ## retain their dimensions and align to zone edges or centre as appropriate.
-  let target = zone.zoneBox(area)
-  if not target.valid or not area.valid: return window
+  let zoneEdges = zone.zoneBox(area)
+  if not zoneEdges.valid: return window
+  let target = zoneFrameBox(zoneEdges, area, margins)
   let requestedWidth = max(window.width.int64, 1)
   let requestedHeight = max(window.height.int64, 1)
   var frameWidth = requestedWidth
@@ -161,30 +185,31 @@ proc zonePlacement*(zone: ZoneDef; area, window: ZoneBox;
     let zoneBottom = zoneTop + target.height.int64
     let areaRight = area.x.int64 + area.width.int64
     let areaBottom = area.y.int64 + area.height.int64
-    let touchesLeft = zoneLeft <= area.x.int64
-    let touchesRight = zoneRight >= areaRight
-    let touchesTop = zoneTop <= area.y.int64
-    let touchesBottom = zoneBottom >= areaBottom
+    let touchesLeft = zoneEdges.x == area.x
+    let touchesRight = zoneEdges.x.int64 + zoneEdges.width == areaRight
+    let touchesTop = zoneEdges.y == area.y
+    let touchesBottom = zoneEdges.y.int64 + zoneEdges.height == areaBottom
     if touchesLeft and not touchesRight:
-      frameX = area.x.int64
+      frameX = zoneLeft
     elif touchesRight and not touchesLeft:
-      frameX = areaRight - frameWidth
+      frameX = zoneRight - frameWidth
     else:
       frameX = zoneLeft + (target.width.int64 - frameWidth) div 2
     if touchesTop and not touchesBottom:
-      frameY = area.y.int64
+      frameY = zoneTop
     elif touchesBottom and not touchesTop:
-      frameY = areaBottom - frameHeight
+      frameY = zoneBottom - frameHeight
     else:
       frameY = zoneTop + (target.height.int64 - frameHeight) div 2
+    let bounds = zoneFrameBox(area, area, margins)
     if frameWidth <= area.width.int64:
-      frameX = clampInt64(frameX, area.x.int64,
-        area.x.int64 + area.width.int64 - frameWidth)
+      let limit = if frameWidth <= bounds.width: bounds else: area
+      frameX = clampInt64(frameX, limit.x.int64, limit.x.int64 + limit.width - frameWidth)
     else:
       frameX = area.x.int64
     if frameHeight <= area.height.int64:
-      frameY = clampInt64(frameY, area.y.int64,
-        area.y.int64 + area.height.int64 - frameHeight)
+      let limit = if frameHeight <= bounds.height: bounds else: area
+      frameY = clampInt64(frameY, limit.y.int64, limit.y.int64 + limit.height - frameHeight)
     else:
       frameY = area.y.int64
   else:

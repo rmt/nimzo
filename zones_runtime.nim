@@ -59,7 +59,7 @@ proc zonePlacementFor(c: ptr Client; index: int; m: ptr Monitor): ZoneBox {.inli
   if c == nil or m == nil or index < 0 or index >= activeConfig.zones.len:
     return
   zonePlacement(activeConfig.zones[index], zoneBoxFromWlr(m.w),
-    zoneBoxFromWlr(c.geom), c.isfixed != 0)
+    zoneBoxFromWlr(c.geom), c.isfixed != 0, activeConfig.zoneMargins)
 
 proc centerInArea(c: ptr Client; area: ZoneBox): ZoneBox {.inline.} =
   if c == nil or not zoneBoxValid(area): return
@@ -220,8 +220,8 @@ proc swapZones(target: int; focusSource: bool) =
   let source = zoneClientIndex(current)
   if source < 0 or source == target: return
   let area = zoneBoxFromWlr(m.w)
-  let fromBox = zoneBox(activeConfig.zones[source], area)
-  let toBox = zoneBox(activeConfig.zones[target], area)
+  let fromBox = zoneFrameBox(zoneBox(activeConfig.zones[source], area), area, activeConfig.zoneMargins)
+  let toBox = zoneFrameBox(zoneBox(activeConfig.zones[target], area), area, activeConfig.zoneMargins)
   if not zoneBoxValid(fromBox) or not zoneBoxValid(toBox): return
 
   let dx = int64(toBox.x) - fromBox.x

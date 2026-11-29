@@ -66,8 +66,8 @@ proc updateZonePreview() =
   if index < 0:
     hideZonePreview()
     return
-  let target = zoneBox(activeConfig.zones[index], ZoneBox(x: m.w.x, y: m.w.y,
-    width: m.w.width, height: m.w.height))
+  let area = zoneBoxFromWlr(m.w)
+  let target = zoneFrameBox(zoneBox(activeConfig.zones[index], area), area, activeConfig.zoneMargins)
   if target.width <= 0 or target.height <= 0:
     hideZonePreview()
     return
@@ -98,10 +98,10 @@ proc snapGeometry(c: ptr Client; m: ptr Monitor; geometry: wlr_box;
   # Output edges and zone edges share the same nearest-edge policy.
   let count = if not c.alwaysOnTop and m.lt[m.sellt] == addr layouts[layoutZonesIndex]:
     activeConfig.zones.len else: 0
+  let area = zoneBoxFromWlr(m.w)
   for index in -1 ..< count:
-    let box = if index < 0: ZoneBox(x: m.w.x, y: m.w.y, width: m.w.width, height: m.w.height)
-      else: zoneBox(activeConfig.zones[index], ZoneBox(x: m.w.x, y: m.w.y,
-        width: m.w.width, height: m.w.height))
+    let box = if index < 0: area
+      else: zoneFrameBox(zoneBox(activeConfig.zones[index], area), area, activeConfig.zoneMargins)
     if box.width <= 0 or box.height <= 0: continue
     let left = int64(geometry.x)
     let top = int64(geometry.y)
