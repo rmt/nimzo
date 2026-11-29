@@ -2,7 +2,11 @@
 
 # Keep GLib/Pango headers in a separate translation unit from the compositor ABI.
 import std/math
-import runtime_config, bindings
+import runtime_config
+when defined(sceneFx):
+  import bindings_scenefx
+else:
+  import bindings
 
 const
   TitlebarHeight* = 24.cint
@@ -114,6 +118,13 @@ proc titlebarPixel(color: Color): uint32 {.inline.} =
   let a = titlebarChannel(color[3])
   (a shl 24) or (r shl 16) or (g shl 8) or b
 
+proc mixTitlebarPixels(border, background: uint32; coverage: float64): uint32 {.inline.} =
+  let weight = uint32(coverage * 256 + 0.5)
+  for shift in [0, 8, 16, 24]:
+    let a = (border shr shift) and 255
+    let b = (background shr shift) and 255
+    result = result or (((a * (256 - weight) + b * weight + 128) shr 8) shl shift)
+
 proc titlebarUnpremultiplied(value, alpha: cfloat): cdouble {.inline.} =
   if alpha <= 0: 0.cdouble
   elif value <= 0: 0.cdouble
@@ -190,7 +201,8 @@ proc drawCaptionIcon(context: ptr TitlebarCairoContext; icon: CaptionIcon; iconP
 
 proc renderCaption(width: cint; scale: cfloat; font, title: cstring;
     background, text, border: Color; borderWidth: cint;
-    icon: CaptionIcon; iconPath: cstring = nil; rightInset = 0.cint): pointer =
+    icon: CaptionIcon; iconPath: cstring = nil; rightInset = 0.cint;
+    cornerRadius = 0.cint): pointer =
   if width <= 0:
     titlebarReportFailure("invalid titlebar width")
     return nil
@@ -243,6 +255,20 @@ proc renderCaption(width: cint; scale: cfloat; font, title: cstring;
         pixels[row + x] = borderPixel
       else:
         pixels[row + x] = backgroundPixel
+  # SceneFX clips the outer edge. Give the highlight a concentric inner
+  # edge so it keeps its thickness around the arc.
+  let outerRadius = min(cornerRadius, min(width div 2, TitlebarHeight div 2)) * pixelScale
+  if borderPixels > 0 and outerRadius > borderPixels:
+    let innerRadius = float64(outerRadius - borderPixels)
+    for y in borderPixels ..< min(outerRadius, pixelHeight - borderPixels):
+      let dy = float64(outerRadius - y) - 0.5
+      let row = y * pixelWidth
+      for x in borderPixels ..< outerRadius:
+        let dx = float64(outerRadius - x) - 0.5
+        let coverage = clamp(innerRadius + 0.5 - math.sqrt(dx * dx + dy * dy), 0.0, 1.0)
+        let pixel = mixTitlebarPixels(borderPixel, backgroundPixel, coverage)
+        pixels[row + x] = pixel
+        pixels[row + pixelWidth - 1 - x] = pixel
 
   let textX = if icon == PlainCaption: TitlebarPadding else: 30.cint
   let textWidth = width - textX - TitlebarPadding - rightInset
@@ -324,9 +350,10 @@ proc renderCaption(width: cint; scale: cfloat; font, title: cstring;
   cast[pointer](addr owner.base)
 
 proc renderTitlebarBuffer*(width: cint; scale: cfloat; font, title: cstring;
-    background, text, border: Color; borderWidth: cint; rightInset = 0.cint): pointer =
+    background, text, border: Color; borderWidth: cint; rightInset = 0.cint;
+    cornerRadius = 0.cint): pointer =
   renderCaption(width, scale, font, title, background, text, border, borderWidth, PlainCaption,
-    rightInset = rightInset)
+    rightInset = rightInset, cornerRadius = cornerRadius)
 
 proc renderStackCaption*(width: cint; scale: cfloat; font, title: cstring;
     colors: ClientColors; badge = false; iconPath: cstring = nil): pointer =

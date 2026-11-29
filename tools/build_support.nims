@@ -38,6 +38,8 @@ proc generateProtocols() =
     let directory = if spec.vendored: buildRoot / "protocols" else: systemProtocols
     generateProtocol(spec.mode, directory / spec.source, buildRoot / spec.target)
 
+proc sceneFxBuild(): bool = getEnv("NIMZO_SCENEFX") == "1"
+
 proc nativeFlags(): tuple[cflags, libs: string] =
   let xwayland = getEnv("NIMZO_XWAYLAND", "1") != "0"
   let packages = "wayland-server xkbcommon libinput pangocairo" &
@@ -49,7 +51,11 @@ proc nativeFlags(): tuple[cflags, libs: string] =
     (if xwayland: "-DXWAYLAND " else: "") & pkgConfig("--cflags " & packages) & " " &
     (if wlrIncludes.len != 0: wlrIncludes else: pkgConfig("--cflags wlroots-0.20")) &
     " " & getEnv("CPPFLAGS") & " " & getEnv("CFLAGS")
+  if sceneFxBuild():
+    result.cflags.add " -DNIMZO_SCENEFX " & pkgConfig("--cflags scenefx-0.5")
+  # SceneFX must resolve the replacement scene symbols before wlroots.
   result.libs = pkgConfig("--libs " & packages) & " " &
+    (if sceneFxBuild(): pkgConfig("--libs scenefx-0.5") & " " else: "") &
     (if wlrLibraries.len != 0: wlrLibraries else: pkgConfig("--libs wlroots-0.20")) &
     " -lm " & getEnv("LDFLAGS") & " " & getEnv("LIBS")
 

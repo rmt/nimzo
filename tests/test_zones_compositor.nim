@@ -88,7 +88,7 @@ proc snapshotBuffer(node: ptr wlr_scene_node): ptr wlr_scene_buffer =
       result = snapshotBuffer(child)
       if result != nil: return
       child = wl_list_next_link(child)
-  of WLR_SCENE_NODE_RECT: discard
+  else: discard
 
 proc observeZoneFrame(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   let c = app("alpha")

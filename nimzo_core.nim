@@ -5,7 +5,10 @@ import std/[os, strutils, math, json]
 from std/unicode import validateUtf8
 from std/posix as ipcPosix import nil
 import runtime_config, zones_geometry, sway_ipc, titlebar_render, wayland_process
-include bindings
+when defined(sceneFx):
+  include bindings_scenefx
+else:
+  include bindings
 include compat
 include types
 include globals
@@ -16,6 +19,8 @@ include input_method_relay
 include output_rules
 include wayland_access
 include runtime_apply
+when defined(sceneFx):
+  include window_fx
 include zone_animation
 include zones_runtime
 include zones_interaction

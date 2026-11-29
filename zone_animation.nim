@@ -15,6 +15,10 @@ proc zoneAnimationNow(): float64 =
 type ZoneSnapshotPart = object
   node: ptr wlr_scene_node
   box: wlr_box
+  when defined(sceneFx):
+    corners: fx_corner_radii
+    cutout: clipped_region
+    hasCorners: bool
 
 proc releaseZoneSnapshotParts(c: ptr Client) =
   wl_array_release(addr c.zoneSnapshotParts)
@@ -43,12 +47,18 @@ proc zoneInterpolate(a, b: cint; progress: float64): cint {.inline.} =
 
 proc recordZoneSnapshot(c: ptr Client; node: ptr wlr_scene_node): bool =
   var box = wlr_box(x: node.x, y: node.y)
+  when defined(sceneFx):
+    var corners: fx_corner_radii
+    var cutout: clipped_region
   case node.type_field
   of WLR_SCENE_NODE_TREE: discard
   of WLR_SCENE_NODE_RECT:
     let rect = wlr_scene_rect_from_node(node)
     box.width = rect.width
     box.height = rect.height
+    when defined(sceneFx):
+      corners = rect.corners
+      cutout = rect.clipped_region
   of WLR_SCENE_NODE_BUFFER:
     let buffer = wlr_scene_buffer_from_node(node)
     if buffer.buffer == nil: return true
@@ -58,9 +68,15 @@ proc recordZoneSnapshot(c: ptr Client; node: ptr wlr_scene_node): bool =
       box.width = buffer.buffer.width
       box.height = buffer.buffer.height
       if (ord(buffer.transform) and 1) != 0: swap(box.width, box.height)
+    when defined(sceneFx): corners = buffer.corners
+  else: return false
   let part = cast[ptr ZoneSnapshotPart](wl_array_add(addr c.zoneSnapshotParts, csize_t(sizeof(ZoneSnapshotPart))))
   if part == nil: return false
   part[] = ZoneSnapshotPart(node: node, box: box)
+  when defined(sceneFx):
+    part.corners = corners
+    part.cutout = cutout
+    part.hasCorners = corners != default(fx_corner_radii)
   if node.type_field == WLR_SCENE_NODE_TREE:
     let children = addr wlr_scene_tree_from_node(node).children
     var child = wl_list_first_link(children, cast[ptr wlr_scene_node](nil))
@@ -80,13 +96,33 @@ proc scaleZoneSnapshot(c: ptr Client; sx, sy: float64) =
     wlr_scene_node_set_position(node, x, y)
     if node.type_field == WLR_SCENE_NODE_TREE: continue
     let width = max(cint(box.width > 0), cint(round((box.x.float64 + box.width.float64) * sx)) - x)
+    when defined(sceneFx):
+      let radiusScale = min(sx, sy)
     let height = max(cint(box.height > 0), cint(round((box.y.float64 + box.height.float64) * sy)) - y)
     case node.type_field
     of WLR_SCENE_NODE_TREE: discard
-    of WLR_SCENE_NODE_RECT: wlr_scene_rect_set_size(wlr_scene_rect_from_node(node), width, height)
+    of WLR_SCENE_NODE_RECT:
+      let rect = wlr_scene_rect_from_node(node)
+      wlr_scene_rect_set_size(rect, width, height)
+      when defined(sceneFx):
+        if part.hasCorners:
+          wlr_scene_rect_set_corner_radii(rect, scaleFrameCorners(part.corners, radiusScale))
+        if part.cutout.area.width > 0 and part.cutout.area.height > 0:
+          let a = part.cutout.area
+          let left = cint(round((box.x.float64 + a.x.float64) * sx)) - x
+          let top = cint(round((box.y.float64 + a.y.float64) * sy)) - y
+          let right = cint(round((box.x.float64 + a.x.float64 + a.width.float64) * sx)) - x
+          let bottom = cint(round((box.y.float64 + a.y.float64 + a.height.float64) * sy)) - y
+          wlr_scene_rect_set_clipped_region(rect, clipped_region(
+            area: wlr_box(x: left, y: top, width: right - left, height: bottom - top),
+            corners: scaleFrameCorners(part.cutout.corners, radiusScale)))
     of WLR_SCENE_NODE_BUFFER:
       let buffer = wlr_scene_buffer_from_node(node)
       wlr_scene_buffer_set_dest_size(buffer, width, height)
+      when defined(sceneFx):
+        if part.hasCorners:
+          wlr_scene_buffer_set_corner_radii(buffer, scaleFrameCorners(part.corners, radiusScale))
+    else: discard # The snapshot only contains nodes accepted by recordZoneSnapshot.
 
 proc zoneRedrawReady(c: ptr Client): bool =
   c.resize_serial == 0 and c.late_serial == 0
@@ -111,6 +147,10 @@ proc animateZoneMoves(m: ptr Monitor) =
           scaleZoneSnapshot(c, width.float64 / origin.width.float64, height.float64 / origin.height.float64)
           c.current.width = width
           c.current.height = height
+          when defined(sceneFx):
+            if c.windowShadow != nil:
+              let scale = min(width.float64 / origin.width.float64, height.float64 / origin.height.float64)
+              updateWindowShadow(c, width, height, cint(round(c.windowRadius.float64 * scale)))
         wlr_scene_node_set_position(addr c.scene.node, c.current.x, c.current.y)
         if t < 1.0:
           c = wl_list_next_link(c)
@@ -140,6 +180,9 @@ proc startZoneAnimation(c: ptr Client): bool =
   if c.zoneFrameSnapshot != nil:
     for border in c.border:
       discard cloneSceneSubtree(addr border.node, c.zoneFrameSnapshot, c)
+    when defined(sceneFx):
+      if c.roundedBorder != nil:
+        discard cloneSceneSubtree(addr c.roundedBorder.node, c.zoneFrameSnapshot, c)
     if c.titlebar != nil:
       discard cloneSceneSubtree(addr c.titlebar.node, c.zoneFrameSnapshot, c)
   if c.zoneFrameSnapshot == nil or not recordZoneSnapshot(c, c.snapshot) or
@@ -150,6 +193,8 @@ proc startZoneAnimation(c: ptr Client): bool =
     c.snapshot = nil
     return false
   for border in c.border: wlr_scene_node_set_enabled(addr border.node, false)
+  when defined(sceneFx):
+    if c.roundedBorder != nil: wlr_scene_node_set_enabled(addr c.roundedBorder.node, false)
   if c.titlebar != nil: wlr_scene_node_set_enabled(addr c.titlebar.node, false)
   if c.stackBadge != nil: wlr_scene_node_set_enabled(addr c.stackBadge.node, false)
   wlr_scene_node_set_enabled(addr c.scene_surface.node, false)

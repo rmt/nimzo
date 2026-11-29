@@ -12,110 +12,117 @@ when not declared(ownSizeOf):
     newLit(x.getSize)
 
 type
-  wl_seat_capability_1073742790* {.size: sizeof(cuint).} = enum
+  wl_seat_capability_1073742779* {.size: sizeof(cuint).} = enum
     WL_SEAT_CAPABILITY_POINTER = 1, WL_SEAT_CAPABILITY_KEYBOARD = 2,
     WL_SEAT_CAPABILITY_TOUCH = 4
 type
-  wl_pointer_button_state_1073742792* {.size: sizeof(cuint).} = enum
+  wl_pointer_button_state_1073742781* {.size: sizeof(cuint).} = enum
     WL_POINTER_BUTTON_STATE_RELEASED = 0, WL_POINTER_BUTTON_STATE_PRESSED = 1
 type
-  wl_pointer_axis_1073742794* {.size: sizeof(cuint).} = enum
+  wl_pointer_axis_1073742783* {.size: sizeof(cuint).} = enum
     WL_POINTER_AXIS_VERTICAL_SCROLL = 0, WL_POINTER_AXIS_HORIZONTAL_SCROLL = 1
 type
-  wl_keyboard_key_state_1073742796* {.size: sizeof(cuint).} = enum
+  wl_keyboard_key_state_1073742785* {.size: sizeof(cuint).} = enum
     WL_KEYBOARD_KEY_STATE_RELEASED = 0, WL_KEYBOARD_KEY_STATE_PRESSED = 1,
     WL_KEYBOARD_KEY_STATE_REPEATED = 2
 type
-  wl_output_transform_1073742798* {.size: sizeof(cuint).} = enum
+  wl_output_transform_1073742787* {.size: sizeof(cuint).} = enum
     WL_OUTPUT_TRANSFORM_NORMAL = 0, WL_OUTPUT_TRANSFORM_90 = 1,
     WL_OUTPUT_TRANSFORM_180 = 2, WL_OUTPUT_TRANSFORM_270 = 3,
     WL_OUTPUT_TRANSFORM_FLIPPED = 4, WL_OUTPUT_TRANSFORM_FLIPPED_90 = 5,
     WL_OUTPUT_TRANSFORM_FLIPPED_180 = 6, WL_OUTPUT_TRANSFORM_FLIPPED_270 = 7
 type
-  libinput_config_tap_state_1073742800* {.size: sizeof(cuint).} = enum
+  libinput_config_tap_state_1073742789* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_TAP_DISABLED = 0, LIBINPUT_CONFIG_TAP_ENABLED = 1
 type
-  libinput_config_status_1073742802* {.size: sizeof(cuint).} = enum
+  libinput_config_status_1073742791* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_STATUS_SUCCESS = 0, LIBINPUT_CONFIG_STATUS_UNSUPPORTED = 1,
     LIBINPUT_CONFIG_STATUS_INVALID = 2
 type
-  libinput_config_tap_button_map_1073742804* {.size: sizeof(cuint).} = enum
+  libinput_config_tap_button_map_1073742793* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_TAP_MAP_LRM = 0, LIBINPUT_CONFIG_TAP_MAP_LMR = 1
 type
-  libinput_config_drag_state_1073742806* {.size: sizeof(cuint).} = enum
+  libinput_config_drag_state_1073742802* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_DRAG_DISABLED = 0, LIBINPUT_CONFIG_DRAG_ENABLED = 1
 type
-  libinput_config_drag_lock_state_1073742808* {.size: sizeof(cuint).} = enum
+  libinput_config_drag_lock_state_1073742804* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_DRAG_LOCK_DISABLED = 0,
     LIBINPUT_CONFIG_DRAG_LOCK_ENABLED_TIMEOUT = 1,
     LIBINPUT_CONFIG_DRAG_LOCK_ENABLED_STICKY = 2
 when not declared(LIBINPUT_CONFIG_DRAG_LOCK_ENABLED):
   const
-    LIBINPUT_CONFIG_DRAG_LOCK_ENABLED* = libinput_config_drag_lock_state_1073742808.LIBINPUT_CONFIG_DRAG_LOCK_ENABLED_TIMEOUT
+    LIBINPUT_CONFIG_DRAG_LOCK_ENABLED* = libinput_config_drag_lock_state_1073742804.LIBINPUT_CONFIG_DRAG_LOCK_ENABLED_TIMEOUT
 else:
   static :
     hint("Declaration of " & "LIBINPUT_CONFIG_DRAG_LOCK_ENABLED" &
         " already exists, not redeclaring")
 type
-  libinput_config_send_events_mode_1073742817* {.size: sizeof(cuint).} = enum
+  libinput_config_send_events_mode_1073742806* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_SEND_EVENTS_ENABLED = 0,
     LIBINPUT_CONFIG_SEND_EVENTS_DISABLED = 1,
     LIBINPUT_CONFIG_SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE = 2
 type
-  libinput_config_accel_profile_1073742819* {.size: sizeof(cuint).} = enum
+  libinput_config_accel_profile_1073742808* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_ACCEL_PROFILE_NONE = 0,
     LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT = 1,
     LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE = 2,
     LIBINPUT_CONFIG_ACCEL_PROFILE_CUSTOM = 4
 type
-  libinput_config_click_method_1073742821* {.size: sizeof(cuint).} = enum
+  libinput_config_click_method_1073742810* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_CLICK_METHOD_NONE = 0,
     LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS = 1,
     LIBINPUT_CONFIG_CLICK_METHOD_CLICKFINGER = 2
 type
-  libinput_config_middle_emulation_state_1073742823* {.size: sizeof(cuint).} = enum
+  libinput_config_middle_emulation_state_1073742812* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_MIDDLE_EMULATION_DISABLED = 0,
     LIBINPUT_CONFIG_MIDDLE_EMULATION_ENABLED = 1
 type
-  libinput_config_scroll_method_1073742825* {.size: sizeof(cuint).} = enum
+  libinput_config_scroll_method_1073742814* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_SCROLL_NO_SCROLL = 0, LIBINPUT_CONFIG_SCROLL_2FG = 1,
     LIBINPUT_CONFIG_SCROLL_EDGE = 2, LIBINPUT_CONFIG_SCROLL_ON_BUTTON_DOWN = 4,
     LIBINPUT_CONFIG_SCROLL_CIRCULAR = 8
 type
-  libinput_config_dwt_state_1073742827* {.size: sizeof(cuint).} = enum
+  libinput_config_dwt_state_1073742816* {.size: sizeof(cuint).} = enum
     LIBINPUT_CONFIG_DWT_DISABLED = 0, LIBINPUT_CONFIG_DWT_ENABLED = 1
 type
-  wlr_buffer_cap_1073742837* {.size: sizeof(cuint).} = enum
+  wlr_buffer_cap_1073742826* {.size: sizeof(cuint).} = enum
     WLR_BUFFER_CAP_DATA_PTR = 1, WLR_BUFFER_CAP_DMABUF = 2,
     WLR_BUFFER_CAP_SHM = 4
 type
-  wlr_output_mode_aspect_ratio_1073742845* {.size: sizeof(cuint).} = enum
+  wlr_output_mode_aspect_ratio_1073742834* {.size: sizeof(cuint).} = enum
     WLR_OUTPUT_MODE_ASPECT_RATIO_NONE = 0, WLR_OUTPUT_MODE_ASPECT_RATIO_4_3 = 1,
     WLR_OUTPUT_MODE_ASPECT_RATIO_16_9 = 2,
     WLR_OUTPUT_MODE_ASPECT_RATIO_64_27 = 3,
     WLR_OUTPUT_MODE_ASPECT_RATIO_256_135 = 4
 type
-  wl_output_subpixel_1073742851* {.size: sizeof(cuint).} = enum
+  wl_output_subpixel_1073742840* {.size: sizeof(cuint).} = enum
     WL_OUTPUT_SUBPIXEL_UNKNOWN = 0, WL_OUTPUT_SUBPIXEL_NONE = 1,
     WL_OUTPUT_SUBPIXEL_HORIZONTAL_RGB = 2,
     WL_OUTPUT_SUBPIXEL_HORIZONTAL_BGR = 3, WL_OUTPUT_SUBPIXEL_VERTICAL_RGB = 4,
     WL_OUTPUT_SUBPIXEL_VERTICAL_BGR = 5
 type
-  wlr_output_state_mode_type_1073742855* {.size: sizeof(cuint).} = enum
+  wlr_output_state_mode_type_1073742844* {.size: sizeof(cuint).} = enum
     WLR_OUTPUT_STATE_MODE_FIXED = 0, WLR_OUTPUT_STATE_MODE_CUSTOM = 1
 type
-  wlr_output_adaptive_sync_status_1073742865* {.size: sizeof(cuint).} = enum
+  wlr_output_adaptive_sync_status_1073742854* {.size: sizeof(cuint).} = enum
     WLR_OUTPUT_ADAPTIVE_SYNC_DISABLED = 0, WLR_OUTPUT_ADAPTIVE_SYNC_ENABLED = 1
 type
-  wlr_direction_1073742901* {.size: sizeof(cuint).} = enum
+  wlr_surface_state_field_1073742874* {.size: sizeof(cuint).} = enum
+    WLR_SURFACE_STATE_BUFFER = 1, WLR_SURFACE_STATE_SURFACE_DAMAGE = 2,
+    WLR_SURFACE_STATE_BUFFER_DAMAGE = 4, WLR_SURFACE_STATE_OPAQUE_REGION = 8,
+    WLR_SURFACE_STATE_INPUT_REGION = 16, WLR_SURFACE_STATE_TRANSFORM = 32,
+    WLR_SURFACE_STATE_SCALE = 64, WLR_SURFACE_STATE_FRAME_CALLBACK_LIST = 128,
+    WLR_SURFACE_STATE_VIEWPORT = 256, WLR_SURFACE_STATE_OFFSET = 512
+type
+  wlr_direction_1073742892* {.size: sizeof(cuint).} = enum
     WLR_DIRECTION_UP = 1, WLR_DIRECTION_DOWN = 2, WLR_DIRECTION_LEFT = 4,
     WLR_DIRECTION_RIGHT = 8
 type
-  wlr_cursor_shape_manager_v1_device_type_1073742913* {.size: sizeof(cuint).} = enum
+  wlr_cursor_shape_manager_v1_device_type_1073742904* {.size: sizeof(cuint).} = enum
     WLR_CURSOR_SHAPE_MANAGER_V1_DEVICE_TYPE_POINTER = 0,
     WLR_CURSOR_SHAPE_MANAGER_V1_DEVICE_TYPE_TABLET_TOOL = 1
 type
-  wp_cursor_shape_device_v1_shape_1073742915* {.size: sizeof(cuint).} = enum
+  wp_cursor_shape_device_v1_shape_1073742906* {.size: sizeof(cuint).} = enum
     WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_DEFAULT = 1,
     WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_CONTEXT_MENU = 2,
     WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_HELP = 3,
@@ -153,108 +160,108 @@ type
     WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_DND_ASK = 35,
     WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_ALL_RESIZE = 36
 type
-  wlr_input_device_type_1073742917* {.size: sizeof(cuint).} = enum
+  wlr_input_device_type_1073742908* {.size: sizeof(cuint).} = enum
     WLR_INPUT_DEVICE_KEYBOARD = 0, WLR_INPUT_DEVICE_POINTER = 1,
     WLR_INPUT_DEVICE_TOUCH = 2, WLR_INPUT_DEVICE_TABLET = 3,
     WLR_INPUT_DEVICE_TABLET_PAD = 4, WLR_INPUT_DEVICE_SWITCH = 5
 type
-  xkb_context_flags_1073742929* {.size: sizeof(cuint).} = enum
+  xkb_context_flags_1073742920* {.size: sizeof(cuint).} = enum
     XKB_CONTEXT_NO_FLAGS = 0, XKB_CONTEXT_NO_DEFAULT_INCLUDES = 1,
     XKB_CONTEXT_NO_ENVIRONMENT_NAMES = 2, XKB_CONTEXT_NO_SECURE_GETENV = 4
 type
-  xkb_keymap_compile_flags_1073742931* {.size: sizeof(cuint).} = enum
+  xkb_keymap_compile_flags_1073742922* {.size: sizeof(cuint).} = enum
     XKB_KEYMAP_COMPILE_NO_FLAGS = 0
 type
-  wlr_keyboard_modifier_1073742933* {.size: sizeof(cuint).} = enum
+  wlr_keyboard_modifier_1073742924* {.size: sizeof(cuint).} = enum
     WLR_MODIFIER_SHIFT = 1, WLR_MODIFIER_CAPS = 2, WLR_MODIFIER_CTRL = 4,
     WLR_MODIFIER_ALT = 8, WLR_MODIFIER_MOD2 = 16, WLR_MODIFIER_MOD3 = 32,
     WLR_MODIFIER_LOGO = 64, WLR_MODIFIER_MOD5 = 128
 type
-  wl_pointer_axis_source_1073742959* {.size: sizeof(cuint).} = enum
+  wl_pointer_axis_source_1073742950* {.size: sizeof(cuint).} = enum
     WL_POINTER_AXIS_SOURCE_WHEEL = 0, WL_POINTER_AXIS_SOURCE_FINGER = 1,
     WL_POINTER_AXIS_SOURCE_CONTINUOUS = 2, WL_POINTER_AXIS_SOURCE_WHEEL_TILT = 3
 type
-  wl_pointer_axis_relative_direction_1073742961* {.size: sizeof(cuint).} = enum
+  wl_pointer_axis_relative_direction_1073742952* {.size: sizeof(cuint).} = enum
     WL_POINTER_AXIS_RELATIVE_DIRECTION_IDENTICAL = 0,
     WL_POINTER_AXIS_RELATIVE_DIRECTION_INVERTED = 1
 type
-  wlr_drag_grab_type_1073742987* {.size: sizeof(cuint).} = enum
+  wlr_drag_grab_type_1073742978* {.size: sizeof(cuint).} = enum
     WLR_DRAG_GRAB_KEYBOARD = 0, WLR_DRAG_GRAB_KEYBOARD_POINTER = 1,
     WLR_DRAG_GRAB_KEYBOARD_TOUCH = 2
 type
-  wlr_edges_1073743045* {.size: sizeof(cuint).} = enum
+  wlr_edges_1073743036* {.size: sizeof(cuint).} = enum
     WLR_EDGE_NONE = 0, WLR_EDGE_TOP = 1, WLR_EDGE_BOTTOM = 2, WLR_EDGE_LEFT = 4,
     WLR_EDGE_RIGHT = 8
 type
-  zwlr_layer_shell_v1_layer_1073743047* {.size: sizeof(cuint).} = enum
+  zwlr_layer_shell_v1_layer_1073743038* {.size: sizeof(cuint).} = enum
     ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND = 0,
     ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM = 1, ZWLR_LAYER_SHELL_V1_LAYER_TOP = 2,
     ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY = 3
 type
-  zwlr_layer_surface_v1_keyboard_interactivity_1073743049* {.size: sizeof(cuint).} = enum
+  zwlr_layer_surface_v1_keyboard_interactivity_1073743040* {.size: sizeof(cuint).} = enum
     ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE = 0,
     ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE = 1,
     ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_ON_DEMAND = 2
 type
-  zwlr_output_power_v1_mode_1073743071* {.size: sizeof(cuint).} = enum
+  zwlr_output_power_v1_mode_1073743062* {.size: sizeof(cuint).} = enum
     ZWLR_OUTPUT_POWER_V1_MODE_OFF = 0, ZWLR_OUTPUT_POWER_V1_MODE_ON = 1
 type
-  wlr_pointer_constraint_v1_type_1073743079* {.size: sizeof(cuint).} = enum
+  wlr_pointer_constraint_v1_type_1073743070* {.size: sizeof(cuint).} = enum
     WLR_POINTER_CONSTRAINT_V1_LOCKED = 0, WLR_POINTER_CONSTRAINT_V1_CONFINED = 1
 type
-  zwp_pointer_constraints_v1_lifetime_1073743085* {.size: sizeof(cuint).} = enum
+  zwp_pointer_constraints_v1_lifetime_1073743076* {.size: sizeof(cuint).} = enum
     ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_ONESHOT = 1,
     ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_PERSISTENT = 2
 type
-  wlr_scene_node_type_1073743095* {.size: sizeof(cuint).} = enum
+  wlr_scene_node_type_1073743086* {.size: sizeof(cuint).} = enum
     WLR_SCENE_NODE_TREE = 0, WLR_SCENE_NODE_RECT = 1, WLR_SCENE_NODE_BUFFER = 2
 type
-  wlr_scene_debug_damage_option_1073743101* {.size: sizeof(cuint).} = enum
+  wlr_scene_debug_damage_option_1073743092* {.size: sizeof(cuint).} = enum
     WLR_SCENE_DEBUG_DAMAGE_NONE = 0, WLR_SCENE_DEBUG_DAMAGE_RERENDER = 1,
     WLR_SCENE_DEBUG_DAMAGE_HIGHLIGHT = 2
 type
-  wlr_scale_filter_mode_1073743115* {.size: sizeof(cuint).} = enum
+  wlr_scale_filter_mode_1073743106* {.size: sizeof(cuint).} = enum
     WLR_SCALE_FILTER_BILINEAR = 0, WLR_SCALE_FILTER_NEAREST = 1
 type
-  wlr_color_transfer_function_1073743117* {.size: sizeof(cuint).} = enum
+  wlr_color_transfer_function_1073743108* {.size: sizeof(cuint).} = enum
     WLR_COLOR_TRANSFER_FUNCTION_SRGB = 1,
     WLR_COLOR_TRANSFER_FUNCTION_ST2084_PQ = 2,
     WLR_COLOR_TRANSFER_FUNCTION_EXT_LINEAR = 4,
     WLR_COLOR_TRANSFER_FUNCTION_GAMMA22 = 8,
     WLR_COLOR_TRANSFER_FUNCTION_BT1886 = 16
 type
-  wlr_color_named_primaries_1073743119* {.size: sizeof(cuint).} = enum
+  wlr_color_named_primaries_1073743110* {.size: sizeof(cuint).} = enum
     WLR_COLOR_NAMED_PRIMARIES_SRGB = 1, WLR_COLOR_NAMED_PRIMARIES_BT2020 = 2
 type
-  wlr_color_encoding_1073743121* {.size: sizeof(cuint).} = enum
+  wlr_color_encoding_1073743112* {.size: sizeof(cuint).} = enum
     WLR_COLOR_ENCODING_NONE = 0, WLR_COLOR_ENCODING_IDENTITY = 1,
     WLR_COLOR_ENCODING_BT709 = 2, WLR_COLOR_ENCODING_FCC = 4,
     WLR_COLOR_ENCODING_BT601 = 8, WLR_COLOR_ENCODING_SMPTE240 = 16,
     WLR_COLOR_ENCODING_BT2020 = 32, WLR_COLOR_ENCODING_BT2020_CL = 64,
     WLR_COLOR_ENCODING_ICTCP = 128
 type
-  wlr_color_range_1073743123* {.size: sizeof(cuint).} = enum
+  wlr_color_range_1073743114* {.size: sizeof(cuint).} = enum
     WLR_COLOR_RANGE_NONE = 0, WLR_COLOR_RANGE_LIMITED = 1,
     WLR_COLOR_RANGE_FULL = 2
 type
-  wlr_server_decoration_manager_mode_1073743143* {.size: sizeof(cuint).} = enum
+  wlr_server_decoration_manager_mode_1073743134* {.size: sizeof(cuint).} = enum
     WLR_SERVER_DECORATION_MANAGER_MODE_NONE = 0,
     WLR_SERVER_DECORATION_MANAGER_MODE_CLIENT = 1,
     WLR_SERVER_DECORATION_MANAGER_MODE_SERVER = 2
 type
-  wlr_text_input_v3_features_1073743161* {.size: sizeof(cuint).} = enum
+  wlr_text_input_v3_features_1073743152* {.size: sizeof(cuint).} = enum
     WLR_TEXT_INPUT_V3_FEATURE_SURROUNDING_TEXT = 1,
     WLR_TEXT_INPUT_V3_FEATURE_CONTENT_TYPE = 2,
     WLR_TEXT_INPUT_V3_FEATURE_CURSOR_RECTANGLE = 4
 type
-  xdg_positioner_anchor_1073743191* {.size: sizeof(cuint).} = enum
+  xdg_positioner_anchor_1073743182* {.size: sizeof(cuint).} = enum
     XDG_POSITIONER_ANCHOR_NONE = 0, XDG_POSITIONER_ANCHOR_TOP = 1,
     XDG_POSITIONER_ANCHOR_BOTTOM = 2, XDG_POSITIONER_ANCHOR_LEFT = 3,
     XDG_POSITIONER_ANCHOR_RIGHT = 4, XDG_POSITIONER_ANCHOR_TOP_LEFT = 5,
     XDG_POSITIONER_ANCHOR_BOTTOM_LEFT = 6, XDG_POSITIONER_ANCHOR_TOP_RIGHT = 7,
     XDG_POSITIONER_ANCHOR_BOTTOM_RIGHT = 8
 type
-  xdg_positioner_gravity_1073743193* {.size: sizeof(cuint).} = enum
+  xdg_positioner_gravity_1073743184* {.size: sizeof(cuint).} = enum
     XDG_POSITIONER_GRAVITY_NONE = 0, XDG_POSITIONER_GRAVITY_TOP = 1,
     XDG_POSITIONER_GRAVITY_BOTTOM = 2, XDG_POSITIONER_GRAVITY_LEFT = 3,
     XDG_POSITIONER_GRAVITY_RIGHT = 4, XDG_POSITIONER_GRAVITY_TOP_LEFT = 5,
@@ -262,7 +269,7 @@ type
     XDG_POSITIONER_GRAVITY_TOP_RIGHT = 7,
     XDG_POSITIONER_GRAVITY_BOTTOM_RIGHT = 8
 type
-  xdg_positioner_constraint_adjustment_1073743195* {.size: sizeof(cuint).} = enum
+  xdg_positioner_constraint_adjustment_1073743186* {.size: sizeof(cuint).} = enum
     XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_NONE = 0,
     XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_SLIDE_X = 1,
     XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_SLIDE_Y = 2,
@@ -271,30 +278,30 @@ type
     XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_RESIZE_X = 16,
     XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_RESIZE_Y = 32
 type
-  wlr_xdg_surface_role_1073743207* {.size: sizeof(cuint).} = enum
+  wlr_xdg_surface_role_1073743198* {.size: sizeof(cuint).} = enum
     WLR_XDG_SURFACE_ROLE_NONE = 0, WLR_XDG_SURFACE_ROLE_TOPLEVEL = 1,
     WLR_XDG_SURFACE_ROLE_POPUP = 2
 type
-  wlr_xdg_toplevel_wm_capabilities_1073743209* {.size: sizeof(cuint).} = enum
+  wlr_xdg_toplevel_wm_capabilities_1073743200* {.size: sizeof(cuint).} = enum
     WLR_XDG_TOPLEVEL_WM_CAPABILITIES_WINDOW_MENU = 1,
     WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MAXIMIZE = 2,
     WLR_XDG_TOPLEVEL_WM_CAPABILITIES_FULLSCREEN = 4,
     WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MINIMIZE = 8
 type
-  wlr_xdg_toplevel_decoration_v1_mode_1073743223* {.size: sizeof(cuint).} = enum
+  wlr_xdg_toplevel_decoration_v1_mode_1073743214* {.size: sizeof(cuint).} = enum
     WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_NONE = 0,
     WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE = 1,
     WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE = 2
 type
-  wlr_log_importance_1073743233* {.size: sizeof(cuint).} = enum
+  wlr_log_importance_1073743224* {.size: sizeof(cuint).} = enum
     WLR_SILENT = 0, WLR_ERROR = 1, WLR_INFO = 2, WLR_DEBUG = 3,
     WLR_LOG_IMPORTANCE_LAST = 4
 type
-  wlr_xwayland_icccm_input_model_1073743245* {.size: sizeof(cuint).} = enum
+  wlr_xwayland_icccm_input_model_1073743236* {.size: sizeof(cuint).} = enum
     WLR_ICCCM_INPUT_MODEL_NONE = 0, WLR_ICCCM_INPUT_MODEL_PASSIVE = 1,
     WLR_ICCCM_INPUT_MODEL_LOCAL = 2, WLR_ICCCM_INPUT_MODEL_GLOBAL = 3
 type
-  wlr_xwayland_net_wm_window_type_1073743247* {.size: sizeof(cuint).} = enum
+  wlr_xwayland_net_wm_window_type_1073743238* {.size: sizeof(cuint).} = enum
     WLR_XWAYLAND_NET_WM_WINDOW_TYPE_DESKTOP = 0,
     WLR_XWAYLAND_NET_WM_WINDOW_TYPE_DOCK = 1,
     WLR_XWAYLAND_NET_WM_WINDOW_TYPE_TOOLBAR = 2,
@@ -310,7 +317,7 @@ type
     WLR_XWAYLAND_NET_WM_WINDOW_TYPE_DND = 12,
     WLR_XWAYLAND_NET_WM_WINDOW_TYPE_NORMAL = 13
 type
-  wl_data_device_manager_dnd_action_1073743297* {.size: sizeof(cuint).} = enum
+  wl_data_device_manager_dnd_action_1073743292* {.size: sizeof(cuint).} = enum
     WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE = 0,
     WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY = 1,
     WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE = 2,
@@ -558,28 +565,28 @@ else:
   static :
     hint("Declaration of " & "wl_client" & " already exists, not redeclaring")
 type
-  pid_t_1073742736 = compiler_pid_t_1073742739 ## Generated based on nimzo_ffi.h:40:17
-  compiler_pid_t_1073742738 = cint ## Generated based on /nimzo-native-dependency:154:25
-  timespec_1073742740 {.pure, inheritable, bycopy.} = object
-    tv_sec*: compiler_time_t_1073742743 ## Generated based on nimzo_ffi.h:11:8
-    tv_nsec*: compiler_syscall_slong_t_1073742745
-  compiler_time_t_1073742742 = clong ## Generated based on /nimzo-native-dependency:160:26
-  compiler_syscall_slong_t_1073742744 = clong ## Generated based on /nimzo-native-dependency:197:33
-  compiler_sighandler_t_1073742746 = proc (a0: cint): void {.cdecl.} ## Generated based on /nimzo-native-dependency:72:16
-  sigset_t_1073742748 = compiler_sigset_t_1073742755 ## Generated based on /nimzo-native-dependency:7:20
+  pid_t_1073742721 = compiler_pid_t_1073742724 ## Generated based on nimzo_ffi.h:40:17
+  compiler_pid_t_1073742723 = cint ## Generated based on /nimzo-native-dependency:154:25
+  timespec_1073742725 {.pure, inheritable, bycopy.} = object
+    tv_sec*: compiler_time_t_1073742728 ## Generated based on nimzo_ffi.h:11:8
+    tv_nsec*: compiler_syscall_slong_t_1073742730
+  compiler_time_t_1073742727 = clong ## Generated based on /nimzo-native-dependency:160:26
+  compiler_syscall_slong_t_1073742729 = clong ## Generated based on /nimzo-native-dependency:197:33
+  compiler_sighandler_t_1073742731 = proc (a0: cint): void {.cdecl.} ## Generated based on /nimzo-native-dependency:72:16
+  sigset_t_1073742733 = compiler_sigset_t_1073742740 ## Generated based on /nimzo-native-dependency:7:20
   sigaction_compiler_sigaction_handler_t {.union, bycopy.} = object
-    sa_handler*: compiler_sighandler_t_1073742747
-    sa_sigaction*: proc (a0: cint; a1: ptr siginfo_t_1073742753; a2: pointer): void {.
+    sa_handler*: compiler_sighandler_t_1073742732
+    sa_sigaction*: proc (a0: cint; a1: ptr siginfo_t_1073742738; a2: pointer): void {.
         cdecl.}
-  sigaction_1073742750 {.pure, inheritable, bycopy.} = object
+  sigaction_1073742735 {.pure, inheritable, bycopy.} = object
     compiler_sigaction_handler*: sigaction_compiler_sigaction_handler_t ## Generated based on nimzo_ffi.h:27:8
-    sa_mask*: compiler_sigset_t_1073742755
+    sa_mask*: compiler_sigset_t_1073742740
     sa_flags*: cint
     sa_restorer*: proc (): void {.cdecl.}
-  siginfo_t_1073742752 = siginfo_t_struct_1073743262 ## Generated based on /nimzo-native-dependency:124:5
-  compiler_sigset_t_1073742754 = compiler_sigset_t_struct_1073743264 ## Generated based on /nimzo-native-dependency:8:3
-  FILE_1073742756 = internal_IO_FILE_1073742759 ## Generated based on nimzo_ffi.h:7:25
-  internal_IO_FILE_1073742758 {.pure, inheritable, bycopy.} = object
+  siginfo_t_1073742737 = siginfo_t_struct_1073743253 ## Generated based on /nimzo-native-dependency:124:5
+  compiler_sigset_t_1073742739 = compiler_sigset_t_struct_1073743255 ## Generated based on /nimzo-native-dependency:8:3
+  FILE_1073742741 = internal_IO_FILE_1073742744 ## Generated based on nimzo_ffi.h:7:25
+  internal_IO_FILE_1073742743 {.pure, inheritable, bycopy.} = object
     internal_flags*: cint    ## Generated based on /nimzo-native-dependency:51:8
     internal_IO_read_ptr*: cstring
     internal_IO_read_end*: cstring
@@ -593,78 +600,80 @@ type
     internal_IO_backup_base*: cstring
     internal_IO_save_end*: cstring
     internal_markers*: ptr internal_IO_marker
-    internal_chain*: ptr internal_IO_FILE_1073742759
+    internal_chain*: ptr internal_IO_FILE_1073742744
     internal_fileno*: cint
     internal_flags2* {.bitsize: 24'i64.}: cint
     internal_short_backupbuf*: array[1'i64, cschar]
-    internal_old_offset*: compiler_off_t_1073743266
+    internal_old_offset*: compiler_off_t_1073743257
     internal_cur_column*: cushort
     internal_vtable_offset*: cschar
     internal_shortbuf*: array[1'i64, cschar]
     internal_lock*: pointer
-    internal_offset*: compiler_off64_t_1073743270
+    internal_offset*: compiler_off64_t_1073743261
     internal_codecvt*: ptr internal_IO_codecvt
     internal_wide_data*: ptr internal_IO_wide_data
-    internal_freeres_list*: ptr internal_IO_FILE_1073742759
+    internal_freeres_list*: ptr internal_IO_FILE_1073742744
     internal_freeres_buf*: pointer
-    internal_prevchain*: ptr ptr internal_IO_FILE_1073742759
+    internal_prevchain*: ptr ptr internal_IO_FILE_1073742744
     internal_mode*: cint
     internal_unused3*: cint
-    internal_total_written*: compiler_uint64_t_1073743272
+    internal_total_written*: compiler_uint64_t_1073743263
     internal_unused2*: array[8'i64, cschar]
-  uint_typedef_1073742760 = cuint ## Generated based on nimzo_ffi.h:150:22
-  div_t_1073742762 = div_t_struct_1073743274 ## Generated based on /nimzo-native-dependency:67:5
-  time_t_1073742764 = compiler_time_t_1073742743 ## Generated based on /nimzo-native-dependency:10:18
-  clockid_t_1073742766 = compiler_clockid_t_1073743276 ## Generated based on /nimzo-native-dependency:7:21
-  wl_list_1073742768 {.pure, inheritable, bycopy.} = object
-    prev*: ptr wl_list_1073742769 ## Generated based on nimzo_ffi.h:304:8
-    next*: ptr wl_list_1073742769
-  wl_array_1073742770 {.pure, inheritable, bycopy.} = object
+  uint_typedef_1073742745 = cuint ## Generated based on nimzo_ffi.h:150:22
+  div_t_1073742747 = div_t_struct_1073743265 ## Generated based on /nimzo-native-dependency:67:5
+  clock_t_1073742749 = compiler_clock_t_1073743267 ## Generated based on /nimzo-native-dependency:7:19
+  time_t_1073742751 = compiler_time_t_1073742728 ## Generated based on /nimzo-native-dependency:10:18
+  clockid_t_1073742753 = compiler_clockid_t_1073743269 ## Generated based on /nimzo-native-dependency:7:21
+  ssize_t_1073742755 = compiler_ssize_t_1073743271 ## Generated based on /nimzo-native-dependency:82:19
+  wl_list_1073742757 {.pure, inheritable, bycopy.} = object
+    prev*: ptr wl_list_1073742758 ## Generated based on nimzo_ffi.h:304:8
+    next*: ptr wl_list_1073742758
+  wl_array_1073742759 {.pure, inheritable, bycopy.} = object
     size*: csize_t           ## Generated based on nimzo_ffi.h:535:8
     alloc*: csize_t
     data*: pointer
-  wl_event_loop_fd_func_t_1073742772 = proc (a0: cint; a1: uint32; a2: pointer): cint {.
+  wl_event_loop_fd_func_t_1073742761 = proc (a0: cint; a1: uint32; a2: pointer): cint {.
       cdecl.}                ## Generated based on /nimzo-native-dependency:63:15
-  wl_event_loop_timer_func_t_1073742774 = proc (a0: pointer): cint {.cdecl.} ## Generated based on /nimzo-native-dependency:78:15
-  wl_event_loop_idle_func_t_1073742776 = proc (a0: pointer): void {.cdecl.} ## Generated based on /nimzo-native-dependency:107:16
-  wl_display_global_filter_func_t_1073742778 = proc (a0: ptr wl_client;
+  wl_event_loop_timer_func_t_1073742763 = proc (a0: pointer): cint {.cdecl.} ## Generated based on /nimzo-native-dependency:78:15
+  wl_event_loop_idle_func_t_1073742765 = proc (a0: pointer): void {.cdecl.} ## Generated based on /nimzo-native-dependency:107:16
+  wl_display_global_filter_func_t_1073742767 = proc (a0: ptr wl_client;
       a1: ptr wl_global; a2: pointer): bool {.cdecl.} ## Generated based on /nimzo-native-dependency:284:16
-  wl_interface_1073742780 {.pure, inheritable, bycopy.} = object
+  wl_interface_1073742769 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on /nimzo-native-dependency:232:8
     version*: cint
     method_count*: cint
-    methods*: ptr wl_message_1073743278
+    methods*: ptr wl_message_1073743273
     event_count*: cint
-    events*: ptr wl_message_1073743278
-  wl_listener_1073742782 {.pure, inheritable, bycopy.} = object
-    link*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:443:8
-    notify*: wl_notify_func_t_1073742785
-  wl_notify_func_t_1073742784 = proc (a0: ptr wl_listener_1073742783;
+    events*: ptr wl_message_1073743273
+  wl_listener_1073742771 {.pure, inheritable, bycopy.} = object
+    link*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:443:8
+    notify*: wl_notify_func_t_1073742774
+  wl_notify_func_t_1073742773 = proc (a0: ptr wl_listener_1073742772;
                                       a1: pointer): void {.cdecl.} ## Generated based on /nimzo-native-dependency:180:16
-  wl_signal_1073742786 {.pure, inheritable, bycopy.} = object
-    listener_list*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:464:8
-  wl_resource_1073742788 {.pure, inheritable, bycopy.} = object
-    object_field*: wl_object_1073743280 ## Generated based on /nimzo-native-dependency:64:8
-    destroy*: wl_resource_destroy_func_t_1073743282
-    link*: wl_list_1073742769
-    destroy_signal*: wl_signal_1073742787
+  wl_signal_1073742775 {.pure, inheritable, bycopy.} = object
+    listener_list*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:464:8
+  wl_resource_1073742777 {.pure, inheritable, bycopy.} = object
+    object_field*: wl_object_1073743275 ## Generated based on /nimzo-native-dependency:64:8
+    destroy*: wl_resource_destroy_func_t_1073743277
+    link*: wl_list_1073742758
+    destroy_signal*: wl_signal_1073742776
     client*: ptr wl_client
     data*: pointer
-  wlr_box_1073742829 {.pure, inheritable, bycopy.} = object
+  wlr_box_1073742818 {.pure, inheritable, bycopy.} = object
     x*: cint                 ## Generated based on nimzo_ffi.h:28:8
     y*: cint
     width*: cint
     height*: cint
   wlr_renderer_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    lost*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    lost*: wl_signal_1073742776
   wlr_renderer_features_t {.pure, inheritable, bycopy.} = object
     input_color_transform*: bool
     output_color_transform*: bool
     timeline*: bool
   wlr_renderer_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     impl*: ptr wlr_renderer_impl
-  wlr_renderer_1073742831 {.pure, inheritable, bycopy.} = object
+  wlr_renderer_1073742820 {.pure, inheritable, bycopy.} = object
     render_buffer_caps*: uint32 ## Generated based on nimzo_ffi.h:28:8
     color_encodings*: uint32
     events*: wlr_renderer_events_t
@@ -673,22 +682,22 @@ type
   wlr_backend_features_t {.pure, inheritable, bycopy.} = object
     timeline*: bool
   wlr_backend_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_input*: wl_signal_1073742787
-    new_output*: wl_signal_1073742787
-  wlr_backend_1073742833 {.pure, inheritable, bycopy.} = object
+    destroy*: wl_signal_1073742776
+    new_input*: wl_signal_1073742776
+    new_output*: wl_signal_1073742776
+  wlr_backend_1073742822 {.pure, inheritable, bycopy.} = object
     impl*: ptr wlr_backend_impl ## Generated based on nimzo_ffi.h:32:8
     buffer_caps*: uint32
     features*: wlr_backend_features_t
     events*: wlr_backend_events_t
-  wlr_drm_format_set_1073742835 {.pure, inheritable, bycopy.} = object
+  wlr_drm_format_set_1073742824 {.pure, inheritable, bycopy.} = object
     len*: csize_t            ## Generated based on /nimzo-native-dependency:51:8
     capacity*: csize_t
-    formats*: ptr wlr_drm_format_1073743284
+    formats*: ptr wlr_drm_format_1073743279
   wlr_buffer_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    release*: wl_signal_1073742787
-  wlr_buffer_1073742839 {.pure, inheritable, bycopy.} = object
+    destroy*: wl_signal_1073742776
+    release*: wl_signal_1073742776
+  wlr_buffer_1073742828 {.pure, inheritable, bycopy.} = object
     impl*: ptr wlr_buffer_impl ## Generated based on nimzo_ffi.h:51:8
     width*: cint
     height*: cint
@@ -696,38 +705,38 @@ type
     n_locks*: csize_t
     accessing_data_ptr*: bool
     events*: wlr_buffer_events_t
-    addons*: wlr_addon_set_1073742842
+    addons*: wlr_addon_set_1073742831
   wlr_addon_set_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    addons*: wl_list_1073742769
-  wlr_addon_set_1073742841 {.pure, inheritable, bycopy.} = object
+    addons*: wl_list_1073742758
+  wlr_addon_set_1073742830 {.pure, inheritable, bycopy.} = object
     WLR_PRIVATE*: wlr_addon_set_WLR_PRIVATE_t ## Generated based on /nimzo-native-dependency:14:8
-  wlr_output_mode_1073742843 {.pure, inheritable, bycopy.} = object
+  wlr_output_mode_1073742832 {.pure, inheritable, bycopy.} = object
     width*: int32            ## Generated based on nimzo_ffi.h:31:8
     height*: int32
     refresh*: int32
     preferred*: bool
-    picture_aspect_ratio*: wlr_output_mode_aspect_ratio_1073742846
-    link*: wl_list_1073742769
+    picture_aspect_ratio*: wlr_output_mode_aspect_ratio_1073742835
+    link*: wl_list_1073742758
   wlr_output_state_custom_mode_t {.pure, inheritable, bycopy.} = object
     width*: int32
     height*: int32
     refresh*: int32
-  wlr_output_state_1073742847 {.pure, inheritable, bycopy.} = object
+  wlr_output_state_1073742836 {.pure, inheritable, bycopy.} = object
     committed*: uint32       ## Generated based on nimzo_ffi.h:114:8
     allow_reconfiguration*: bool
-    damage*: pixman_region32_t_1073742850
+    damage*: pixman_region32_t_1073742839
     enabled*: bool
     scale*: cfloat
-    transform*: wl_output_transform_1073742799
+    transform*: wl_output_transform_1073742788
     adaptive_sync_enabled*: bool
     render_format*: uint32
-    subpixel*: wl_output_subpixel_1073742852
-    buffer*: ptr wlr_buffer_1073742840
-    buffer_src_box*: wlr_fbox_1073742854
-    buffer_dst_box*: wlr_box_1073742830
+    subpixel*: wl_output_subpixel_1073742841
+    buffer*: ptr wlr_buffer_1073742829
+    buffer_src_box*: wlr_fbox_1073742843
+    buffer_dst_box*: wlr_box_1073742819
     tearing_page_flip*: bool
-    mode_type*: wlr_output_state_mode_type_1073742856
-    mode*: ptr wlr_output_mode_1073742844
+    mode_type*: wlr_output_state_mode_type_1073742845
+    mode*: ptr wlr_output_mode_1073742833
     custom_mode*: wlr_output_state_custom_mode_t
     layers*: ptr wlr_output_layer_state
     layers_len*: csize_t
@@ -736,9 +745,9 @@ type
     signal_timeline*: ptr wlr_drm_syncobj_timeline
     signal_point*: uint64
     color_transform*: ptr wlr_color_transform
-    image_description*: ptr wlr_output_image_description_1073742858
-  pixman_region32_t_1073742849 = pixman_region32_1073743286 ## Generated based on /nimzo-native-dependency:619:33
-  wlr_fbox_1073742853 {.pure, inheritable, bycopy.} = object
+    image_description*: ptr wlr_output_image_description_1073742847
+  pixman_region32_t_1073742838 = pixman_region32_1073743281 ## Generated based on /nimzo-native-dependency:619:33
+  wlr_fbox_1073742842 {.pure, inheritable, bycopy.} = object
     x*: cdouble              ## Generated based on /nimzo-native-dependency:38:8
     y*: cdouble
     width*: cdouble
@@ -746,35 +755,35 @@ type
   wlr_output_image_description_mastering_luminance_t {.pure, inheritable, bycopy.} = object
     min*: cdouble
     max*: cdouble
-  wlr_output_image_description_1073742857 {.pure, inheritable, bycopy.} = object
-    primaries*: wlr_color_named_primaries_1073743120 ## Generated based on /nimzo-native-dependency:99:8
-    transfer_function*: wlr_color_transfer_function_1073743118
-    mastering_display_primaries*: wlr_color_primaries_1073742864
+  wlr_output_image_description_1073742846 {.pure, inheritable, bycopy.} = object
+    primaries*: wlr_color_named_primaries_1073743111 ## Generated based on /nimzo-native-dependency:99:8
+    transfer_function*: wlr_color_transfer_function_1073743109
+    mastering_display_primaries*: wlr_color_primaries_1073742853
     mastering_luminance*: wlr_output_image_description_mastering_luminance_t
     max_cll*: cdouble
     max_fall*: cdouble
   wlr_output_events_t {.pure, inheritable, bycopy.} = object
-    frame*: wl_signal_1073742787
-    damage*: wl_signal_1073742787
-    needs_frame*: wl_signal_1073742787
-    precommit*: wl_signal_1073742787
-    commit*: wl_signal_1073742787
-    present*: wl_signal_1073742787
-    bind_field*: wl_signal_1073742787
-    description*: wl_signal_1073742787
-    request_state*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    frame*: wl_signal_1073742776
+    damage*: wl_signal_1073742776
+    needs_frame*: wl_signal_1073742776
+    precommit*: wl_signal_1073742776
+    commit*: wl_signal_1073742776
+    present*: wl_signal_1073742776
+    bind_field*: wl_signal_1073742776
+    description*: wl_signal_1073742776
+    request_state*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_output_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-    image_description_value*: wlr_output_image_description_1073742858
+    display_destroy*: wl_listener_1073742772
+    image_description_value*: wlr_output_image_description_1073742847
     color_transform*: ptr wlr_color_transform
-    default_primaries_value*: wlr_color_primaries_1073742864
-  wlr_output_1073742859 {.pure, inheritable, bycopy.} = object
-    impl*: ptr wlr_output_impl_1073742862 ## Generated based on nimzo_ffi.h:179:8
-    backend*: ptr wlr_backend_1073742834
+    default_primaries_value*: wlr_color_primaries_1073742853
+  wlr_output_1073742848 {.pure, inheritable, bycopy.} = object
+    impl*: ptr wlr_output_impl_1073742851 ## Generated based on nimzo_ffi.h:179:8
+    backend*: ptr wlr_backend_1073742823
     event_loop*: ptr wl_event_loop
     global*: ptr wl_global
-    resources*: wl_list_1073742769
+    resources*: wl_list_1073742758
     name*: cstring
     description*: cstring
     make*: cstring
@@ -782,9 +791,9 @@ type
     serial*: cstring
     phys_width*: int32
     phys_height*: int32
-    default_primaries*: ptr wlr_color_primaries_1073742864
-    modes*: wl_list_1073742769
-    current_mode*: ptr wlr_output_mode_1073742844
+    default_primaries*: ptr wlr_color_primaries_1073742853
+    modes*: wl_list_1073742758
+    current_mode*: ptr wlr_output_mode_1073742833
     width*: int32
     height*: int32
     refresh*: int32
@@ -792,11 +801,11 @@ type
     supported_transfer_functions*: uint32
     enabled*: bool
     scale*: cfloat
-    subpixel*: wl_output_subpixel_1073742852
-    transform*: wl_output_transform_1073742799
-    adaptive_sync_status*: wlr_output_adaptive_sync_status_1073742866
+    subpixel*: wl_output_subpixel_1073742841
+    transform*: wl_output_transform_1073742788
+    adaptive_sync_status*: wlr_output_adaptive_sync_status_1073742855
     render_format*: uint32
-    image_description*: ptr wlr_output_image_description_1073742858
+    image_description*: ptr wlr_output_image_description_1073742847
     adaptive_sync_supported*: bool
     needs_frame*: bool
     frame_pending*: bool
@@ -806,88 +815,88 @@ type
     idle_frame*: ptr wl_event_source
     idle_done*: ptr wl_event_source
     attach_render_locks*: cint
-    cursors*: wl_list_1073742769
-    hardware_cursor*: ptr wlr_output_cursor_1073742868
+    cursors*: wl_list_1073742758
+    hardware_cursor*: ptr wlr_output_cursor_1073742857
     cursor_swapchain*: ptr wlr_swapchain
-    cursor_front_buffer*: ptr wlr_buffer_1073742840
+    cursor_front_buffer*: ptr wlr_buffer_1073742829
     software_cursor_locks*: cint
-    layers*: wl_list_1073742769
-    allocator*: ptr wlr_allocator_1073742870
-    renderer*: ptr wlr_renderer_1073742832
+    layers*: wl_list_1073742758
+    allocator*: ptr wlr_allocator_1073742859
+    renderer*: ptr wlr_renderer_1073742821
     swapchain*: ptr wlr_swapchain
-    addons*: wlr_addon_set_1073742842
+    addons*: wlr_addon_set_1073742831
     data*: pointer
     WLR_PRIVATE*: wlr_output_WLR_PRIVATE_t
-  wlr_output_impl_1073742861 {.pure, inheritable, bycopy.} = object
-    set_cursor*: proc (a0: ptr wlr_output_1073742860; a1: ptr wlr_buffer_1073742840;
+  wlr_output_impl_1073742850 {.pure, inheritable, bycopy.} = object
+    set_cursor*: proc (a0: ptr wlr_output_1073742849; a1: ptr wlr_buffer_1073742829;
                        a2: cint; a3: cint): bool {.cdecl.} ## Generated based on /nimzo-native-dependency:37:8
-    move_cursor*: proc (a0: ptr wlr_output_1073742860; a1: cint; a2: cint): bool {.
+    move_cursor*: proc (a0: ptr wlr_output_1073742849; a1: cint; a2: cint): bool {.
         cdecl.}
-    destroy*: proc (a0: ptr wlr_output_1073742860): void {.cdecl.}
-    test*: proc (a0: ptr wlr_output_1073742860; a1: ptr wlr_output_state_1073742848): bool {.
+    destroy*: proc (a0: ptr wlr_output_1073742849): void {.cdecl.}
+    test*: proc (a0: ptr wlr_output_1073742849; a1: ptr wlr_output_state_1073742837): bool {.
         cdecl.}
-    commit*: proc (a0: ptr wlr_output_1073742860; a1: ptr wlr_output_state_1073742848): bool {.
+    commit*: proc (a0: ptr wlr_output_1073742849; a1: ptr wlr_output_state_1073742837): bool {.
         cdecl.}
-    get_gamma_size*: proc (a0: ptr wlr_output_1073742860): csize_t {.cdecl.}
-    get_cursor_formats*: proc (a0: ptr wlr_output_1073742860; a1: uint32): ptr wlr_drm_format_set_1073742836 {.
+    get_gamma_size*: proc (a0: ptr wlr_output_1073742849): csize_t {.cdecl.}
+    get_cursor_formats*: proc (a0: ptr wlr_output_1073742849; a1: uint32): ptr wlr_drm_format_set_1073742825 {.
         cdecl.}
-    get_cursor_sizes*: proc (a0: ptr wlr_output_1073742860; a1: ptr csize_t): ptr wlr_output_cursor_size_1073743288 {.
+    get_cursor_sizes*: proc (a0: ptr wlr_output_1073742849; a1: ptr csize_t): ptr wlr_output_cursor_size_1073743283 {.
         cdecl.}
-    get_primary_formats*: proc (a0: ptr wlr_output_1073742860; a1: uint32): ptr wlr_drm_format_set_1073742836 {.
+    get_primary_formats*: proc (a0: ptr wlr_output_1073742849; a1: uint32): ptr wlr_drm_format_set_1073742825 {.
         cdecl.}
-  wlr_color_primaries_1073742863 {.pure, inheritable, bycopy.} = object
-    red*: wlr_color_cie1931_xy_1073743290 ## Generated based on /nimzo-native-dependency:96:8
-    green*: wlr_color_cie1931_xy_1073743290
-    blue*: wlr_color_cie1931_xy_1073743290
-    white*: wlr_color_cie1931_xy_1073743290
+  wlr_color_primaries_1073742852 {.pure, inheritable, bycopy.} = object
+    red*: wlr_color_cie1931_xy_1073743285 ## Generated based on /nimzo-native-dependency:96:8
+    green*: wlr_color_cie1931_xy_1073743285
+    blue*: wlr_color_cie1931_xy_1073743285
+    white*: wlr_color_cie1931_xy_1073743285
   wlr_output_cursor_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    renderer_destroy*: wl_listener_1073742783
+    renderer_destroy*: wl_listener_1073742772
     color_transform*: ptr wlr_color_transform
-  wlr_output_cursor_1073742867 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on /nimzo-native-dependency:39:8
+  wlr_output_cursor_1073742856 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on /nimzo-native-dependency:39:8
     x*: cdouble
     y*: cdouble
     enabled*: bool
     visible*: bool
     width*: uint32
     height*: uint32
-    src_box*: wlr_fbox_1073742854
-    transform*: wl_output_transform_1073742799
+    src_box*: wlr_fbox_1073742843
+    transform*: wl_output_transform_1073742788
     hotspot_x*: int32
     hotspot_y*: int32
-    texture*: ptr wlr_texture_1073743126
+    texture*: ptr wlr_texture_1073743117
     own_texture*: bool
     wait_timeline*: ptr wlr_drm_syncobj_timeline
     wait_point*: uint64
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     WLR_PRIVATE*: wlr_output_cursor_WLR_PRIVATE_t
   wlr_allocator_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_allocator_1073742869 {.pure, inheritable, bycopy.} = object
-    impl*: ptr wlr_allocator_interface_1073742882 ## Generated based on nimzo_ffi.h:38:8
+    destroy*: wl_signal_1073742776
+  wlr_allocator_1073742858 {.pure, inheritable, bycopy.} = object
+    impl*: ptr wlr_allocator_interface_1073742871 ## Generated based on nimzo_ffi.h:38:8
     buffer_caps*: uint32
     events*: wlr_allocator_events_t
-  wlr_output_event_present_1073742871 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on nimzo_ffi.h:308:8
+  wlr_output_event_present_1073742860 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on nimzo_ffi.h:308:8
     commit_seq*: uint32
     presented*: bool
-    when_field*: timespec_1073742741
+    when_field*: timespec_1073742726
     seq*: cuint
     refresh*: cint
     flags*: uint32
-  wlr_output_event_request_state_1073742873 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on nimzo_ffi.h:330:8
-    state*: ptr wlr_output_state_1073742848
-  wlr_backend_output_state_1073742875 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on nimzo_ffi.h:21:8
-    base*: wlr_output_state_1073742848
+  wlr_output_event_request_state_1073742862 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on nimzo_ffi.h:330:8
+    state*: ptr wlr_output_state_1073742837
+  wlr_backend_output_state_1073742864 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on nimzo_ffi.h:21:8
+    base*: wlr_output_state_1073742837
   wlr_session_events_t {.pure, inheritable, bycopy.} = object
-    active*: wl_signal_1073742787
-    add_drm_card*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    active*: wl_signal_1073742776
+    add_drm_card*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_session_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    event_loop_destroy*: wl_listener_1073742783
-  wlr_session_1073742877 {.pure, inheritable, bycopy.} = object
+    event_loop_destroy*: wl_listener_1073742772
+  wlr_session_1073742866 {.pure, inheritable, bycopy.} = object
     active*: bool            ## Generated based on nimzo_ffi.h:39:8
     seat*: array[256'i64, cschar]
     udev*: ptr udev
@@ -895,43 +904,43 @@ type
     udev_event*: ptr wl_event_source
     seat_handle*: ptr libseat
     libseat_event*: ptr wl_event_source
-    devices*: wl_list_1073742769
+    devices*: wl_list_1073742758
     event_loop*: ptr wl_event_loop
     events*: wlr_session_events_t
     WLR_PRIVATE*: wlr_session_WLR_PRIVATE_t
   wlr_input_device_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_input_device_1073742879 {.pure, inheritable, bycopy.} = object
-    type_field*: wlr_input_device_type_1073742918 ## Generated based on nimzo_ffi.h:40:8
+    destroy*: wl_signal_1073742776
+  wlr_input_device_1073742868 {.pure, inheritable, bycopy.} = object
+    type_field*: wlr_input_device_type_1073742909 ## Generated based on nimzo_ffi.h:40:8
     name*: cstring
     events*: wlr_input_device_events_t
     data*: pointer
-  wlr_allocator_interface_1073742881 {.pure, inheritable, bycopy.} = object
-    create_buffer*: proc (a0: ptr wlr_allocator_1073742870; a1: cint; a2: cint;
-                          a3: ptr wlr_drm_format_1073743284): ptr wlr_buffer_1073742840 {.
+  wlr_allocator_interface_1073742870 {.pure, inheritable, bycopy.} = object
+    create_buffer*: proc (a0: ptr wlr_allocator_1073742859; a1: cint; a2: cint;
+                          a3: ptr wlr_drm_format_1073743279): ptr wlr_buffer_1073742829 {.
         cdecl.}              ## Generated based on /nimzo-native-dependency:19:8
-    destroy*: proc (a0: ptr wlr_allocator_1073742870): void {.cdecl.}
+    destroy*: proc (a0: ptr wlr_allocator_1073742859): void {.cdecl.}
   wlr_alpha_modifier_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_alpha_modifier_v1_1073742883 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_alpha_modifier_v1_1073742872 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:20:8
     WLR_PRIVATE*: wlr_alpha_modifier_v1_WLR_PRIVATE_t
   wlr_surface_events_t {.pure, inheritable, bycopy.} = object
-    client_commit*: wl_signal_1073742787
-    commit*: wl_signal_1073742787
-    map*: wl_signal_1073742787
-    unmap*: wl_signal_1073742787
-    new_subsurface*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    client_commit*: wl_signal_1073742776
+    commit*: wl_signal_1073742776
+    map*: wl_signal_1073742776
+    unmap*: wl_signal_1073742776
+    new_subsurface*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_surface_WLR_PRIVATE_t_previous_t {.pure, inheritable, bycopy.} = object
     scale*: int32
-    transform*: wl_output_transform_1073742799
+    transform*: wl_output_transform_1073742788
     width*: cint
     height*: cint
     buffer_width*: cint
     buffer_height*: cint
   wlr_surface_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    role_resource_destroy*: wl_listener_1073742783
+    role_resource_destroy*: wl_listener_1073742772
     previous*: wlr_surface_WLR_PRIVATE_t_previous_t
     unmap_commit*: bool
     opaque*: bool
@@ -939,188 +948,188 @@ type
     pending_rejected*: bool
     preferred_buffer_scale*: int32
     preferred_buffer_transform_sent*: bool
-    preferred_buffer_transform*: wl_output_transform_1073742799
-    synced*: wl_list_1073742769
+    preferred_buffer_transform*: wl_output_transform_1073742788
+    synced*: wl_list_1073742758
     synced_len*: csize_t
-    pending_buffer_resource*: ptr wl_resource_1073742789
-    pending_buffer_resource_destroy*: wl_listener_1073742783
-  wlr_surface_1073742885 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:135:8
-    compositor*: ptr wlr_compositor_1073742888
-    buffer*: ptr wlr_client_buffer_1073742890
-    buffer_damage*: pixman_region32_t_1073742850
-    opaque_region*: pixman_region32_t_1073742850
-    input_region*: pixman_region32_t_1073742850
-    current*: wlr_surface_state_1073742892
-    pending*: wlr_surface_state_1073742892
-    cached*: wl_list_1073742769
+    pending_buffer_resource*: ptr wl_resource_1073742778
+    pending_buffer_resource_destroy*: wl_listener_1073742772
+  wlr_surface_1073742876 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:135:8
+    compositor*: ptr wlr_compositor_1073742879
+    buffer*: ptr wlr_client_buffer_1073742881
+    buffer_damage*: pixman_region32_t_1073742839
+    opaque_region*: pixman_region32_t_1073742839
+    input_region*: pixman_region32_t_1073742839
+    current*: wlr_surface_state_1073742883
+    pending*: wlr_surface_state_1073742883
+    cached*: wl_list_1073742758
     mapped*: bool
-    role*: ptr wlr_surface_role_1073742894
-    role_resource*: ptr wl_resource_1073742789
+    role*: ptr wlr_surface_role_1073742885
+    role_resource*: ptr wl_resource_1073742778
     events*: wlr_surface_events_t
-    current_outputs*: wl_list_1073742769
-    addons*: wlr_addon_set_1073742842
+    current_outputs*: wl_list_1073742758
+    addons*: wlr_addon_set_1073742831
     data*: pointer
     WLR_PRIVATE*: wlr_surface_WLR_PRIVATE_t
   wlr_compositor_events_t {.pure, inheritable, bycopy.} = object
-    new_surface*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_surface*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_compositor_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-    renderer_destroy*: wl_listener_1073742783
-  wlr_compositor_1073742887 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+    renderer_destroy*: wl_listener_1073742772
+  wlr_compositor_1073742878 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:276:8
-    renderer*: ptr wlr_renderer_1073742832
+    renderer*: ptr wlr_renderer_1073742821
     events*: wlr_compositor_events_t
     WLR_PRIVATE*: wlr_compositor_WLR_PRIVATE_t
   wlr_client_buffer_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    source_destroy*: wl_listener_1073742783
-    renderer_destroy*: wl_listener_1073742783
+    source_destroy*: wl_listener_1073742772
+    renderer_destroy*: wl_listener_1073742772
     n_ignore_locks*: csize_t
-  wlr_client_buffer_1073742889 {.pure, inheritable, bycopy.} = object
-    base*: wlr_buffer_1073742840 ## Generated based on /nimzo-native-dependency:157:8
-    texture*: ptr wlr_texture_1073743126
-    source*: ptr wlr_buffer_1073742840
+  wlr_client_buffer_1073742880 {.pure, inheritable, bycopy.} = object
+    base*: wlr_buffer_1073742829 ## Generated based on /nimzo-native-dependency:157:8
+    texture*: ptr wlr_texture_1073743117
+    source*: ptr wlr_buffer_1073742829
     WLR_PRIVATE*: wlr_client_buffer_WLR_PRIVATE_t
   wlr_surface_state_viewport_t {.pure, inheritable, bycopy.} = object
     has_src*: bool
     has_dst*: bool
-    src*: wlr_fbox_1073742854
+    src*: wlr_fbox_1073742843
     dst_width*: cint
     dst_height*: cint
-  wlr_surface_state_1073742891 {.pure, inheritable, bycopy.} = object
+  wlr_surface_state_1073742882 {.pure, inheritable, bycopy.} = object
     committed*: uint32       ## Generated based on /nimzo-native-dependency:35:8
     seq*: uint32
-    buffer*: ptr wlr_buffer_1073742840
+    buffer*: ptr wlr_buffer_1073742829
     dx*: int32
     dy*: int32
-    surface_damage*: pixman_region32_t_1073742850
-    buffer_damage*: pixman_region32_t_1073742850
-    opaque*: pixman_region32_t_1073742850
-    input*: pixman_region32_t_1073742850
-    transform*: wl_output_transform_1073742799
+    surface_damage*: pixman_region32_t_1073742839
+    buffer_damage*: pixman_region32_t_1073742839
+    opaque*: pixman_region32_t_1073742839
+    input*: pixman_region32_t_1073742839
+    transform*: wl_output_transform_1073742788
     scale*: int32
-    frame_callback_list*: wl_list_1073742769
+    frame_callback_list*: wl_list_1073742758
     width*: cint
     height*: cint
     buffer_width*: cint
     buffer_height*: cint
-    subsurfaces_below*: wl_list_1073742769
-    subsurfaces_above*: wl_list_1073742769
+    subsurfaces_below*: wl_list_1073742758
+    subsurfaces_above*: wl_list_1073742758
     viewport*: wlr_surface_state_viewport_t
     cached_state_locks*: csize_t
-    cached_state_link*: wl_list_1073742769
-    synced*: wl_array_1073742771
-  wlr_surface_role_1073742893 {.pure, inheritable, bycopy.} = object
+    cached_state_link*: wl_list_1073742758
+    synced*: wl_array_1073742760
+  wlr_surface_role_1073742884 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on /nimzo-native-dependency:78:8
     no_object*: bool
-    client_commit*: proc (a0: ptr wlr_surface_1073742886): void {.cdecl.}
-    commit*: proc (a0: ptr wlr_surface_1073742886): void {.cdecl.}
-    map*: proc (a0: ptr wlr_surface_1073742886): void {.cdecl.}
-    unmap*: proc (a0: ptr wlr_surface_1073742886): void {.cdecl.}
-    destroy*: proc (a0: ptr wlr_surface_1073742886): void {.cdecl.}
-  wlr_surface_iterator_func_t_1073742895 = proc (a0: ptr wlr_surface_1073742886;
+    client_commit*: proc (a0: ptr wlr_surface_1073742877): void {.cdecl.}
+    commit*: proc (a0: ptr wlr_surface_1073742877): void {.cdecl.}
+    map*: proc (a0: ptr wlr_surface_1073742877): void {.cdecl.}
+    unmap*: proc (a0: ptr wlr_surface_1073742877): void {.cdecl.}
+    destroy*: proc (a0: ptr wlr_surface_1073742877): void {.cdecl.}
+  wlr_surface_iterator_func_t_1073742886 = proc (a0: ptr wlr_surface_1073742877;
       a1: cint; a2: cint; a3: pointer): void {.cdecl.} ## Generated based on /nimzo-native-dependency:291:16
   wlr_output_layout_events_t {.pure, inheritable, bycopy.} = object
-    add*: wl_signal_1073742787
-    change*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    add*: wl_signal_1073742776
+    change*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_output_layout_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_output_layout_1073742897 {.pure, inheritable, bycopy.} = object
-    outputs*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:27:8
+    display_destroy*: wl_listener_1073742772
+  wlr_output_layout_1073742888 {.pure, inheritable, bycopy.} = object
+    outputs*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:27:8
     display*: ptr wl_display
     events*: wlr_output_layout_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_output_layout_WLR_PRIVATE_t
   wlr_output_layout_output_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_output_layout_output_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    addon*: wlr_addon_1073743108
-    commit*: wl_listener_1073742783
-  wlr_output_layout_output_1073742899 {.pure, inheritable, bycopy.} = object
-    layout*: ptr wlr_output_layout_1073742898 ## Generated based on /nimzo-native-dependency:44:8
-    output*: ptr wlr_output_1073742860
+    addon*: wlr_addon_1073743099
+    commit*: wl_listener_1073742772
+  wlr_output_layout_output_1073742890 {.pure, inheritable, bycopy.} = object
+    layout*: ptr wlr_output_layout_1073742889 ## Generated based on /nimzo-native-dependency:44:8
+    output*: ptr wlr_output_1073742849
     x*: cint
     y*: cint
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     auto_configured*: bool
     events*: wlr_output_layout_output_events_t
     WLR_PRIVATE*: wlr_output_layout_output_WLR_PRIVATE_t
   wlr_cursor_events_t {.pure, inheritable, bycopy.} = object
-    motion*: wl_signal_1073742787
-    motion_absolute*: wl_signal_1073742787
-    button*: wl_signal_1073742787
-    axis*: wl_signal_1073742787
-    frame*: wl_signal_1073742787
-    swipe_begin*: wl_signal_1073742787
-    swipe_update*: wl_signal_1073742787
-    swipe_end*: wl_signal_1073742787
-    pinch_begin*: wl_signal_1073742787
-    pinch_update*: wl_signal_1073742787
-    pinch_end*: wl_signal_1073742787
-    hold_begin*: wl_signal_1073742787
-    hold_end*: wl_signal_1073742787
-    touch_up*: wl_signal_1073742787
-    touch_down*: wl_signal_1073742787
-    touch_motion*: wl_signal_1073742787
-    touch_cancel*: wl_signal_1073742787
-    touch_frame*: wl_signal_1073742787
-    tablet_tool_axis*: wl_signal_1073742787
-    tablet_tool_proximity*: wl_signal_1073742787
-    tablet_tool_tip*: wl_signal_1073742787
-    tablet_tool_button*: wl_signal_1073742787
-  wlr_cursor_1073742903 {.pure, inheritable, bycopy.} = object
+    motion*: wl_signal_1073742776
+    motion_absolute*: wl_signal_1073742776
+    button*: wl_signal_1073742776
+    axis*: wl_signal_1073742776
+    frame*: wl_signal_1073742776
+    swipe_begin*: wl_signal_1073742776
+    swipe_update*: wl_signal_1073742776
+    swipe_end*: wl_signal_1073742776
+    pinch_begin*: wl_signal_1073742776
+    pinch_update*: wl_signal_1073742776
+    pinch_end*: wl_signal_1073742776
+    hold_begin*: wl_signal_1073742776
+    hold_end*: wl_signal_1073742776
+    touch_up*: wl_signal_1073742776
+    touch_down*: wl_signal_1073742776
+    touch_motion*: wl_signal_1073742776
+    touch_cancel*: wl_signal_1073742776
+    touch_frame*: wl_signal_1073742776
+    tablet_tool_axis*: wl_signal_1073742776
+    tablet_tool_proximity*: wl_signal_1073742776
+    tablet_tool_tip*: wl_signal_1073742776
+    tablet_tool_button*: wl_signal_1073742776
+  wlr_cursor_1073742894 {.pure, inheritable, bycopy.} = object
     state*: ptr wlr_cursor_state ## Generated based on nimzo_ffi.h:33:8
     x*: cdouble
     y*: cdouble
     events*: wlr_cursor_events_t
     data*: pointer
-  wlr_xcursor_manager_1073742905 {.pure, inheritable, bycopy.} = object
+  wlr_xcursor_manager_1073742896 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on nimzo_ffi.h:30:8
     size*: uint32
-    scaled_themes*: wl_list_1073742769
+    scaled_themes*: wl_list_1073742758
   wlr_cursor_shape_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    request_set_shape*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    request_set_shape*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_cursor_shape_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_cursor_shape_manager_v1_1073742907 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_cursor_shape_manager_v1_1073742898 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:21:8
     events*: wlr_cursor_shape_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_cursor_shape_manager_v1_WLR_PRIVATE_t
-  wlr_cursor_shape_manager_v1_request_set_shape_event_1073742909 {.pure,
+  wlr_cursor_shape_manager_v1_request_set_shape_event_1073742900 {.pure,
       inheritable, bycopy.} = object
-    seat_client*: ptr wlr_seat_client_1073742912 ## Generated based on nimzo_ffi.h:41:8
-    device_type*: wlr_cursor_shape_manager_v1_device_type_1073742914
+    seat_client*: ptr wlr_seat_client_1073742903 ## Generated based on nimzo_ffi.h:41:8
+    device_type*: wlr_cursor_shape_manager_v1_device_type_1073742905
     tablet_tool*: ptr wlr_tablet_v2_tablet_tool
     serial*: uint32
-    shape*: wp_cursor_shape_device_v1_shape_1073742916
+    shape*: wp_cursor_shape_device_v1_shape_1073742907
   wlr_seat_client_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_seat_client_value120_t {.pure, inheritable, bycopy.} = object
     acc_discrete*: array[2'i64, int32]
     last_discrete*: array[2'i64, int32]
     acc_axis*: array[2'i64, cdouble]
-  wlr_seat_client_1073742911 {.pure, inheritable, bycopy.} = object
+  wlr_seat_client_1073742902 {.pure, inheritable, bycopy.} = object
     client*: ptr wl_client   ## Generated based on /nimzo-native-dependency:37:8
-    seat*: ptr wlr_seat_1073742964
-    link*: wl_list_1073742769
-    resources*: wl_list_1073742769
-    pointers*: wl_list_1073742769
-    keyboards*: wl_list_1073742769
-    touches*: wl_list_1073742769
-    data_devices*: wl_list_1073742769
+    seat*: ptr wlr_seat_1073742955
+    link*: wl_list_1073742758
+    resources*: wl_list_1073742758
+    pointers*: wl_list_1073742758
+    keyboards*: wl_list_1073742758
+    touches*: wl_list_1073742758
+    data_devices*: wl_list_1073742758
     events*: wlr_seat_client_events_t
-    serials*: wlr_serial_ringset_1073743292
+    serials*: wlr_serial_ringset_1073743287
     needs_touch_frame*: bool
     value120*: wlr_seat_client_value120_t
-  xkb_keycode_t_1073742919 = uint32 ## Generated based on nimzo_ffi.h:113:18
-  xkb_keysym_t_1073742921 = uint32 ## Generated based on nimzo_ffi.h:153:18
-  xkb_layout_index_t_1073742923 = uint32 ## Generated based on nimzo_ffi.h:183:18
-  xkb_level_index_t_1073742925 = uint32 ## Generated based on nimzo_ffi.h:199:18
-  xkb_rule_names_1073742927 {.pure, inheritable, bycopy.} = object
+  xkb_keycode_t_1073742910 = uint32 ## Generated based on nimzo_ffi.h:113:18
+  xkb_keysym_t_1073742912 = uint32 ## Generated based on nimzo_ffi.h:153:18
+  xkb_layout_index_t_1073742914 = uint32 ## Generated based on nimzo_ffi.h:183:18
+  xkb_level_index_t_1073742916 = uint32 ## Generated based on nimzo_ffi.h:199:18
+  xkb_rule_names_1073742918 {.pure, inheritable, bycopy.} = object
     rules*: cstring          ## Generated based on nimzo_ffi.h:434:8
     model*: cstring
     layout*: cstring
@@ -1130,178 +1139,178 @@ type
     rate*: int32
     delay*: int32
   wlr_keyboard_events_t {.pure, inheritable, bycopy.} = object
-    key*: wl_signal_1073742787
-    modifiers*: wl_signal_1073742787
-    keymap*: wl_signal_1073742787
-    repeat_info*: wl_signal_1073742787
-  wlr_keyboard_1073742935 {.pure, inheritable, bycopy.} = object
-    base*: wlr_input_device_1073742880 ## Generated based on nimzo_ffi.h:53:8
+    key*: wl_signal_1073742776
+    modifiers*: wl_signal_1073742776
+    keymap*: wl_signal_1073742776
+    repeat_info*: wl_signal_1073742776
+  wlr_keyboard_1073742926 {.pure, inheritable, bycopy.} = object
+    base*: wlr_input_device_1073742869 ## Generated based on nimzo_ffi.h:53:8
     impl*: ptr wlr_keyboard_impl
-    group*: ptr wlr_keyboard_group_1073742938
+    group*: ptr wlr_keyboard_group_1073742929
     keymap_string*: cstring
     keymap_size*: csize_t
     keymap_fd*: cint
     keymap*: ptr xkb_keymap
     xkb_state*: ptr xkb_state
-    led_indexes*: array[5'i64, xkb_led_index_t_1073742940]
-    mod_indexes*: array[8'i64, xkb_mod_index_t_1073742942]
+    led_indexes*: array[5'i64, xkb_led_index_t_1073742931]
+    mod_indexes*: array[8'i64, xkb_mod_index_t_1073742933]
     leds*: uint32
     keycodes*: array[32'i64, uint32]
     num_keycodes*: csize_t
-    modifiers*: wlr_keyboard_modifiers_1073742944
+    modifiers*: wlr_keyboard_modifiers_1073742935
     repeat_info*: wlr_keyboard_repeat_info_t
     events*: wlr_keyboard_events_t
     data*: pointer
   wlr_keyboard_group_events_t {.pure, inheritable, bycopy.} = object
-    enter*: wl_signal_1073742787
-    leave*: wl_signal_1073742787
-  wlr_keyboard_group_1073742937 {.pure, inheritable, bycopy.} = object
-    keyboard*: wlr_keyboard_1073742936 ## Generated based on nimzo_ffi.h:15:8
-    devices*: wl_list_1073742769
-    keys*: wl_list_1073742769
+    enter*: wl_signal_1073742776
+    leave*: wl_signal_1073742776
+  wlr_keyboard_group_1073742928 {.pure, inheritable, bycopy.} = object
+    keyboard*: wlr_keyboard_1073742927 ## Generated based on nimzo_ffi.h:15:8
+    devices*: wl_list_1073742758
+    keys*: wl_list_1073742758
     events*: wlr_keyboard_group_events_t
     data*: pointer
-  xkb_led_index_t_1073742939 = uint32 ## Generated based on /nimzo-native-dependency:255:18
-  xkb_mod_index_t_1073742941 = uint32 ## Generated based on /nimzo-native-dependency:224:18
-  wlr_keyboard_modifiers_1073742943 {.pure, inheritable, bycopy.} = object
-    depressed*: xkb_mod_mask_t_1073743294 ## Generated based on /nimzo-native-dependency:46:8
-    latched*: xkb_mod_mask_t_1073743294
-    locked*: xkb_mod_mask_t_1073743294
-    group*: xkb_layout_index_t_1073742924
-  wlr_keyboard_key_event_1073742945 {.pure, inheritable, bycopy.} = object
+  xkb_led_index_t_1073742930 = uint32 ## Generated based on /nimzo-native-dependency:255:18
+  xkb_mod_index_t_1073742932 = uint32 ## Generated based on /nimzo-native-dependency:224:18
+  wlr_keyboard_modifiers_1073742934 {.pure, inheritable, bycopy.} = object
+    depressed*: xkb_mod_mask_t_1073743289 ## Generated based on /nimzo-native-dependency:46:8
+    latched*: xkb_mod_mask_t_1073743289
+    locked*: xkb_mod_mask_t_1073743289
+    group*: xkb_layout_index_t_1073742915
+  wlr_keyboard_key_event_1073742936 {.pure, inheritable, bycopy.} = object
     time_msec*: uint32       ## Generated based on nimzo_ffi.h:100:8
     keycode*: uint32
     update_state*: bool
-    state*: wl_keyboard_key_state_1073742797
+    state*: wl_keyboard_key_state_1073742786
   wlr_pointer_events_t {.pure, inheritable, bycopy.} = object
-    motion*: wl_signal_1073742787
-    motion_absolute*: wl_signal_1073742787
-    button*: wl_signal_1073742787
-    axis*: wl_signal_1073742787
-    frame*: wl_signal_1073742787
-    swipe_begin*: wl_signal_1073742787
-    swipe_update*: wl_signal_1073742787
-    swipe_end*: wl_signal_1073742787
-    pinch_begin*: wl_signal_1073742787
-    pinch_update*: wl_signal_1073742787
-    pinch_end*: wl_signal_1073742787
-    hold_begin*: wl_signal_1073742787
-    hold_end*: wl_signal_1073742787
-  wlr_pointer_1073742947 {.pure, inheritable, bycopy.} = object
-    base*: wlr_input_device_1073742880 ## Generated based on nimzo_ffi.h:21:8
-    impl*: ptr wlr_pointer_impl_1073742950
+    motion*: wl_signal_1073742776
+    motion_absolute*: wl_signal_1073742776
+    button*: wl_signal_1073742776
+    axis*: wl_signal_1073742776
+    frame*: wl_signal_1073742776
+    swipe_begin*: wl_signal_1073742776
+    swipe_update*: wl_signal_1073742776
+    swipe_end*: wl_signal_1073742776
+    pinch_begin*: wl_signal_1073742776
+    pinch_update*: wl_signal_1073742776
+    pinch_end*: wl_signal_1073742776
+    hold_begin*: wl_signal_1073742776
+    hold_end*: wl_signal_1073742776
+  wlr_pointer_1073742938 {.pure, inheritable, bycopy.} = object
+    base*: wlr_input_device_1073742869 ## Generated based on nimzo_ffi.h:21:8
+    impl*: ptr wlr_pointer_impl_1073742941
     output_name*: cstring
     buttons*: array[16'i64, uint32]
     button_count*: csize_t
     events*: wlr_pointer_events_t
     data*: pointer
-  wlr_pointer_impl_1073742949 {.pure, inheritable, bycopy.} = object
+  wlr_pointer_impl_1073742940 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on /nimzo-native-dependency:14:8
-  wlr_pointer_motion_event_1073742951 {.pure, inheritable, bycopy.} = object
-    pointer*: ptr wlr_pointer_1073742948 ## Generated based on nimzo_ffi.h:53:8
+  wlr_pointer_motion_event_1073742942 {.pure, inheritable, bycopy.} = object
+    pointer*: ptr wlr_pointer_1073742939 ## Generated based on nimzo_ffi.h:53:8
     time_msec*: uint32
     delta_x*: cdouble
     delta_y*: cdouble
     unaccel_dx*: cdouble
     unaccel_dy*: cdouble
-  wlr_pointer_motion_absolute_event_1073742953 {.pure, inheritable, bycopy.} = object
-    pointer*: ptr wlr_pointer_1073742948 ## Generated based on nimzo_ffi.h:60:8
+  wlr_pointer_motion_absolute_event_1073742944 {.pure, inheritable, bycopy.} = object
+    pointer*: ptr wlr_pointer_1073742939 ## Generated based on nimzo_ffi.h:60:8
     time_msec*: uint32
     x*: cdouble
     y*: cdouble
-  wlr_pointer_button_event_1073742955 {.pure, inheritable, bycopy.} = object
-    pointer*: ptr wlr_pointer_1073742948 ## Generated based on nimzo_ffi.h:67:8
+  wlr_pointer_button_event_1073742946 {.pure, inheritable, bycopy.} = object
+    pointer*: ptr wlr_pointer_1073742939 ## Generated based on nimzo_ffi.h:67:8
     time_msec*: uint32
     button*: uint32
-    state*: wl_pointer_button_state_1073742793
-  wlr_pointer_axis_event_1073742957 {.pure, inheritable, bycopy.} = object
-    pointer*: ptr wlr_pointer_1073742948 ## Generated based on nimzo_ffi.h:76:8
+    state*: wl_pointer_button_state_1073742782
+  wlr_pointer_axis_event_1073742948 {.pure, inheritable, bycopy.} = object
+    pointer*: ptr wlr_pointer_1073742939 ## Generated based on nimzo_ffi.h:76:8
     time_msec*: uint32
-    source*: wl_pointer_axis_source_1073742960
-    orientation*: wl_pointer_axis_1073742795
-    relative_direction*: wl_pointer_axis_relative_direction_1073742962
+    source*: wl_pointer_axis_source_1073742951
+    orientation*: wl_pointer_axis_1073742784
+    relative_direction*: wl_pointer_axis_relative_direction_1073742953
     delta*: cdouble
     delta_discrete*: int32
   wlr_seat_events_t {.pure, inheritable, bycopy.} = object
-    pointer_grab_begin*: wl_signal_1073742787
-    pointer_grab_end*: wl_signal_1073742787
-    keyboard_grab_begin*: wl_signal_1073742787
-    keyboard_grab_end*: wl_signal_1073742787
-    touch_grab_begin*: wl_signal_1073742787
-    touch_grab_end*: wl_signal_1073742787
-    request_set_cursor*: wl_signal_1073742787
-    request_set_selection*: wl_signal_1073742787
-    set_selection*: wl_signal_1073742787
-    request_set_primary_selection*: wl_signal_1073742787
-    set_primary_selection*: wl_signal_1073742787
-    request_start_drag*: wl_signal_1073742787
-    start_drag*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    pointer_grab_begin*: wl_signal_1073742776
+    pointer_grab_end*: wl_signal_1073742776
+    keyboard_grab_begin*: wl_signal_1073742776
+    keyboard_grab_end*: wl_signal_1073742776
+    touch_grab_begin*: wl_signal_1073742776
+    touch_grab_end*: wl_signal_1073742776
+    request_set_cursor*: wl_signal_1073742776
+    request_set_selection*: wl_signal_1073742776
+    set_selection*: wl_signal_1073742776
+    request_set_primary_selection*: wl_signal_1073742776
+    set_primary_selection*: wl_signal_1073742776
+    request_start_drag*: wl_signal_1073742776
+    start_drag*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_seat_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-    selection_source_destroy*: wl_listener_1073742783
-    primary_selection_source_destroy*: wl_listener_1073742783
-    drag_source_destroy*: wl_listener_1073742783
-  wlr_seat_1073742963 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+    selection_source_destroy*: wl_listener_1073742772
+    primary_selection_source_destroy*: wl_listener_1073742772
+    drag_source_destroy*: wl_listener_1073742772
+  wlr_seat_1073742954 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:247:8
     display*: ptr wl_display
-    clients*: wl_list_1073742769
+    clients*: wl_list_1073742758
     name*: cstring
     capabilities*: uint32
     accumulated_capabilities*: uint32
-    selection_source*: ptr wlr_data_source_1073742966
+    selection_source*: ptr wlr_data_source_1073742957
     selection_serial*: uint32
-    selection_offers*: wl_list_1073742769
-    primary_selection_source*: ptr wlr_primary_selection_source_1073742968
+    selection_offers*: wl_list_1073742758
+    primary_selection_source*: ptr wlr_primary_selection_source_1073742959
     primary_selection_serial*: uint32
-    drag*: ptr wlr_drag_1073742970
-    drag_source*: ptr wlr_data_source_1073742966
+    drag*: ptr wlr_drag_1073742961
+    drag_source*: ptr wlr_data_source_1073742957
     drag_serial*: uint32
-    drag_offers*: wl_list_1073742769
-    pointer_state*: wlr_seat_pointer_state_1073742972
-    keyboard_state*: wlr_seat_keyboard_state_1073742974
-    touch_state*: wlr_seat_touch_state_1073742976
+    drag_offers*: wl_list_1073742758
+    pointer_state*: wlr_seat_pointer_state_1073742963
+    keyboard_state*: wlr_seat_keyboard_state_1073742965
+    touch_state*: wlr_seat_touch_state_1073742967
     events*: wlr_seat_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_seat_WLR_PRIVATE_t
   wlr_data_source_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_data_source_1073742965 {.pure, inheritable, bycopy.} = object
-    impl*: ptr wlr_data_source_impl_1073743296 ## Generated based on /nimzo-native-dependency:67:8
-    mime_types*: wl_array_1073742771
+    destroy*: wl_signal_1073742776
+  wlr_data_source_1073742956 {.pure, inheritable, bycopy.} = object
+    impl*: ptr wlr_data_source_impl_1073743291 ## Generated based on /nimzo-native-dependency:67:8
+    mime_types*: wl_array_1073742760
     actions*: int32
     accepted*: bool
-    current_dnd_action*: wl_data_device_manager_dnd_action_1073743298
+    current_dnd_action*: wl_data_device_manager_dnd_action_1073743293
     compositor_action*: uint32
     events*: wlr_data_source_events_t
   wlr_primary_selection_source_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_primary_selection_source_1073742967 {.pure, inheritable, bycopy.} = object
-    impl*: ptr wlr_primary_selection_source_impl_1073743300 ## Generated based on /nimzo-native-dependency:29:8
-    mime_types*: wl_array_1073742771
+    destroy*: wl_signal_1073742776
+  wlr_primary_selection_source_1073742958 {.pure, inheritable, bycopy.} = object
+    impl*: ptr wlr_primary_selection_source_impl_1073743295 ## Generated based on /nimzo-native-dependency:29:8
+    mime_types*: wl_array_1073742760
     events*: wlr_primary_selection_source_events_t
     data*: pointer
   wlr_drag_events_t {.pure, inheritable, bycopy.} = object
-    focus*: wl_signal_1073742787
-    motion*: wl_signal_1073742787
-    drop*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    focus*: wl_signal_1073742776
+    motion*: wl_signal_1073742776
+    drop*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_drag_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    source_destroy*: wl_listener_1073742783
-    seat_client_destroy*: wl_listener_1073742783
-    focus_destroy*: wl_listener_1073742783
-    icon_destroy*: wl_listener_1073742783
-  wlr_drag_1073742969 {.pure, inheritable, bycopy.} = object
-    grab_type*: wlr_drag_grab_type_1073742988 ## Generated based on nimzo_ffi.h:109:8
-    keyboard_grab*: wlr_seat_keyboard_grab_1073742990
-    pointer_grab*: wlr_seat_pointer_grab_1073742992
-    touch_grab*: wlr_seat_touch_grab_1073742994
-    seat*: ptr wlr_seat_1073742964
-    seat_client*: ptr wlr_seat_client_1073742912
-    focus_client*: ptr wlr_seat_client_1073742912
-    icon*: ptr wlr_drag_icon_1073742996
-    focus*: ptr wlr_surface_1073742886
-    source*: ptr wlr_data_source_1073742966
+    source_destroy*: wl_listener_1073742772
+    seat_client_destroy*: wl_listener_1073742772
+    focus_destroy*: wl_listener_1073742772
+    icon_destroy*: wl_listener_1073742772
+  wlr_drag_1073742960 {.pure, inheritable, bycopy.} = object
+    grab_type*: wlr_drag_grab_type_1073742979 ## Generated based on nimzo_ffi.h:109:8
+    keyboard_grab*: wlr_seat_keyboard_grab_1073742981
+    pointer_grab*: wlr_seat_pointer_grab_1073742983
+    touch_grab*: wlr_seat_touch_grab_1073742985
+    seat*: ptr wlr_seat_1073742955
+    seat_client*: ptr wlr_seat_client_1073742903
+    focus_client*: ptr wlr_seat_client_1073742903
+    icon*: ptr wlr_drag_icon_1073742987
+    focus*: ptr wlr_surface_1073742877
+    source*: ptr wlr_data_source_1073742957
     started*: bool
     dropped*: bool
     cancelling*: bool
@@ -1311,20 +1320,20 @@ type
     data*: pointer
     WLR_PRIVATE*: wlr_drag_WLR_PRIVATE_t
   wlr_seat_pointer_state_events_t {.pure, inheritable, bycopy.} = object
-    focus_change*: wl_signal_1073742787
+    focus_change*: wl_signal_1073742776
   wlr_seat_pointer_state_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-  wlr_seat_pointer_state_1073742971 {.pure, inheritable, bycopy.} = object
-    seat*: ptr wlr_seat_1073742964 ## Generated based on /nimzo-native-dependency:182:8
-    focused_client*: ptr wlr_seat_client_1073742912
-    focused_surface*: ptr wlr_surface_1073742886
+    surface_destroy*: wl_listener_1073742772
+  wlr_seat_pointer_state_1073742962 {.pure, inheritable, bycopy.} = object
+    seat*: ptr wlr_seat_1073742955 ## Generated based on /nimzo-native-dependency:182:8
+    focused_client*: ptr wlr_seat_client_1073742903
+    focused_surface*: ptr wlr_surface_1073742877
     sx*: cdouble
     sy*: cdouble
-    grab*: ptr wlr_seat_pointer_grab_1073742992
-    default_grab*: ptr wlr_seat_pointer_grab_1073742992
+    grab*: ptr wlr_seat_pointer_grab_1073742983
+    default_grab*: ptr wlr_seat_pointer_grab_1073742983
     sent_axis_source*: bool
-    cached_axis_source*: wl_pointer_axis_source_1073742960
-    buttons*: array[16'i64, wlr_seat_pointer_button_1073743302]
+    cached_axis_source*: wl_pointer_axis_source_1073742951
+    buttons*: array[16'i64, wlr_seat_pointer_button_1073743297]
     button_count*: csize_t
     grab_button*: uint32
     grab_serial*: uint32
@@ -1332,140 +1341,140 @@ type
     events*: wlr_seat_pointer_state_events_t
     WLR_PRIVATE*: wlr_seat_pointer_state_WLR_PRIVATE_t
   wlr_seat_keyboard_state_events_t {.pure, inheritable, bycopy.} = object
-    focus_change*: wl_signal_1073742787
+    focus_change*: wl_signal_1073742776
   wlr_seat_keyboard_state_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    keyboard_destroy*: wl_listener_1073742783
-    keyboard_keymap*: wl_listener_1073742783
-    keyboard_repeat_info*: wl_listener_1073742783
-    surface_destroy*: wl_listener_1073742783
-  wlr_seat_keyboard_state_1073742973 {.pure, inheritable, bycopy.} = object
-    seat*: ptr wlr_seat_1073742964 ## Generated based on /nimzo-native-dependency:211:8
-    keyboard*: ptr wlr_keyboard_1073742936
-    focused_client*: ptr wlr_seat_client_1073742912
-    focused_surface*: ptr wlr_surface_1073742886
-    grab*: ptr wlr_seat_keyboard_grab_1073742990
-    default_grab*: ptr wlr_seat_keyboard_grab_1073742990
+    keyboard_destroy*: wl_listener_1073742772
+    keyboard_keymap*: wl_listener_1073742772
+    keyboard_repeat_info*: wl_listener_1073742772
+    surface_destroy*: wl_listener_1073742772
+  wlr_seat_keyboard_state_1073742964 {.pure, inheritable, bycopy.} = object
+    seat*: ptr wlr_seat_1073742955 ## Generated based on /nimzo-native-dependency:211:8
+    keyboard*: ptr wlr_keyboard_1073742927
+    focused_client*: ptr wlr_seat_client_1073742903
+    focused_surface*: ptr wlr_surface_1073742877
+    grab*: ptr wlr_seat_keyboard_grab_1073742981
+    default_grab*: ptr wlr_seat_keyboard_grab_1073742981
     events*: wlr_seat_keyboard_state_events_t
     WLR_PRIVATE*: wlr_seat_keyboard_state_WLR_PRIVATE_t
-  wlr_seat_touch_state_1073742975 {.pure, inheritable, bycopy.} = object
-    seat*: ptr wlr_seat_1073742964 ## Generated based on /nimzo-native-dependency:234:8
-    touch_points*: wl_list_1073742769
+  wlr_seat_touch_state_1073742966 {.pure, inheritable, bycopy.} = object
+    seat*: ptr wlr_seat_1073742955 ## Generated based on /nimzo-native-dependency:234:8
+    touch_points*: wl_list_1073742758
     grab_serial*: uint32
     grab_id*: uint32
-    grab*: ptr wlr_seat_touch_grab_1073742994
-    default_grab*: ptr wlr_seat_touch_grab_1073742994
-  wlr_seat_pointer_request_set_cursor_event_1073742977 {.pure, inheritable,
+    grab*: ptr wlr_seat_touch_grab_1073742985
+    default_grab*: ptr wlr_seat_touch_grab_1073742985
+  wlr_seat_pointer_request_set_cursor_event_1073742968 {.pure, inheritable,
       bycopy.} = object
-    seat_client*: ptr wlr_seat_client_1073742912 ## Generated based on nimzo_ffi.h:317:8
-    surface*: ptr wlr_surface_1073742886
+    seat_client*: ptr wlr_seat_client_1073742903 ## Generated based on nimzo_ffi.h:317:8
+    surface*: ptr wlr_surface_1073742877
     serial*: uint32
     hotspot_x*: int32
     hotspot_y*: int32
-  wlr_seat_request_set_selection_event_1073742979 {.pure, inheritable, bycopy.} = object
-    source*: ptr wlr_data_source_1073742966 ## Generated based on nimzo_ffi.h:324:8
+  wlr_seat_request_set_selection_event_1073742970 {.pure, inheritable, bycopy.} = object
+    source*: ptr wlr_data_source_1073742957 ## Generated based on nimzo_ffi.h:324:8
     serial*: uint32
-  wlr_seat_request_set_primary_selection_event_1073742981 {.pure, inheritable,
+  wlr_seat_request_set_primary_selection_event_1073742972 {.pure, inheritable,
       bycopy.} = object
-    source*: ptr wlr_primary_selection_source_1073742968 ## Generated based on nimzo_ffi.h:329:8
+    source*: ptr wlr_primary_selection_source_1073742959 ## Generated based on nimzo_ffi.h:329:8
     serial*: uint32
-  wlr_seat_request_start_drag_event_1073742983 {.pure, inheritable, bycopy.} = object
-    drag*: ptr wlr_drag_1073742970 ## Generated based on nimzo_ffi.h:334:8
-    origin*: ptr wlr_surface_1073742886
+  wlr_seat_request_start_drag_event_1073742974 {.pure, inheritable, bycopy.} = object
+    drag*: ptr wlr_drag_1073742961 ## Generated based on nimzo_ffi.h:334:8
+    origin*: ptr wlr_surface_1073742877
     serial*: uint32
   wlr_data_control_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_device*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_device*: wl_signal_1073742776
   wlr_data_control_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_data_control_manager_v1_1073742985 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_data_control_manager_v1_1073742976 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:21:8
-    devices*: wl_list_1073742769
+    devices*: wl_list_1073742758
     events*: wlr_data_control_manager_v1_events_t
     WLR_PRIVATE*: wlr_data_control_manager_v1_WLR_PRIVATE_t
-  wlr_seat_keyboard_grab_1073742989 {.pure, inheritable, bycopy.} = object
-    interface_field*: ptr wlr_keyboard_grab_interface_1073743304 ## Generated based on /nimzo-native-dependency:161:8
-    seat*: ptr wlr_seat_1073742964
+  wlr_seat_keyboard_grab_1073742980 {.pure, inheritable, bycopy.} = object
+    interface_field*: ptr wlr_keyboard_grab_interface_1073743299 ## Generated based on /nimzo-native-dependency:161:8
+    seat*: ptr wlr_seat_1073742955
     data*: pointer
-  wlr_seat_pointer_grab_1073742991 {.pure, inheritable, bycopy.} = object
-    interface_field*: ptr wlr_pointer_grab_interface_1073743306 ## Generated based on /nimzo-native-dependency:171:8
-    seat*: ptr wlr_seat_1073742964
+  wlr_seat_pointer_grab_1073742982 {.pure, inheritable, bycopy.} = object
+    interface_field*: ptr wlr_pointer_grab_interface_1073743301 ## Generated based on /nimzo-native-dependency:171:8
+    seat*: ptr wlr_seat_1073742955
     data*: pointer
-  wlr_seat_touch_grab_1073742993 {.pure, inheritable, bycopy.} = object
-    interface_field*: ptr wlr_touch_grab_interface_1073743308 ## Generated based on /nimzo-native-dependency:151:8
-    seat*: ptr wlr_seat_1073742964
+  wlr_seat_touch_grab_1073742984 {.pure, inheritable, bycopy.} = object
+    interface_field*: ptr wlr_touch_grab_interface_1073743303 ## Generated based on /nimzo-native-dependency:151:8
+    seat*: ptr wlr_seat_1073742955
     data*: pointer
   wlr_drag_icon_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_drag_icon_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-  wlr_drag_icon_1073742995 {.pure, inheritable, bycopy.} = object
-    drag*: ptr wlr_drag_1073742970 ## Generated based on /nimzo-native-dependency:88:8
-    surface*: ptr wlr_surface_1073742886
+    surface_destroy*: wl_listener_1073742772
+  wlr_drag_icon_1073742986 {.pure, inheritable, bycopy.} = object
+    drag*: ptr wlr_drag_1073742961 ## Generated based on /nimzo-native-dependency:88:8
+    surface*: ptr wlr_surface_1073742877
     events*: wlr_drag_icon_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_drag_icon_WLR_PRIVATE_t
   wlr_data_device_manager_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_data_device_manager_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_data_device_manager_1073742997 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_data_device_manager_1073742988 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:15:8
-    data_sources*: wl_list_1073742769
+    data_sources*: wl_list_1073742758
     events*: wlr_data_device_manager_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_data_device_manager_WLR_PRIVATE_t
   wlr_drm_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_drm_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     node_name*: cstring
-    formats*: wlr_drm_format_set_1073742836
-    display_destroy*: wl_listener_1073742783
-  wlr_drm_1073742999 {.pure, inheritable, bycopy.} = object
+    formats*: wlr_drm_format_set_1073742825
+    display_destroy*: wl_listener_1073742772
+  wlr_drm_1073742990 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:38:8
     events*: wlr_drm_events_t
     WLR_PRIVATE*: wlr_drm_WLR_PRIVATE_t
   wlr_export_dmabuf_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_export_dmabuf_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_export_dmabuf_manager_v1_1073743001 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_export_dmabuf_manager_v1_1073742992 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:16:8
-    frames*: wl_list_1073742769
+    frames*: wl_list_1073742758
     events*: wlr_export_dmabuf_manager_v1_events_t
     WLR_PRIVATE*: wlr_export_dmabuf_manager_v1_WLR_PRIVATE_t
   wlr_ext_data_control_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_device*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_device*: wl_signal_1073742776
   wlr_ext_data_control_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_ext_data_control_manager_v1_1073743003 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_ext_data_control_manager_v1_1073742994 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:15:8
-    devices*: wl_list_1073742769
+    devices*: wl_list_1073742758
     events*: wlr_ext_data_control_manager_v1_events_t
     WLR_PRIVATE*: wlr_ext_data_control_manager_v1_WLR_PRIVATE_t
   wlr_ext_image_capture_source_v1_events_t {.pure, inheritable, bycopy.} = object
-    constraints_update*: wl_signal_1073742787
-    frame*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
-  wlr_ext_image_capture_source_v1_1073743005 {.pure, inheritable, bycopy.} = object
+    constraints_update*: wl_signal_1073742776
+    frame*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
+  wlr_ext_image_capture_source_v1_1073742996 {.pure, inheritable, bycopy.} = object
     impl*: ptr wlr_ext_image_capture_source_v1_interface ## Generated based on nimzo_ffi.h:29:8
-    resources*: wl_list_1073742769
+    resources*: wl_list_1073742758
     width*: uint32
     height*: uint32
     shm_formats*: ptr uint32
     shm_formats_len*: csize_t
-    dmabuf_device*: dev_t_1073743008
-    dmabuf_formats*: wlr_drm_format_set_1073742836
+    dmabuf_device*: dev_t_1073742999
+    dmabuf_formats*: wlr_drm_format_set_1073742825
     events*: wlr_ext_image_capture_source_v1_events_t
-  dev_t_1073743007 = compiler_dev_t_1073743310 ## Generated based on /nimzo-native-dependency:59:17
+  dev_t_1073742998 = compiler_dev_t_1073743305 ## Generated based on /nimzo-native-dependency:59:17
   wlr_ext_foreign_toplevel_image_capture_source_manager_v1_events_t {.pure,
       inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_request*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_request*: wl_signal_1073742776
   wlr_ext_foreign_toplevel_image_capture_source_manager_v1_WLR_PRIVATE_t {.pure,
       inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743009 {.pure,
+    display_destroy*: wl_listener_1073742772
+  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743000 {.pure,
       inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:89:8
     events*: wlr_ext_foreign_toplevel_image_capture_source_manager_v1_events_t
@@ -1473,17 +1482,17 @@ type
   wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_WLR_PRIVATE_t {.
       pure, inheritable, bycopy.} = object
     new_id*: uint32
-  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743011 {.
+  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743002 {.
       pure, inheritable, bycopy.} = object
-    toplevel_handle*: ptr wlr_ext_foreign_toplevel_handle_v1_1073743014 ## Generated based on nimzo_ffi.h:102:8
+    toplevel_handle*: ptr wlr_ext_foreign_toplevel_handle_v1_1073743005 ## Generated based on nimzo_ffi.h:102:8
     client*: ptr wl_client
     WLR_PRIVATE*: wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_WLR_PRIVATE_t
   wlr_ext_foreign_toplevel_handle_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_ext_foreign_toplevel_handle_v1_1073743013 {.pure, inheritable, bycopy.} = object
-    list*: ptr wlr_ext_foreign_toplevel_list_v1_1073743022 ## Generated based on nimzo_ffi.h:30:8
-    resources*: wl_list_1073742769
-    link*: wl_list_1073742769
+    destroy*: wl_signal_1073742776
+  wlr_ext_foreign_toplevel_handle_v1_1073743004 {.pure, inheritable, bycopy.} = object
+    list*: ptr wlr_ext_foreign_toplevel_list_v1_1073743013 ## Generated based on nimzo_ffi.h:30:8
+    resources*: wl_list_1073742758
+    link*: wl_list_1073742758
     title*: cstring
     app_id*: cstring
     identifier*: cstring
@@ -1491,161 +1500,161 @@ type
     data*: pointer
   wlr_ext_output_image_capture_source_manager_v1_WLR_PRIVATE_t {.pure,
       inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_ext_output_image_capture_source_manager_v1_1073743015 {.pure, inheritable,
+    display_destroy*: wl_listener_1073742772
+  wlr_ext_output_image_capture_source_manager_v1_1073743006 {.pure, inheritable,
       bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:78:8
     WLR_PRIVATE*: wlr_ext_output_image_capture_source_manager_v1_WLR_PRIVATE_t
   wlr_scene_node_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_scene_node_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    visible*: pixman_region32_t_1073742850
-  wlr_scene_node_1073743017 {.pure, inheritable, bycopy.} = object
-    type_field*: wlr_scene_node_type_1073743096 ## Generated based on nimzo_ffi.h:62:8
-    parent*: ptr wlr_scene_tree_1073743098
-    link*: wl_list_1073742769
+    visible*: pixman_region32_t_1073742839
+  wlr_scene_node_1073743008 {.pure, inheritable, bycopy.} = object
+    type_field*: wlr_scene_node_type_1073743087 ## Generated based on nimzo_ffi.h:62:8
+    parent*: ptr wlr_scene_tree_1073743089
+    link*: wl_list_1073742758
     enabled*: bool
     x*: cint
     y*: cint
     events*: wlr_scene_node_events_t
     data*: pointer
-    addons*: wlr_addon_set_1073742842
+    addons*: wlr_addon_set_1073742831
     WLR_PRIVATE*: wlr_scene_node_WLR_PRIVATE_t
   wlr_ext_image_copy_capture_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_session*: wl_signal_1073742787
+    new_session*: wl_signal_1073742776
   wlr_ext_image_copy_capture_manager_v1_WLR_PRIVATE_t {.pure, inheritable,
       bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_ext_image_copy_capture_manager_v1_1073743019 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_ext_image_copy_capture_manager_v1_1073743010 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:19:8
     events*: wlr_ext_image_copy_capture_manager_v1_events_t
     WLR_PRIVATE*: wlr_ext_image_copy_capture_manager_v1_WLR_PRIVATE_t
   wlr_ext_foreign_toplevel_list_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_ext_foreign_toplevel_list_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_ext_foreign_toplevel_list_v1_1073743021 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_ext_foreign_toplevel_list_v1_1073743012 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:14:8
-    resources*: wl_list_1073742769
-    toplevels*: wl_list_1073742769
+    resources*: wl_list_1073742758
+    toplevels*: wl_list_1073742758
     events*: wlr_ext_foreign_toplevel_list_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_ext_foreign_toplevel_list_v1_WLR_PRIVATE_t
-  wlr_ext_foreign_toplevel_handle_v1_state_1073743023 {.pure, inheritable,
+  wlr_ext_foreign_toplevel_handle_v1_state_1073743014 {.pure, inheritable,
       bycopy.} = object
     title*: cstring          ## Generated based on nimzo_ffi.h:46:8
     app_id*: cstring
   wlr_fractional_scale_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_fractional_scale_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_fractional_scale_manager_v1_1073743025 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_fractional_scale_manager_v1_1073743016 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:16:8
     events*: wlr_fractional_scale_manager_v1_events_t
     WLR_PRIVATE*: wlr_fractional_scale_manager_v1_WLR_PRIVATE_t
   wlr_gamma_control_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    set_gamma*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    set_gamma*: wl_signal_1073742776
   wlr_gamma_control_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_gamma_control_manager_v1_1073743027 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_gamma_control_manager_v1_1073743018 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:9:8
-    controls*: wl_list_1073742769
+    controls*: wl_list_1073742758
     fallback_gamma_size*: csize_t
     events*: wlr_gamma_control_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_gamma_control_manager_v1_WLR_PRIVATE_t
   wlr_idle_inhibit_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_inhibitor*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_inhibitor*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_idle_inhibit_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_idle_inhibit_manager_v1_1073743029 {.pure, inheritable, bycopy.} = object
-    inhibitors*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:26:8
+    display_destroy*: wl_listener_1073742772
+  wlr_idle_inhibit_manager_v1_1073743020 {.pure, inheritable, bycopy.} = object
+    inhibitors*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:26:8
     global*: ptr wl_global
     events*: wlr_idle_inhibit_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_idle_inhibit_manager_v1_WLR_PRIVATE_t
   wlr_idle_inhibitor_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_idle_inhibitor_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-  wlr_idle_inhibitor_v1_1073743031 {.pure, inheritable, bycopy.} = object
-    surface*: ptr wlr_surface_1073742886 ## Generated based on nimzo_ffi.h:42:8
-    resource*: ptr wl_resource_1073742789
-    link*: wl_list_1073742769
+    surface_destroy*: wl_listener_1073742772
+  wlr_idle_inhibitor_v1_1073743022 {.pure, inheritable, bycopy.} = object
+    surface*: ptr wlr_surface_1073742877 ## Generated based on nimzo_ffi.h:42:8
+    resource*: ptr wl_resource_1073742778
+    link*: wl_list_1073742758
     events*: wlr_idle_inhibitor_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_idle_inhibitor_v1_WLR_PRIVATE_t
   wlr_idle_notifier_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     inhibited*: bool
-    notifications*: wl_list_1073742769
-    display_destroy*: wl_listener_1073742783
-  wlr_idle_notifier_v1_1073743033 {.pure, inheritable, bycopy.} = object
+    notifications*: wl_list_1073742758
+    display_destroy*: wl_listener_1073742772
+  wlr_idle_notifier_v1_1073743024 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:19:8
     WLR_PRIVATE*: wlr_idle_notifier_v1_WLR_PRIVATE_t
   wlr_input_method_v2_events_t {.pure, inheritable, bycopy.} = object
-    commit*: wl_signal_1073742787
-    new_popup_surface*: wl_signal_1073742787
-    grab_keyboard*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    commit*: wl_signal_1073742776
+    new_popup_surface*: wl_signal_1073742776
+    grab_keyboard*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_input_method_v2_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    seat_client_destroy*: wl_listener_1073742783
-  wlr_input_method_v2_1073743035 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:33:8
-    seat*: ptr wlr_seat_1073742964
-    seat_client*: ptr wlr_seat_client_1073742912
-    pending*: wlr_input_method_v2_state_1073743038
-    current*: wlr_input_method_v2_state_1073743038
+    seat_client_destroy*: wl_listener_1073742772
+  wlr_input_method_v2_1073743026 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:33:8
+    seat*: ptr wlr_seat_1073742955
+    seat_client*: ptr wlr_seat_client_1073742903
+    pending*: wlr_input_method_v2_state_1073743029
+    current*: wlr_input_method_v2_state_1073743029
     active*: bool
     client_active*: bool
     current_serial*: uint32
-    popup_surfaces*: wl_list_1073742769
-    keyboard_grab*: ptr wlr_input_method_keyboard_grab_v2_1073743040
-    link*: wl_list_1073742769
+    popup_surfaces*: wl_list_1073742758
+    keyboard_grab*: ptr wlr_input_method_keyboard_grab_v2_1073743031
+    link*: wl_list_1073742758
     events*: wlr_input_method_v2_events_t
     WLR_PRIVATE*: wlr_input_method_v2_WLR_PRIVATE_t
-  wlr_input_method_v2_state_1073743037 {.pure, inheritable, bycopy.} = object
-    preedit*: wlr_input_method_v2_preedit_string_1073743312 ## Generated based on /nimzo-native-dependency:27:8
+  wlr_input_method_v2_state_1073743028 {.pure, inheritable, bycopy.} = object
+    preedit*: wlr_input_method_v2_preedit_string_1073743307 ## Generated based on /nimzo-native-dependency:27:8
     commit_text*: cstring
-    delete*: wlr_input_method_v2_delete_surrounding_text_1073743314
+    delete*: wlr_input_method_v2_delete_surrounding_text_1073743309
   wlr_input_method_keyboard_grab_v2_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_input_method_keyboard_grab_v2_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    keyboard_keymap*: wl_listener_1073742783
-    keyboard_repeat_info*: wl_listener_1073742783
-    keyboard_destroy*: wl_listener_1073742783
-  wlr_input_method_keyboard_grab_v2_1073743039 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:76:8
-    input_method*: ptr wlr_input_method_v2_1073743036
-    keyboard*: ptr wlr_keyboard_1073742936
+    keyboard_keymap*: wl_listener_1073742772
+    keyboard_repeat_info*: wl_listener_1073742772
+    keyboard_destroy*: wl_listener_1073742772
+  wlr_input_method_keyboard_grab_v2_1073743030 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:76:8
+    input_method*: ptr wlr_input_method_v2_1073743027
+    keyboard*: ptr wlr_keyboard_1073742927
     events*: wlr_input_method_keyboard_grab_v2_events_t
     WLR_PRIVATE*: wlr_input_method_keyboard_grab_v2_WLR_PRIVATE_t
   wlr_input_popup_surface_v2_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-  wlr_input_popup_surface_v2_1073743041 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:62:8
-    input_method*: ptr wlr_input_method_v2_1073743036
-    link*: wl_list_1073742769
-    surface*: ptr wlr_surface_1073742886
+    destroy*: wl_signal_1073742776
+  wlr_input_popup_surface_v2_1073743032 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:62:8
+    input_method*: ptr wlr_input_method_v2_1073743027
+    link*: wl_list_1073742758
+    surface*: ptr wlr_surface_1073742877
     events*: wlr_input_popup_surface_v2_events_t
     data*: pointer
   wlr_input_method_manager_v2_events_t {.pure, inheritable, bycopy.} = object
-    new_input_method*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_input_method*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_input_method_manager_v2_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_input_method_manager_v2_1073743043 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_input_method_manager_v2_1073743034 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:92:8
-    input_methods*: wl_list_1073742769
+    input_methods*: wl_list_1073742758
     events*: wlr_input_method_manager_v2_events_t
     WLR_PRIVATE*: wlr_input_method_manager_v2_WLR_PRIVATE_t
   wlr_layer_shell_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_surface*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_surface*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_layer_shell_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_layer_shell_v1_1073743051 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_layer_shell_v1_1073743042 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:31:8
     events*: wlr_layer_shell_v1_events_t
     data*: pointer
@@ -1655,160 +1664,160 @@ type
     right*: int32
     bottom*: int32
     left*: int32
-  wlr_layer_surface_v1_state_1073743053 {.pure, inheritable, bycopy.} = object
+  wlr_layer_surface_v1_state_1073743044 {.pure, inheritable, bycopy.} = object
     committed*: uint32       ## Generated based on nimzo_ffi.h:58:8
     anchor*: uint32
     exclusive_zone*: int32
     margin*: wlr_layer_surface_v1_state_margin_t
-    keyboard_interactive*: zwlr_layer_surface_v1_keyboard_interactivity_1073743050
+    keyboard_interactive*: zwlr_layer_surface_v1_keyboard_interactivity_1073743041
     desired_width*: uint32
     desired_height*: uint32
-    layer*: zwlr_layer_shell_v1_layer_1073743048
+    layer*: zwlr_layer_shell_v1_layer_1073743039
     exclusive_edge*: uint32
     configure_serial*: uint32
     actual_width*: uint32
     actual_height*: uint32
   wlr_layer_surface_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_popup*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_popup*: wl_signal_1073742776
   wlr_layer_surface_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    synced*: wlr_surface_synced_1073743058
-  wlr_layer_surface_v1_1073743055 {.pure, inheritable, bycopy.} = object
-    surface*: ptr wlr_surface_1073742886 ## Generated based on nimzo_ffi.h:82:8
-    output*: ptr wlr_output_1073742860
-    resource*: ptr wl_resource_1073742789
-    shell*: ptr wlr_layer_shell_v1_1073743052
-    popups*: wl_list_1073742769
+    synced*: wlr_surface_synced_1073743049
+  wlr_layer_surface_v1_1073743046 {.pure, inheritable, bycopy.} = object
+    surface*: ptr wlr_surface_1073742877 ## Generated based on nimzo_ffi.h:82:8
+    output*: ptr wlr_output_1073742849
+    resource*: ptr wl_resource_1073742778
+    shell*: ptr wlr_layer_shell_v1_1073743043
+    popups*: wl_list_1073742758
     namespace*: cstring
     configured*: bool
-    configure_list*: wl_list_1073742769
-    current*: wlr_layer_surface_v1_state_1073743054
-    pending*: wlr_layer_surface_v1_state_1073743054
+    configure_list*: wl_list_1073742758
+    current*: wlr_layer_surface_v1_state_1073743045
+    pending*: wlr_layer_surface_v1_state_1073743045
     initialized*: bool
     initial_commit*: bool
     events*: wlr_layer_surface_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_layer_surface_v1_WLR_PRIVATE_t
-  wlr_surface_synced_1073743057 {.pure, inheritable, bycopy.} = object
-    surface*: ptr wlr_surface_1073742886 ## Generated based on /nimzo-native-dependency:526:8
-    impl*: ptr wlr_surface_synced_impl_1073743316
-    link*: wl_list_1073742769
+  wlr_surface_synced_1073743048 {.pure, inheritable, bycopy.} = object
+    surface*: ptr wlr_surface_1073742877 ## Generated based on /nimzo-native-dependency:526:8
+    impl*: ptr wlr_surface_synced_impl_1073743311
+    link*: wl_list_1073742758
     index*: csize_t
   wlr_linux_dmabuf_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_linux_dmabuf_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     default_feedback*: ptr wlr_linux_dmabuf_feedback_v1_compiled
-    default_formats*: wlr_drm_format_set_1073742836
-    surfaces*: wl_list_1073742769
+    default_formats*: wlr_drm_format_set_1073742825
+    surfaces*: wl_list_1073742758
     main_device_fd*: cint
-    display_destroy*: wl_listener_1073742783
-    check_dmabuf_callback*: proc (a0: ptr wlr_dmabuf_attributes_1073743318;
+    display_destroy*: wl_listener_1073742772
+    check_dmabuf_callback*: proc (a0: ptr wlr_dmabuf_attributes_1073743313;
                                   a1: pointer): bool {.cdecl.}
     check_dmabuf_callback_data*: pointer
-  wlr_linux_dmabuf_v1_1073743059 {.pure, inheritable, bycopy.} = object
+  wlr_linux_dmabuf_v1_1073743050 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:51:8
     events*: wlr_linux_dmabuf_v1_events_t
     WLR_PRIVATE*: wlr_linux_dmabuf_v1_WLR_PRIVATE_t
   wlr_linux_drm_syncobj_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     drm_fd*: cint
-    display_destroy*: wl_listener_1073742783
-  wlr_linux_drm_syncobj_manager_v1_1073743061 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_linux_drm_syncobj_manager_v1_1073743052 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:30:8
     WLR_PRIVATE*: wlr_linux_drm_syncobj_manager_v1_WLR_PRIVATE_t
   wlr_output_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    apply*: wl_signal_1073742787
-    test*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    apply*: wl_signal_1073742776
+    test*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_output_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_output_manager_v1_1073743063 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_output_manager_v1_1073743054 {.pure, inheritable, bycopy.} = object
     display*: ptr wl_display ## Generated based on nimzo_ffi.h:16:8
     global*: ptr wl_global
-    resources*: wl_list_1073742769
-    heads*: wl_list_1073742769
+    resources*: wl_list_1073742758
+    heads*: wl_list_1073742758
     serial*: uint32
     current_configuration_dirty*: bool
     events*: wlr_output_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_output_manager_v1_WLR_PRIVATE_t
-  wlr_output_configuration_v1_1073743065 {.pure, inheritable, bycopy.} = object
-    heads*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:77:8
-    manager*: ptr wlr_output_manager_v1_1073743064
+  wlr_output_configuration_v1_1073743056 {.pure, inheritable, bycopy.} = object
+    heads*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:77:8
+    manager*: ptr wlr_output_manager_v1_1073743055
     serial*: uint32
     finalized*: bool
     finished*: bool
-    resource*: ptr wl_resource_1073742789
+    resource*: ptr wl_resource_1073742778
   wlr_output_configuration_head_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    output_destroy*: wl_listener_1073742783
-  wlr_output_configuration_head_v1_1073743067 {.pure, inheritable, bycopy.} = object
-    state*: wlr_output_head_v1_state_1073743070 ## Generated based on nimzo_ffi.h:88:8
-    config*: ptr wlr_output_configuration_v1_1073743066
-    link*: wl_list_1073742769
-    resource*: ptr wl_resource_1073742789
+    output_destroy*: wl_listener_1073742772
+  wlr_output_configuration_head_v1_1073743058 {.pure, inheritable, bycopy.} = object
+    state*: wlr_output_head_v1_state_1073743061 ## Generated based on nimzo_ffi.h:88:8
+    config*: ptr wlr_output_configuration_v1_1073743057
+    link*: wl_list_1073742758
+    resource*: ptr wl_resource_1073742778
     WLR_PRIVATE*: wlr_output_configuration_head_v1_WLR_PRIVATE_t
   wlr_output_head_v1_state_custom_mode_t {.pure, inheritable, bycopy.} = object
     width*: int32
     height*: int32
     refresh*: int32
-  wlr_output_head_v1_state_1073743069 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on /nimzo-native-dependency:49:8
+  wlr_output_head_v1_state_1073743060 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on /nimzo-native-dependency:49:8
     enabled*: bool
-    mode*: ptr wlr_output_mode_1073742844
+    mode*: ptr wlr_output_mode_1073742833
     custom_mode*: wlr_output_head_v1_state_custom_mode_t
     x*: int32
     y*: int32
-    transform*: wl_output_transform_1073742799
+    transform*: wl_output_transform_1073742788
     scale*: cfloat
     adaptive_sync_enabled*: bool
   wlr_output_power_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    set_mode*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    set_mode*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_output_power_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_output_power_manager_v1_1073743073 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_output_power_manager_v1_1073743064 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:7:8
-    output_powers*: wl_list_1073742769
+    output_powers*: wl_list_1073742758
     events*: wlr_output_power_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_output_power_manager_v1_WLR_PRIVATE_t
-  wlr_output_power_v1_set_mode_event_1073743075 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on nimzo_ffi.h:37:8
-    mode*: zwlr_output_power_v1_mode_1073743072
+  wlr_output_power_v1_set_mode_event_1073743066 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on nimzo_ffi.h:37:8
+    mode*: zwlr_output_power_v1_mode_1073743063
   wlr_output_swapchain_manager_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    outputs*: wl_array_1073742771
-  wlr_output_swapchain_manager_1073743077 {.pure, inheritable, bycopy.} = object
-    backend*: ptr wlr_backend_1073742834 ## Generated based on nimzo_ffi.h:31:8
+    outputs*: wl_array_1073742760
+  wlr_output_swapchain_manager_1073743068 {.pure, inheritable, bycopy.} = object
+    backend*: ptr wlr_backend_1073742823 ## Generated based on nimzo_ffi.h:31:8
     WLR_PRIVATE*: wlr_output_swapchain_manager_WLR_PRIVATE_t
   wlr_pointer_constraint_v1_events_t {.pure, inheritable, bycopy.} = object
-    set_region*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    set_region*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_pointer_constraint_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-    seat_destroy*: wl_listener_1073742783
-    synced*: wlr_surface_synced_1073743058
+    surface_destroy*: wl_listener_1073742772
+    seat_destroy*: wl_listener_1073742772
+    synced*: wlr_surface_synced_1073743049
     destroying*: bool
-  wlr_pointer_constraint_v1_1073743081 {.pure, inheritable, bycopy.} = object
-    pointer_constraints*: ptr wlr_pointer_constraints_v1_1073743084 ## Generated based on nimzo_ffi.h:42:8
-    resource*: ptr wl_resource_1073742789
-    surface*: ptr wlr_surface_1073742886
-    seat*: ptr wlr_seat_1073742964
-    lifetime*: zwp_pointer_constraints_v1_lifetime_1073743086
-    type_field*: wlr_pointer_constraint_v1_type_1073743080
-    region*: pixman_region32_t_1073742850
-    current*: wlr_pointer_constraint_v1_state_1073743088
-    pending*: wlr_pointer_constraint_v1_state_1073743088
-    link*: wl_list_1073742769
+  wlr_pointer_constraint_v1_1073743072 {.pure, inheritable, bycopy.} = object
+    pointer_constraints*: ptr wlr_pointer_constraints_v1_1073743075 ## Generated based on nimzo_ffi.h:42:8
+    resource*: ptr wl_resource_1073742778
+    surface*: ptr wlr_surface_1073742877
+    seat*: ptr wlr_seat_1073742955
+    lifetime*: zwp_pointer_constraints_v1_lifetime_1073743077
+    type_field*: wlr_pointer_constraint_v1_type_1073743071
+    region*: pixman_region32_t_1073742839
+    current*: wlr_pointer_constraint_v1_state_1073743079
+    pending*: wlr_pointer_constraint_v1_state_1073743079
+    link*: wl_list_1073742758
     events*: wlr_pointer_constraint_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_pointer_constraint_v1_WLR_PRIVATE_t
   wlr_pointer_constraints_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_constraint*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_constraint*: wl_signal_1073742776
   wlr_pointer_constraints_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_pointer_constraints_v1_1073743083 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_pointer_constraints_v1_1073743074 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:76:8
-    constraints*: wl_list_1073742769
+    constraints*: wl_list_1073742758
     events*: wlr_pointer_constraints_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_pointer_constraints_v1_WLR_PRIVATE_t
@@ -1816,334 +1825,334 @@ type
     enabled*: bool
     x*: cdouble
     y*: cdouble
-  wlr_pointer_constraint_v1_state_1073743087 {.pure, inheritable, bycopy.} = object
+  wlr_pointer_constraint_v1_state_1073743078 {.pure, inheritable, bycopy.} = object
     committed*: uint32       ## Generated based on /nimzo-native-dependency:31:8
-    region*: pixman_region32_t_1073742850
+    region*: pixman_region32_t_1073742839
     cursor_hint*: wlr_pointer_constraint_v1_state_cursor_hint_t
   wlr_presentation_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_presentation_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_presentation_1073743089 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_presentation_1073743080 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:21:8
     events*: wlr_presentation_events_t
     WLR_PRIVATE*: wlr_presentation_WLR_PRIVATE_t
   wlr_primary_selection_v1_device_manager_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_primary_selection_v1_device_manager_WLR_PRIVATE_t {.pure, inheritable,
       bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_primary_selection_v1_device_manager_1073743091 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_primary_selection_v1_device_manager_1073743082 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:15:8
-    devices*: wl_list_1073742769
+    devices*: wl_list_1073742758
     events*: wlr_primary_selection_v1_device_manager_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_primary_selection_v1_device_manager_WLR_PRIVATE_t
   wlr_relative_pointer_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    new_relative_pointer*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    new_relative_pointer*: wl_signal_1073742776
   wlr_relative_pointer_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy_listener*: wl_listener_1073742783
-  wlr_relative_pointer_manager_v1_1073743093 {.pure, inheritable, bycopy.} = object
+    display_destroy_listener*: wl_listener_1073742772
+  wlr_relative_pointer_manager_v1_1073743084 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:24:8
-    relative_pointers*: wl_list_1073742769
+    relative_pointers*: wl_list_1073742758
     events*: wlr_relative_pointer_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_relative_pointer_manager_v1_WLR_PRIVATE_t
-  wlr_scene_tree_1073743097 {.pure, inheritable, bycopy.} = object
-    node*: wlr_scene_node_1073743018 ## Generated based on nimzo_ffi.h:91:8
-    children*: wl_list_1073742769
+  wlr_scene_tree_1073743088 {.pure, inheritable, bycopy.} = object
+    node*: wlr_scene_node_1073743009 ## Generated based on nimzo_ffi.h:91:8
+    children*: wl_list_1073742758
   wlr_scene_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    linux_dmabuf_v1_destroy*: wl_listener_1073742783
-    gamma_control_manager_v1_destroy*: wl_listener_1073742783
-    gamma_control_manager_v1_set_gamma*: wl_listener_1073742783
-    color_manager_v1_destroy*: wl_listener_1073742783
-    debug_damage_option*: wlr_scene_debug_damage_option_1073743102
+    linux_dmabuf_v1_destroy*: wl_listener_1073742772
+    gamma_control_manager_v1_destroy*: wl_listener_1073742772
+    gamma_control_manager_v1_set_gamma*: wl_listener_1073742772
+    color_manager_v1_destroy*: wl_listener_1073742772
+    debug_damage_option*: wlr_scene_debug_damage_option_1073743093
     direct_scanout*: bool
     calculate_visibility*: bool
     highlight_transparent_region*: bool
-  wlr_scene_1073743099 {.pure, inheritable, bycopy.} = object
-    tree*: wlr_scene_tree_1073743098 ## Generated based on nimzo_ffi.h:98:8
-    outputs*: wl_list_1073742769
-    linux_dmabuf_v1*: ptr wlr_linux_dmabuf_v1_1073743060
-    gamma_control_manager_v1*: ptr wlr_gamma_control_manager_v1_1073743028
+  wlr_scene_1073743090 {.pure, inheritable, bycopy.} = object
+    tree*: wlr_scene_tree_1073743089 ## Generated based on nimzo_ffi.h:98:8
+    outputs*: wl_list_1073742758
+    linux_dmabuf_v1*: ptr wlr_linux_dmabuf_v1_1073743051
+    gamma_control_manager_v1*: ptr wlr_gamma_control_manager_v1_1073743019
     color_manager_v1*: ptr wlr_color_manager_v1
     restack_xwayland_surfaces*: bool
     WLR_PRIVATE*: wlr_scene_WLR_PRIVATE_t
   wlr_scene_surface_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    clip*: wlr_box_1073742830
-    addon*: wlr_addon_1073743108
-    outputs_update*: wl_listener_1073742783
-    output_sample*: wl_listener_1073742783
-    frame_done*: wl_listener_1073742783
-    surface_destroy*: wl_listener_1073742783
-    surface_commit*: wl_listener_1073742783
-  wlr_scene_surface_1073743103 {.pure, inheritable, bycopy.} = object
-    buffer*: ptr wlr_scene_buffer_1073743106 ## Generated based on nimzo_ffi.h:124:8
-    surface*: ptr wlr_surface_1073742886
+    clip*: wlr_box_1073742819
+    addon*: wlr_addon_1073743099
+    outputs_update*: wl_listener_1073742772
+    output_sample*: wl_listener_1073742772
+    frame_done*: wl_listener_1073742772
+    surface_destroy*: wl_listener_1073742772
+    surface_commit*: wl_listener_1073742772
+  wlr_scene_surface_1073743094 {.pure, inheritable, bycopy.} = object
+    buffer*: ptr wlr_scene_buffer_1073743097 ## Generated based on nimzo_ffi.h:124:8
+    surface*: ptr wlr_surface_1073742877
     WLR_PRIVATE*: wlr_scene_surface_WLR_PRIVATE_t
   wlr_scene_buffer_events_t {.pure, inheritable, bycopy.} = object
-    outputs_update*: wl_signal_1073742787
-    output_enter*: wl_signal_1073742787
-    output_leave*: wl_signal_1073742787
-    output_sample*: wl_signal_1073742787
-    frame_done*: wl_signal_1073742787
+    outputs_update*: wl_signal_1073742776
+    output_enter*: wl_signal_1073742776
+    output_leave*: wl_signal_1073742776
+    output_sample*: wl_signal_1073742776
+    frame_done*: wl_signal_1073742776
   wlr_scene_buffer_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     active_outputs*: uint64
-    texture*: ptr wlr_texture_1073743126
-    prev_feedback_options*: wlr_linux_dmabuf_feedback_v1_init_options_1073743128
+    texture*: ptr wlr_texture_1073743117
+    prev_feedback_options*: wlr_linux_dmabuf_feedback_v1_init_options_1073743119
     own_buffer*: bool
     buffer_width*: cint
     buffer_height*: cint
     buffer_is_opaque*: bool
     wait_timeline*: ptr wlr_drm_syncobj_timeline
     wait_point*: uint64
-    buffer_release*: wl_listener_1073742783
-    renderer_destroy*: wl_listener_1073742783
+    buffer_release*: wl_listener_1073742772
+    renderer_destroy*: wl_listener_1073742772
     is_single_pixel_buffer*: bool
     single_pixel_buffer_color*: array[4'i64, uint32]
-  wlr_scene_buffer_1073743105 {.pure, inheritable, bycopy.} = object
-    node*: wlr_scene_node_1073743018 ## Generated based on nimzo_ffi.h:166:8
-    buffer*: ptr wlr_buffer_1073742840
+  wlr_scene_buffer_1073743096 {.pure, inheritable, bycopy.} = object
+    node*: wlr_scene_node_1073743009 ## Generated based on nimzo_ffi.h:166:8
+    buffer*: ptr wlr_buffer_1073742829
     events*: wlr_scene_buffer_events_t
-    point_accepts_input*: wlr_scene_buffer_point_accepts_input_func_t_1073743112
-    primary_output*: ptr wlr_scene_output_1073743114
+    point_accepts_input*: wlr_scene_buffer_point_accepts_input_func_t_1073743103
+    primary_output*: ptr wlr_scene_output_1073743105
     opacity*: cfloat
-    filter_mode*: wlr_scale_filter_mode_1073743116
-    src_box*: wlr_fbox_1073742854
+    filter_mode*: wlr_scale_filter_mode_1073743107
+    src_box*: wlr_fbox_1073742843
     dst_width*: cint
     dst_height*: cint
-    transform*: wl_output_transform_1073742799
-    opaque_region*: pixman_region32_t_1073742850
-    transfer_function*: wlr_color_transfer_function_1073743118
-    primaries*: wlr_color_named_primaries_1073743120
-    color_encoding*: wlr_color_encoding_1073743122
-    color_range*: wlr_color_range_1073743124
+    transform*: wl_output_transform_1073742788
+    opaque_region*: pixman_region32_t_1073742839
+    transfer_function*: wlr_color_transfer_function_1073743109
+    primaries*: wlr_color_named_primaries_1073743111
+    color_encoding*: wlr_color_encoding_1073743113
+    color_range*: wlr_color_range_1073743115
     WLR_PRIVATE*: wlr_scene_buffer_WLR_PRIVATE_t
   wlr_addon_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     owner*: pointer
-    link*: wl_list_1073742769
-  wlr_addon_1073743107 {.pure, inheritable, bycopy.} = object
-    impl*: ptr wlr_addon_interface_1073743320 ## Generated based on /nimzo-native-dependency:28:8
+    link*: wl_list_1073742758
+  wlr_addon_1073743098 {.pure, inheritable, bycopy.} = object
+    impl*: ptr wlr_addon_interface_1073743315 ## Generated based on /nimzo-native-dependency:28:8
     WLR_PRIVATE*: wlr_addon_WLR_PRIVATE_t
-  wlr_scene_rect_1073743109 {.pure, inheritable, bycopy.} = object
-    node*: wlr_scene_node_1073743018 ## Generated based on nimzo_ffi.h:142:8
+  wlr_scene_rect_1073743100 {.pure, inheritable, bycopy.} = object
+    node*: wlr_scene_node_1073743009 ## Generated based on nimzo_ffi.h:142:8
     width*: cint
     height*: cint
     color*: array[4'i64, cfloat]
-  wlr_scene_buffer_point_accepts_input_func_t_1073743111 = proc (
-      a0: ptr wlr_scene_buffer_1073743106; a1: ptr cdouble; a2: ptr cdouble): bool {.
+  wlr_scene_buffer_point_accepts_input_func_t_1073743102 = proc (
+      a0: ptr wlr_scene_buffer_1073743097; a1: ptr cdouble; a2: ptr cdouble): bool {.
       cdecl.}                ## Generated based on /nimzo-native-dependency:49:16
   wlr_scene_output_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_scene_output_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    pending_commit_damage*: pixman_region32_t_1073742850
+    pending_commit_damage*: pixman_region32_t_1073742839
     index*: uint8
     dmabuf_feedback_debounce*: uint8
     prev_scanout*: bool
     gamma_lut_changed*: bool
-    gamma_lut*: ptr wlr_gamma_control_v1_1073743132
+    gamma_lut*: ptr wlr_gamma_control_v1_1073743123
     gamma_lut_color_transform*: ptr wlr_color_transform
     prev_gamma_lut_color_transform*: ptr wlr_color_transform
     prev_supplied_color_transform*: ptr wlr_color_transform
     combined_color_transform*: ptr wlr_color_transform
-    output_commit*: wl_listener_1073742783
-    output_damage*: wl_listener_1073742783
-    output_needs_frame*: wl_listener_1073742783
-    damage_highlight_regions*: wl_list_1073742769
-    render_list*: wl_array_1073742771
+    output_commit*: wl_listener_1073742772
+    output_damage*: wl_listener_1073742772
+    output_needs_frame*: wl_listener_1073742772
+    damage_highlight_regions*: wl_list_1073742758
+    render_list*: wl_array_1073742760
     in_timeline*: ptr wlr_drm_syncobj_timeline
     in_point*: uint64
     out_timeline*: ptr wlr_drm_syncobj_timeline
     out_point*: uint64
-  wlr_scene_output_1073743113 {.pure, inheritable, bycopy.} = object
-    output*: ptr wlr_output_1073742860 ## Generated based on nimzo_ffi.h:225:8
-    link*: wl_list_1073742769
-    scene*: ptr wlr_scene_1073743100
-    addon*: wlr_addon_1073743108
-    damage_ring*: wlr_damage_ring_1073743130
+  wlr_scene_output_1073743104 {.pure, inheritable, bycopy.} = object
+    output*: ptr wlr_output_1073742849 ## Generated based on nimzo_ffi.h:225:8
+    link*: wl_list_1073742758
+    scene*: ptr wlr_scene_1073743091
+    addon*: wlr_addon_1073743099
+    damage_ring*: wlr_damage_ring_1073743121
     x*: cint
     y*: cint
     events*: wlr_scene_output_events_t
     WLR_PRIVATE*: wlr_scene_output_WLR_PRIVATE_t
-  wlr_texture_1073743125 {.pure, inheritable, bycopy.} = object
+  wlr_texture_1073743116 {.pure, inheritable, bycopy.} = object
     impl*: ptr wlr_texture_impl ## Generated based on /nimzo-native-dependency:22:8
     width*: uint32
     height*: uint32
-    renderer*: ptr wlr_renderer_1073742832
-  wlr_linux_dmabuf_feedback_v1_init_options_1073743127 {.pure, inheritable,
+    renderer*: ptr wlr_renderer_1073742821
+  wlr_linux_dmabuf_feedback_v1_init_options_1073743118 {.pure, inheritable,
       bycopy.} = object
-    main_renderer*: ptr wlr_renderer_1073742832 ## Generated based on /nimzo-native-dependency:120:8
-    scanout_primary_output*: ptr wlr_output_1073742860
+    main_renderer*: ptr wlr_renderer_1073742821 ## Generated based on /nimzo-native-dependency:120:8
+    scanout_primary_output*: ptr wlr_output_1073742849
     output_layer_feedback_event*: ptr wlr_output_layer_feedback_event
   wlr_damage_ring_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    buffers*: wl_list_1073742769
-  wlr_damage_ring_1073743129 {.pure, inheritable, bycopy.} = object
-    current*: pixman_region32_t_1073742850 ## Generated based on /nimzo-native-dependency:32:8
+    buffers*: wl_list_1073742758
+  wlr_damage_ring_1073743120 {.pure, inheritable, bycopy.} = object
+    current*: pixman_region32_t_1073742839 ## Generated based on /nimzo-native-dependency:32:8
     WLR_PRIVATE*: wlr_damage_ring_WLR_PRIVATE_t
   wlr_gamma_control_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    output_destroy_listener*: wl_listener_1073742783
-  wlr_gamma_control_v1_1073743131 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on /nimzo-native-dependency:35:8
-    output*: ptr wlr_output_1073742860
-    manager*: ptr wlr_gamma_control_manager_v1_1073743028
-    link*: wl_list_1073742769
+    output_destroy_listener*: wl_listener_1073742772
+  wlr_gamma_control_v1_1073743122 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on /nimzo-native-dependency:35:8
+    output*: ptr wlr_output_1073742849
+    manager*: ptr wlr_gamma_control_manager_v1_1073743019
+    link*: wl_list_1073742758
     table*: ptr uint16
     ramp_size*: csize_t
     data*: pointer
     WLR_PRIVATE*: wlr_gamma_control_v1_WLR_PRIVATE_t
   wlr_scene_layer_surface_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    tree_destroy*: wl_listener_1073742783
-    layer_surface_destroy*: wl_listener_1073742783
-    layer_surface_map*: wl_listener_1073742783
-    layer_surface_unmap*: wl_listener_1073742783
-  wlr_scene_layer_surface_v1_1073743133 {.pure, inheritable, bycopy.} = object
-    tree*: ptr wlr_scene_tree_1073743098 ## Generated based on nimzo_ffi.h:282:8
-    layer_surface*: ptr wlr_layer_surface_v1_1073743056
+    tree_destroy*: wl_listener_1073742772
+    layer_surface_destroy*: wl_listener_1073742772
+    layer_surface_map*: wl_listener_1073742772
+    layer_surface_unmap*: wl_listener_1073742772
+  wlr_scene_layer_surface_v1_1073743124 {.pure, inheritable, bycopy.} = object
+    tree*: ptr wlr_scene_tree_1073743089 ## Generated based on nimzo_ffi.h:282:8
+    layer_surface*: ptr wlr_layer_surface_v1_1073743047
     WLR_PRIVATE*: wlr_scene_layer_surface_v1_WLR_PRIVATE_t
-  wlr_scene_output_state_options_1073743135 {.pure, inheritable, bycopy.} = object
-    timer*: ptr wlr_scene_timer_1073743138 ## Generated based on nimzo_ffi.h:598:8
+  wlr_scene_output_state_options_1073743126 {.pure, inheritable, bycopy.} = object
+    timer*: ptr wlr_scene_timer_1073743129 ## Generated based on nimzo_ffi.h:598:8
     color_transform*: ptr wlr_color_transform
     swapchain*: ptr wlr_swapchain
-  wlr_scene_timer_1073743137 {.pure, inheritable, bycopy.} = object
+  wlr_scene_timer_1073743128 {.pure, inheritable, bycopy.} = object
     pre_render_duration*: int64 ## Generated based on /nimzo-native-dependency:276:8
     render_timer*: ptr wlr_render_timer
   wlr_xdg_surface_anon0_t {.union, bycopy.} = object
-    toplevel*: ptr wlr_xdg_toplevel_1073743212
-    popup*: ptr wlr_xdg_popup_1073743202
+    toplevel*: ptr wlr_xdg_toplevel_1073743203
+    popup*: ptr wlr_xdg_popup_1073743193
   wlr_xdg_surface_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    ping_timeout*: wl_signal_1073742787
-    new_popup*: wl_signal_1073742787
-    configure*: wl_signal_1073742787
-    ack_configure*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    ping_timeout*: wl_signal_1073742776
+    new_popup*: wl_signal_1073742776
+    configure*: wl_signal_1073742776
+    ack_configure*: wl_signal_1073742776
   wlr_xdg_surface_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    synced*: wlr_surface_synced_1073743058
-    role_resource_destroy*: wl_listener_1073742783
-  wlr_xdg_surface_1073743139 {.pure, inheritable, bycopy.} = object
-    client*: ptr wlr_xdg_client_1073743220 ## Generated based on nimzo_ffi.h:268:8
-    resource*: ptr wl_resource_1073742789
-    surface*: ptr wlr_surface_1073742886
-    link*: wl_list_1073742769
-    role*: wlr_xdg_surface_role_1073743208
-    role_resource*: ptr wl_resource_1073742789
+    synced*: wlr_surface_synced_1073743049
+    role_resource_destroy*: wl_listener_1073742772
+  wlr_xdg_surface_1073743130 {.pure, inheritable, bycopy.} = object
+    client*: ptr wlr_xdg_client_1073743211 ## Generated based on nimzo_ffi.h:268:8
+    resource*: ptr wl_resource_1073742778
+    surface*: ptr wlr_surface_1073742877
+    link*: wl_list_1073742758
+    role*: wlr_xdg_surface_role_1073743199
+    role_resource*: ptr wl_resource_1073742778
     anon0*: wlr_xdg_surface_anon0_t
-    popups*: wl_list_1073742769
+    popups*: wl_list_1073742758
     configured*: bool
     configure_idle*: ptr wl_event_source
     scheduled_serial*: uint32
-    configure_list*: wl_list_1073742769
-    current*: wlr_xdg_surface_state_1073743222
-    pending*: wlr_xdg_surface_state_1073743222
+    configure_list*: wl_list_1073742758
+    current*: wlr_xdg_surface_state_1073743213
+    pending*: wlr_xdg_surface_state_1073743213
     initialized*: bool
     initial_commit*: bool
-    geometry*: wlr_box_1073742830
+    geometry*: wlr_box_1073742819
     events*: wlr_xdg_surface_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_xdg_surface_WLR_PRIVATE_t
   wlr_screencopy_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_screencopy_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_screencopy_manager_v1_1073743141 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_screencopy_manager_v1_1073743132 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:24:8
-    frames*: wl_list_1073742769
+    frames*: wl_list_1073742758
     events*: wlr_screencopy_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_screencopy_manager_v1_WLR_PRIVATE_t
   wlr_server_decoration_manager_events_t {.pure, inheritable, bycopy.} = object
-    new_decoration*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_decoration*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_server_decoration_manager_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_server_decoration_manager_1073743145 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_server_decoration_manager_1073743136 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:45:8
-    resources*: wl_list_1073742769
-    decorations*: wl_list_1073742769
+    resources*: wl_list_1073742758
+    decorations*: wl_list_1073742758
     default_mode*: uint32
     events*: wlr_server_decoration_manager_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_server_decoration_manager_WLR_PRIVATE_t
   wlr_session_lock_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_lock*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_lock*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_session_lock_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_session_lock_manager_v1_1073743147 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_session_lock_manager_v1_1073743138 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:17:8
     events*: wlr_session_lock_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_session_lock_manager_v1_WLR_PRIVATE_t
   wlr_session_lock_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_surface*: wl_signal_1073742787
-    unlock*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_surface*: wl_signal_1073742776
+    unlock*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_session_lock_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     locked_sent*: bool
-  wlr_session_lock_v1_1073743149 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:32:8
-    surfaces*: wl_list_1073742769
+  wlr_session_lock_v1_1073743140 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:32:8
+    surfaces*: wl_list_1073742758
     events*: wlr_session_lock_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_session_lock_v1_WLR_PRIVATE_t
-  wlr_session_lock_surface_v1_configure_1073743151 {.pure, inheritable, bycopy.} = object
-    link*: wl_list_1073742769 ## Generated based on nimzo_ffi.h:55:8
+  wlr_session_lock_surface_v1_configure_1073743142 {.pure, inheritable, bycopy.} = object
+    link*: wl_list_1073742758 ## Generated based on nimzo_ffi.h:55:8
     serial*: uint32
     width*: uint32
     height*: uint32
   wlr_session_lock_surface_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_session_lock_surface_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    synced*: wlr_surface_synced_1073743058
-    output_destroy*: wl_listener_1073742783
-  wlr_session_lock_surface_v1_1073743153 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:62:8
-    link*: wl_list_1073742769
-    output*: ptr wlr_output_1073742860
-    surface*: ptr wlr_surface_1073742886
+    synced*: wlr_surface_synced_1073743049
+    output_destroy*: wl_listener_1073742772
+  wlr_session_lock_surface_v1_1073743144 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:62:8
+    link*: wl_list_1073742758
+    output*: ptr wlr_output_1073742849
+    surface*: ptr wlr_surface_1073742877
     configured*: bool
-    configure_list*: wl_list_1073742769
-    current*: wlr_session_lock_surface_v1_state_1073743156
-    pending*: wlr_session_lock_surface_v1_state_1073743156
+    configure_list*: wl_list_1073742758
+    current*: wlr_session_lock_surface_v1_state_1073743147
+    pending*: wlr_session_lock_surface_v1_state_1073743147
     events*: wlr_session_lock_surface_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_session_lock_surface_v1_WLR_PRIVATE_t
-  wlr_session_lock_surface_v1_state_1073743155 {.pure, inheritable, bycopy.} = object
+  wlr_session_lock_surface_v1_state_1073743146 {.pure, inheritable, bycopy.} = object
     width*: uint32           ## Generated based on /nimzo-native-dependency:50:8
     height*: uint32
     configure_serial*: uint32
   wlr_single_pixel_buffer_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_single_pixel_buffer_manager_v1_1073743157 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_single_pixel_buffer_manager_v1_1073743148 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:14:8
     WLR_PRIVATE*: wlr_single_pixel_buffer_manager_v1_WLR_PRIVATE_t
   wlr_subcompositor_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_subcompositor_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_subcompositor_1073743159 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_subcompositor_1073743150 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:58:8
     events*: wlr_subcompositor_events_t
     WLR_PRIVATE*: wlr_subcompositor_WLR_PRIVATE_t
   wlr_text_input_v3_events_t {.pure, inheritable, bycopy.} = object
-    enable*: wl_signal_1073742787
-    commit*: wl_signal_1073742787
-    disable*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    enable*: wl_signal_1073742776
+    commit*: wl_signal_1073742776
+    disable*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_text_input_v3_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-    seat_destroy*: wl_listener_1073742783
-  wlr_text_input_v3_1073743163 {.pure, inheritable, bycopy.} = object
-    seat*: ptr wlr_seat_1073742964 ## Generated based on nimzo_ffi.h:45:8
-    resource*: ptr wl_resource_1073742789
-    focused_surface*: ptr wlr_surface_1073742886
-    pending*: wlr_text_input_v3_state_1073743166
-    current*: wlr_text_input_v3_state_1073743166
+    surface_destroy*: wl_listener_1073742772
+    seat_destroy*: wl_listener_1073742772
+  wlr_text_input_v3_1073743154 {.pure, inheritable, bycopy.} = object
+    seat*: ptr wlr_seat_1073742955 ## Generated based on nimzo_ffi.h:45:8
+    resource*: ptr wl_resource_1073742778
+    focused_surface*: ptr wlr_surface_1073742877
+    pending*: wlr_text_input_v3_state_1073743157
+    current*: wlr_text_input_v3_state_1073743157
     current_serial*: uint32
     pending_enabled*: bool
     current_enabled*: bool
     active_features*: uint32
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     events*: wlr_text_input_v3_events_t
     WLR_PRIVATE*: wlr_text_input_v3_WLR_PRIVATE_t
   wlr_text_input_v3_state_surrounding_t {.pure, inheritable, bycopy.} = object
@@ -2153,79 +2162,79 @@ type
   wlr_text_input_v3_state_content_type_t {.pure, inheritable, bycopy.} = object
     hint*: uint32
     purpose*: uint32
-  wlr_text_input_v3_state_1073743165 {.pure, inheritable, bycopy.} = object
+  wlr_text_input_v3_state_1073743156 {.pure, inheritable, bycopy.} = object
     surrounding*: wlr_text_input_v3_state_surrounding_t ## Generated based on /nimzo-native-dependency:24:8
     text_change_cause*: uint32
     content_type*: wlr_text_input_v3_state_content_type_t
-    cursor_rectangle*: wlr_box_1073742830
+    cursor_rectangle*: wlr_box_1073742819
     features*: uint32
   wlr_text_input_manager_v3_events_t {.pure, inheritable, bycopy.} = object
-    new_text_input*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_text_input*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_text_input_manager_v3_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_text_input_manager_v3_1073743167 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_text_input_manager_v3_1073743158 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:72:8
-    text_inputs*: wl_list_1073742769
+    text_inputs*: wl_list_1073742758
     events*: wlr_text_input_manager_v3_events_t
     WLR_PRIVATE*: wlr_text_input_manager_v3_WLR_PRIVATE_t
   wlr_viewporter_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_viewporter_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_viewporter_1073743169 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_viewporter_1073743160 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:25:8
     events*: wlr_viewporter_events_t
     WLR_PRIVATE*: wlr_viewporter_WLR_PRIVATE_t
   wlr_virtual_keyboard_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_virtual_keyboard*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_virtual_keyboard*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_virtual_keyboard_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_virtual_keyboard_manager_v1_1073743171 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_virtual_keyboard_manager_v1_1073743162 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:15:8
-    virtual_keyboards*: wl_list_1073742769
+    virtual_keyboards*: wl_list_1073742758
     events*: wlr_virtual_keyboard_manager_v1_events_t
     WLR_PRIVATE*: wlr_virtual_keyboard_manager_v1_WLR_PRIVATE_t
   wlr_virtual_keyboard_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    seat_destroy*: wl_listener_1073742783
-  wlr_virtual_keyboard_v1_1073743173 {.pure, inheritable, bycopy.} = object
-    keyboard*: wlr_keyboard_1073742936 ## Generated based on nimzo_ffi.h:29:8
-    resource*: ptr wl_resource_1073742789
-    seat*: ptr wlr_seat_1073742964
+    seat_destroy*: wl_listener_1073742772
+  wlr_virtual_keyboard_v1_1073743164 {.pure, inheritable, bycopy.} = object
+    keyboard*: wlr_keyboard_1073742927 ## Generated based on nimzo_ffi.h:29:8
+    resource*: ptr wl_resource_1073742778
+    seat*: ptr wlr_seat_1073742955
     has_keymap*: bool
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     WLR_PRIVATE*: wlr_virtual_keyboard_v1_WLR_PRIVATE_t
   wlr_virtual_pointer_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_virtual_pointer*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_virtual_pointer*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_virtual_pointer_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_virtual_pointer_manager_v1_1073743175 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_virtual_pointer_manager_v1_1073743166 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:17:8
-    virtual_pointers*: wl_list_1073742769
+    virtual_pointers*: wl_list_1073742758
     events*: wlr_virtual_pointer_manager_v1_events_t
     WLR_PRIVATE*: wlr_virtual_pointer_manager_v1_WLR_PRIVATE_t
-  wlr_virtual_pointer_v1_1073743177 {.pure, inheritable, bycopy.} = object
-    pointer*: wlr_pointer_1073742948 ## Generated based on nimzo_ffi.h:31:8
-    resource*: ptr wl_resource_1073742789
-    axis_event*: array[2'i64, wlr_pointer_axis_event_1073742958]
-    axis*: wl_pointer_axis_1073742795
+  wlr_virtual_pointer_v1_1073743168 {.pure, inheritable, bycopy.} = object
+    pointer*: wlr_pointer_1073742939 ## Generated based on nimzo_ffi.h:31:8
+    resource*: ptr wl_resource_1073742778
+    axis_event*: array[2'i64, wlr_pointer_axis_event_1073742949]
+    axis*: wl_pointer_axis_1073742784
     axis_valid*: array[2'i64, bool]
-    link*: wl_list_1073742769
-  wlr_virtual_pointer_v1_new_pointer_event_1073743179 {.pure, inheritable,
+    link*: wl_list_1073742758
+  wlr_virtual_pointer_v1_new_pointer_event_1073743170 {.pure, inheritable,
       bycopy.} = object
-    new_pointer*: ptr wlr_virtual_pointer_v1_1073743178 ## Generated based on nimzo_ffi.h:42:8
-    suggested_seat*: ptr wlr_seat_1073742964
-    suggested_output*: ptr wlr_output_1073742860
-  wlr_xcursor_1073743181 {.pure, inheritable, bycopy.} = object
+    new_pointer*: ptr wlr_virtual_pointer_v1_1073743169 ## Generated based on nimzo_ffi.h:42:8
+    suggested_seat*: ptr wlr_seat_1073742955
+    suggested_output*: ptr wlr_output_1073742849
+  wlr_xcursor_1073743172 {.pure, inheritable, bycopy.} = object
     image_count*: cuint      ## Generated based on nimzo_ffi.h:70:8
-    images*: ptr ptr wlr_xcursor_image_1073743184
+    images*: ptr ptr wlr_xcursor_image_1073743175
     name*: cstring
     total_delay*: uint32
   wlr_xcursor_image_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     readonly_buffer*: ptr wlr_readonly_data_buffer
-  wlr_xcursor_image_1073743183 {.pure, inheritable, bycopy.} = object
+  wlr_xcursor_image_1073743174 {.pure, inheritable, bycopy.} = object
     width*: uint32           ## Generated based on /nimzo-native-dependency:52:8
     height*: uint32
     hotspot_x*: uint32
@@ -2234,53 +2243,53 @@ type
     buffer*: ptr uint8
     WLR_PRIVATE*: wlr_xcursor_image_WLR_PRIVATE_t
   wlr_xdg_activation_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    request_activate*: wl_signal_1073742787
-    new_token*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    request_activate*: wl_signal_1073742776
+    new_token*: wl_signal_1073742776
   wlr_xdg_activation_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     display*: ptr wl_display
-    display_destroy*: wl_listener_1073742783
-  wlr_xdg_activation_v1_1073743185 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_xdg_activation_v1_1073743176 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:41:8
     token_timeout_msec*: uint32
-    tokens*: wl_list_1073742769
+    tokens*: wl_list_1073742758
     events*: wlr_xdg_activation_v1_events_t
     WLR_PRIVATE*: wlr_xdg_activation_v1_WLR_PRIVATE_t
-  wlr_xdg_activation_v1_request_activate_event_1073743187 {.pure, inheritable,
+  wlr_xdg_activation_v1_request_activate_event_1073743178 {.pure, inheritable,
       bycopy.} = object
-    activation*: ptr wlr_xdg_activation_v1_1073743186 ## Generated based on nimzo_ffi.h:60:8
-    token*: ptr wlr_xdg_activation_token_v1_1073743190
-    surface*: ptr wlr_surface_1073742886
+    activation*: ptr wlr_xdg_activation_v1_1073743177 ## Generated based on nimzo_ffi.h:60:8
+    token*: ptr wlr_xdg_activation_token_v1_1073743181
+    surface*: ptr wlr_surface_1073742877
   wlr_xdg_activation_token_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_xdg_activation_token_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     token*: cstring
-    resource*: ptr wl_resource_1073742789
+    resource*: ptr wl_resource_1073742778
     timeout*: ptr wl_event_source
-    seat_destroy*: wl_listener_1073742783
-    surface_destroy*: wl_listener_1073742783
-  wlr_xdg_activation_token_v1_1073743189 {.pure, inheritable, bycopy.} = object
-    activation*: ptr wlr_xdg_activation_v1_1073743186 ## Generated based on /nimzo-native-dependency:14:8
-    surface*: ptr wlr_surface_1073742886
-    seat*: ptr wlr_seat_1073742964
+    seat_destroy*: wl_listener_1073742772
+    surface_destroy*: wl_listener_1073742772
+  wlr_xdg_activation_token_v1_1073743180 {.pure, inheritable, bycopy.} = object
+    activation*: ptr wlr_xdg_activation_v1_1073743177 ## Generated based on /nimzo-native-dependency:14:8
+    surface*: ptr wlr_surface_1073742877
+    seat*: ptr wlr_seat_1073742955
     serial*: uint32
     app_id*: cstring
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     data*: pointer
     events*: wlr_xdg_activation_token_v1_events_t
     WLR_PRIVATE*: wlr_xdg_activation_token_v1_WLR_PRIVATE_t
   wlr_xdg_shell_events_t {.pure, inheritable, bycopy.} = object
-    new_surface*: wl_signal_1073742787
-    new_toplevel*: wl_signal_1073742787
-    new_popup*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_surface*: wl_signal_1073742776
+    new_toplevel*: wl_signal_1073742776
+    new_popup*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_xdg_shell_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_xdg_shell_1073743197 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_xdg_shell_1073743188 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:18:8
     version*: uint32
-    clients*: wl_list_1073742769
-    popup_grabs*: wl_list_1073742769
+    clients*: wl_list_1073742758
+    popup_grabs*: wl_list_1073742758
     ping_timeout*: uint32
     events*: wlr_xdg_shell_events_t
     data*: pointer
@@ -2294,11 +2303,11 @@ type
   wlr_xdg_positioner_rules_offset_t {.pure, inheritable, bycopy.} = object
     x*: int32
     y*: int32
-  wlr_xdg_positioner_rules_1073743199 {.pure, inheritable, bycopy.} = object
-    anchor_rect*: wlr_box_1073742830 ## Generated based on nimzo_ffi.h:51:8
-    anchor*: xdg_positioner_anchor_1073743192
-    gravity*: xdg_positioner_gravity_1073743194
-    constraint_adjustment*: xdg_positioner_constraint_adjustment_1073743196
+  wlr_xdg_positioner_rules_1073743190 {.pure, inheritable, bycopy.} = object
+    anchor_rect*: wlr_box_1073742819 ## Generated based on nimzo_ffi.h:51:8
+    anchor*: xdg_positioner_anchor_1073743183
+    gravity*: xdg_positioner_gravity_1073743185
+    constraint_adjustment*: xdg_positioner_constraint_adjustment_1073743187
     reactive*: bool
     has_parent_configure_serial*: bool
     parent_configure_serial*: uint32
@@ -2306,57 +2315,57 @@ type
     parent_size*: wlr_xdg_positioner_rules_parent_size_t
     offset*: wlr_xdg_positioner_rules_offset_t
   wlr_xdg_popup_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    reposition*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    reposition*: wl_signal_1073742776
   wlr_xdg_popup_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    synced*: wlr_surface_synced_1073743058
-  wlr_xdg_popup_1073743201 {.pure, inheritable, bycopy.} = object
-    base*: ptr wlr_xdg_surface_1073743140 ## Generated based on nimzo_ffi.h:95:8
-    link*: wl_list_1073742769
-    resource*: ptr wl_resource_1073742789
-    parent*: ptr wlr_surface_1073742886
-    seat*: ptr wlr_seat_1073742964
-    scheduled*: wlr_xdg_popup_configure_1073743204
-    current*: wlr_xdg_popup_state_1073743206
-    pending*: wlr_xdg_popup_state_1073743206
+    synced*: wlr_surface_synced_1073743049
+  wlr_xdg_popup_1073743192 {.pure, inheritable, bycopy.} = object
+    base*: ptr wlr_xdg_surface_1073743131 ## Generated based on nimzo_ffi.h:95:8
+    link*: wl_list_1073742758
+    resource*: ptr wl_resource_1073742778
+    parent*: ptr wlr_surface_1073742877
+    seat*: ptr wlr_seat_1073742955
+    scheduled*: wlr_xdg_popup_configure_1073743195
+    current*: wlr_xdg_popup_state_1073743197
+    pending*: wlr_xdg_popup_state_1073743197
     events*: wlr_xdg_popup_events_t
-    grab_link*: wl_list_1073742769
+    grab_link*: wl_list_1073742758
     WLR_PRIVATE*: wlr_xdg_popup_WLR_PRIVATE_t
-  wlr_xdg_popup_configure_1073743203 {.pure, inheritable, bycopy.} = object
+  wlr_xdg_popup_configure_1073743194 {.pure, inheritable, bycopy.} = object
     fields*: uint32          ## Generated based on /nimzo-native-dependency:88:8
-    geometry*: wlr_box_1073742830
-    rules*: wlr_xdg_positioner_rules_1073743200
+    geometry*: wlr_box_1073742819
+    rules*: wlr_xdg_positioner_rules_1073743191
     reposition_token*: uint32
-  wlr_xdg_popup_state_1073743205 {.pure, inheritable, bycopy.} = object
-    geometry*: wlr_box_1073742830 ## Generated based on /nimzo-native-dependency:76:8
+  wlr_xdg_popup_state_1073743196 {.pure, inheritable, bycopy.} = object
+    geometry*: wlr_box_1073742819 ## Generated based on /nimzo-native-dependency:76:8
     reactive*: bool
   wlr_xdg_toplevel_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    request_maximize*: wl_signal_1073742787
-    request_fullscreen*: wl_signal_1073742787
-    request_minimize*: wl_signal_1073742787
-    request_move*: wl_signal_1073742787
-    request_resize*: wl_signal_1073742787
-    request_show_window_menu*: wl_signal_1073742787
-    set_parent*: wl_signal_1073742787
-    set_title*: wl_signal_1073742787
-    set_app_id*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    request_maximize*: wl_signal_1073742776
+    request_fullscreen*: wl_signal_1073742776
+    request_minimize*: wl_signal_1073742776
+    request_move*: wl_signal_1073742776
+    request_resize*: wl_signal_1073742776
+    request_show_window_menu*: wl_signal_1073742776
+    set_parent*: wl_signal_1073742776
+    set_title*: wl_signal_1073742776
+    set_app_id*: wl_signal_1073742776
   wlr_xdg_toplevel_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    synced*: wlr_surface_synced_1073743058
-    parent_unmap*: wl_listener_1073742783
-  wlr_xdg_toplevel_1073743211 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:192:8
-    base*: ptr wlr_xdg_surface_1073743140
-    parent*: ptr wlr_xdg_toplevel_1073743212
-    current*: wlr_xdg_toplevel_state_1073743214
-    pending*: wlr_xdg_toplevel_state_1073743214
-    scheduled*: wlr_xdg_toplevel_configure_1073743216
-    requested*: wlr_xdg_toplevel_requested_1073743218
+    synced*: wlr_surface_synced_1073743049
+    parent_unmap*: wl_listener_1073742772
+  wlr_xdg_toplevel_1073743202 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:192:8
+    base*: ptr wlr_xdg_surface_1073743131
+    parent*: ptr wlr_xdg_toplevel_1073743203
+    current*: wlr_xdg_toplevel_state_1073743205
+    pending*: wlr_xdg_toplevel_state_1073743205
+    scheduled*: wlr_xdg_toplevel_configure_1073743207
+    requested*: wlr_xdg_toplevel_requested_1073743209
     title*: cstring
     app_id*: cstring
     events*: wlr_xdg_toplevel_events_t
     WLR_PRIVATE*: wlr_xdg_toplevel_WLR_PRIVATE_t
-  wlr_xdg_toplevel_state_1073743213 {.pure, inheritable, bycopy.} = object
+  wlr_xdg_toplevel_state_1073743204 {.pure, inheritable, bycopy.} = object
     maximized*: bool         ## Generated based on /nimzo-native-dependency:141:8
     fullscreen*: bool
     resizing*: bool
@@ -2373,7 +2382,7 @@ type
   wlr_xdg_toplevel_configure_bounds_t {.pure, inheritable, bycopy.} = object
     width*: int32
     height*: int32
-  wlr_xdg_toplevel_configure_1073743215 {.pure, inheritable, bycopy.} = object
+  wlr_xdg_toplevel_configure_1073743206 {.pure, inheritable, bycopy.} = object
     fields*: uint32          ## Generated based on /nimzo-native-dependency:165:8
     maximized*: bool
     fullscreen*: bool
@@ -2387,185 +2396,185 @@ type
     bounds*: wlr_xdg_toplevel_configure_bounds_t
     wm_capabilities*: uint32
   wlr_xdg_toplevel_requested_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    fullscreen_output_destroy*: wl_listener_1073742783
-  wlr_xdg_toplevel_requested_1073743217 {.pure, inheritable, bycopy.} = object
+    fullscreen_output_destroy*: wl_listener_1073742772
+  wlr_xdg_toplevel_requested_1073743208 {.pure, inheritable, bycopy.} = object
     maximized*: bool         ## Generated based on /nimzo-native-dependency:183:8
     minimized*: bool
     fullscreen*: bool
-    fullscreen_output*: ptr wlr_output_1073742860
+    fullscreen_output*: ptr wlr_output_1073742849
     WLR_PRIVATE*: wlr_xdg_toplevel_requested_WLR_PRIVATE_t
-  wlr_xdg_client_1073743219 {.pure, inheritable, bycopy.} = object
-    shell*: ptr wlr_xdg_shell_1073743198 ## Generated based on /nimzo-native-dependency:39:8
-    resource*: ptr wl_resource_1073742789
+  wlr_xdg_client_1073743210 {.pure, inheritable, bycopy.} = object
+    shell*: ptr wlr_xdg_shell_1073743189 ## Generated based on /nimzo-native-dependency:39:8
+    resource*: ptr wl_resource_1073742778
     client*: ptr wl_client
-    surfaces*: wl_list_1073742769
-    link*: wl_list_1073742769
+    surfaces*: wl_list_1073742758
+    link*: wl_list_1073742758
     ping_serial*: uint32
     ping_timer*: ptr wl_event_source
-  wlr_xdg_surface_state_1073743221 {.pure, inheritable, bycopy.} = object
+  wlr_xdg_surface_state_1073743212 {.pure, inheritable, bycopy.} = object
     committed*: uint32       ## Generated based on /nimzo-native-dependency:255:8
-    geometry*: wlr_box_1073742830
+    geometry*: wlr_box_1073742819
     configure_serial*: uint32
   wlr_xdg_decoration_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    new_toplevel_decoration*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    new_toplevel_decoration*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_xdg_decoration_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-  wlr_xdg_decoration_manager_v1_1073743225 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+  wlr_xdg_decoration_manager_v1_1073743216 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on nimzo_ffi.h:13:8
-    decorations*: wl_list_1073742769
+    decorations*: wl_list_1073742758
     events*: wlr_xdg_decoration_manager_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_xdg_decoration_manager_v1_WLR_PRIVATE_t
   wlr_xdg_toplevel_decoration_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    request_mode*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    request_mode*: wl_signal_1073742776
   wlr_xdg_toplevel_decoration_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    toplevel_destroy*: wl_listener_1073742783
-    surface_configure*: wl_listener_1073742783
-    surface_ack_configure*: wl_listener_1073742783
-    synced*: wlr_surface_synced_1073743058
-  wlr_xdg_toplevel_decoration_v1_1073743227 {.pure, inheritable, bycopy.} = object
-    resource*: ptr wl_resource_1073742789 ## Generated based on nimzo_ffi.h:39:8
-    toplevel*: ptr wlr_xdg_toplevel_1073743212
-    manager*: ptr wlr_xdg_decoration_manager_v1_1073743226
-    link*: wl_list_1073742769
-    current*: wlr_xdg_toplevel_decoration_v1_state_1073743230
-    pending*: wlr_xdg_toplevel_decoration_v1_state_1073743230
-    scheduled_mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743224
-    requested_mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743224
-    configure_list*: wl_list_1073742769
+    toplevel_destroy*: wl_listener_1073742772
+    surface_configure*: wl_listener_1073742772
+    surface_ack_configure*: wl_listener_1073742772
+    synced*: wlr_surface_synced_1073743049
+  wlr_xdg_toplevel_decoration_v1_1073743218 {.pure, inheritable, bycopy.} = object
+    resource*: ptr wl_resource_1073742778 ## Generated based on nimzo_ffi.h:39:8
+    toplevel*: ptr wlr_xdg_toplevel_1073743203
+    manager*: ptr wlr_xdg_decoration_manager_v1_1073743217
+    link*: wl_list_1073742758
+    current*: wlr_xdg_toplevel_decoration_v1_state_1073743221
+    pending*: wlr_xdg_toplevel_decoration_v1_state_1073743221
+    scheduled_mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743215
+    requested_mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743215
+    configure_list*: wl_list_1073742758
     events*: wlr_xdg_toplevel_decoration_v1_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_xdg_toplevel_decoration_v1_WLR_PRIVATE_t
-  wlr_xdg_toplevel_decoration_v1_state_1073743229 {.pure, inheritable, bycopy.} = object
-    mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743224 ## Generated based on /nimzo-native-dependency:35:8
+  wlr_xdg_toplevel_decoration_v1_state_1073743220 {.pure, inheritable, bycopy.} = object
+    mode*: wlr_xdg_toplevel_decoration_v1_mode_1073743215 ## Generated based on /nimzo-native-dependency:35:8
   wlr_xdg_output_manager_v1_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_xdg_output_manager_v1_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    display_destroy*: wl_listener_1073742783
-    layout_add*: wl_listener_1073742783
-    layout_change*: wl_listener_1073742783
-    layout_destroy*: wl_listener_1073742783
-  wlr_xdg_output_manager_v1_1073743231 {.pure, inheritable, bycopy.} = object
+    display_destroy*: wl_listener_1073742772
+    layout_add*: wl_listener_1073742772
+    layout_change*: wl_listener_1073742772
+    layout_destroy*: wl_listener_1073742772
+  wlr_xdg_output_manager_v1_1073743222 {.pure, inheritable, bycopy.} = object
     global*: ptr wl_global   ## Generated based on /nimzo-native-dependency:30:8
-    layout*: ptr wlr_output_layout_1073742898
-    outputs*: wl_list_1073742769
+    layout*: ptr wlr_output_layout_1073742889
+    outputs*: wl_list_1073742758
     events*: wlr_xdg_output_manager_v1_events_t
     WLR_PRIVATE*: wlr_xdg_output_manager_v1_WLR_PRIVATE_t
-  wlr_log_func_t_1073743235 = proc (a0: wlr_log_importance_1073743234;
+  wlr_log_func_t_1073743226 = proc (a0: wlr_log_importance_1073743225;
                                     a1: cstring): void {.cdecl, varargs.} ## Generated based on /nimzo-native-dependency:32:16
-  xcb_icccm_wm_hints_t_1073743237 = xcb_icccm_wm_hints_t_struct_1073743322 ## Generated based on /nimzo-native-dependency:786:3
+  xcb_icccm_wm_hints_t_1073743228 = xcb_icccm_wm_hints_t_struct_1073743317 ## Generated based on /nimzo-native-dependency:786:3
   wlr_xwayland_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    ready*: wl_signal_1073742787
-    new_surface*: wl_signal_1073742787
-    remove_startup_info*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    ready*: wl_signal_1073742776
+    new_surface*: wl_signal_1073742776
+    remove_startup_info*: wl_signal_1073742776
   wlr_xwayland_WLR_PRIVATE_t_cursor_hotspot_t {.pure, inheritable, bycopy.} = object
     x*: int32
     y*: int32
   wlr_xwayland_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    cursor_buffer*: ptr wlr_buffer_1073742840
+    cursor_buffer*: ptr wlr_buffer_1073742829
     cursor_hotspot*: wlr_xwayland_WLR_PRIVATE_t_cursor_hotspot_t
-    server_start*: wl_listener_1073742783
-    server_ready*: wl_listener_1073742783
-    server_destroy*: wl_listener_1073742783
-    seat_destroy*: wl_listener_1073742783
-    shell_destroy*: wl_listener_1073742783
-  wlr_xwayland_1073743239 {.pure, inheritable, bycopy.} = object
-    server*: ptr wlr_xwayland_server_1073743242 ## Generated based on nimzo_ffi.h:40:8
+    server_start*: wl_listener_1073742772
+    server_ready*: wl_listener_1073742772
+    server_destroy*: wl_listener_1073742772
+    seat_destroy*: wl_listener_1073742772
+    shell_destroy*: wl_listener_1073742772
+  wlr_xwayland_1073743230 {.pure, inheritable, bycopy.} = object
+    server*: ptr wlr_xwayland_server_1073743233 ## Generated based on nimzo_ffi.h:40:8
     own_server*: bool
     xwm*: ptr wlr_xwm
     shell_v1*: ptr wlr_xwayland_shell_v1
     display_name*: cstring
     wl_display*: ptr wl_display
-    compositor*: ptr wlr_compositor_1073742888
-    seat*: ptr wlr_seat_1073742964
+    compositor*: ptr wlr_compositor_1073742879
+    seat*: ptr wlr_seat_1073742955
     events*: wlr_xwayland_events_t
-    user_event_handler*: proc (a0: ptr wlr_xwayland_1073743240;
-                               a1: ptr xcb_generic_event_t_1073743244): bool {.
+    user_event_handler*: proc (a0: ptr wlr_xwayland_1073743231;
+                               a1: ptr xcb_generic_event_t_1073743235): bool {.
         cdecl.}
     data*: pointer
     WLR_PRIVATE*: wlr_xwayland_WLR_PRIVATE_t
   wlr_xwayland_server_events_t {.pure, inheritable, bycopy.} = object
-    start*: wl_signal_1073742787
-    ready*: wl_signal_1073742787
-    destroy*: wl_signal_1073742787
+    start*: wl_signal_1073742776
+    ready*: wl_signal_1073742776
+    destroy*: wl_signal_1073742776
   wlr_xwayland_server_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    client_destroy*: wl_listener_1073742783
-    display_destroy*: wl_listener_1073742783
-  wlr_xwayland_server_1073743241 {.pure, inheritable, bycopy.} = object
-    pid*: pid_t_1073742737   ## Generated based on /nimzo-native-dependency:25:8
+    client_destroy*: wl_listener_1073742772
+    display_destroy*: wl_listener_1073742772
+  wlr_xwayland_server_1073743232 {.pure, inheritable, bycopy.} = object
+    pid*: pid_t_1073742722   ## Generated based on /nimzo-native-dependency:25:8
     client*: ptr wl_client
     pipe_source*: ptr wl_event_source
     wm_fd*: array[2'i64, cint]
     wl_fd*: array[2'i64, cint]
     ready*: bool
-    server_start*: time_t_1073742765
+    server_start*: time_t_1073742752
     display*: cint
     display_name*: array[16'i64, cschar]
     x_fd*: array[2'i64, cint]
     x_fd_read_event*: array[2'i64, ptr wl_event_source]
-    options*: wlr_xwayland_server_options_1073743324
+    options*: wlr_xwayland_server_options_1073743319
     wl_display*: ptr wl_display
     idle_source*: ptr wl_event_source
     events*: wlr_xwayland_server_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_xwayland_server_WLR_PRIVATE_t
-  xcb_generic_event_t_1073743243 = xcb_generic_event_t_struct_1073743326 ## Generated based on /nimzo-native-dependency:147:3
+  xcb_generic_event_t_1073743234 = xcb_generic_event_t_struct_1073743321 ## Generated based on /nimzo-native-dependency:147:3
   wlr_xwayland_surface_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
-    request_configure*: wl_signal_1073742787
-    request_move*: wl_signal_1073742787
-    request_resize*: wl_signal_1073742787
-    request_minimize*: wl_signal_1073742787
-    request_maximize*: wl_signal_1073742787
-    request_fullscreen*: wl_signal_1073742787
-    request_activate*: wl_signal_1073742787
-    request_close*: wl_signal_1073742787
-    request_sticky*: wl_signal_1073742787
-    request_shaded*: wl_signal_1073742787
-    request_skip_taskbar*: wl_signal_1073742787
-    request_skip_pager*: wl_signal_1073742787
-    request_above*: wl_signal_1073742787
-    request_below*: wl_signal_1073742787
-    request_demands_attention*: wl_signal_1073742787
-    associate*: wl_signal_1073742787
-    dissociate*: wl_signal_1073742787
-    set_title*: wl_signal_1073742787
-    set_class*: wl_signal_1073742787
-    set_role*: wl_signal_1073742787
-    set_parent*: wl_signal_1073742787
-    set_startup_id*: wl_signal_1073742787
-    set_window_type*: wl_signal_1073742787
-    set_hints*: wl_signal_1073742787
-    set_size_hints*: wl_signal_1073742787
-    set_decorations*: wl_signal_1073742787
-    set_strut_partial*: wl_signal_1073742787
-    set_override_redirect*: wl_signal_1073742787
-    set_geometry*: wl_signal_1073742787
-    set_opacity*: wl_signal_1073742787
-    set_icon*: wl_signal_1073742787
-    focus_in*: wl_signal_1073742787
-    grab_focus*: wl_signal_1073742787
-    map_request*: wl_signal_1073742787
-    ping_timeout*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
+    request_configure*: wl_signal_1073742776
+    request_move*: wl_signal_1073742776
+    request_resize*: wl_signal_1073742776
+    request_minimize*: wl_signal_1073742776
+    request_maximize*: wl_signal_1073742776
+    request_fullscreen*: wl_signal_1073742776
+    request_activate*: wl_signal_1073742776
+    request_close*: wl_signal_1073742776
+    request_sticky*: wl_signal_1073742776
+    request_shaded*: wl_signal_1073742776
+    request_skip_taskbar*: wl_signal_1073742776
+    request_skip_pager*: wl_signal_1073742776
+    request_above*: wl_signal_1073742776
+    request_below*: wl_signal_1073742776
+    request_demands_attention*: wl_signal_1073742776
+    associate*: wl_signal_1073742776
+    dissociate*: wl_signal_1073742776
+    set_title*: wl_signal_1073742776
+    set_class*: wl_signal_1073742776
+    set_role*: wl_signal_1073742776
+    set_parent*: wl_signal_1073742776
+    set_startup_id*: wl_signal_1073742776
+    set_window_type*: wl_signal_1073742776
+    set_hints*: wl_signal_1073742776
+    set_size_hints*: wl_signal_1073742776
+    set_decorations*: wl_signal_1073742776
+    set_strut_partial*: wl_signal_1073742776
+    set_override_redirect*: wl_signal_1073742776
+    set_geometry*: wl_signal_1073742776
+    set_opacity*: wl_signal_1073742776
+    set_icon*: wl_signal_1073742776
+    focus_in*: wl_signal_1073742776
+    grab_focus*: wl_signal_1073742776
+    map_request*: wl_signal_1073742776
+    ping_timeout*: wl_signal_1073742776
   wlr_xwayland_surface_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
     wm_name*: cstring
     net_wm_name*: cstring
-    surface_commit*: wl_listener_1073742783
-    surface_map*: wl_listener_1073742783
-    surface_unmap*: wl_listener_1073742783
-  wlr_xwayland_surface_1073743249 {.pure, inheritable, bycopy.} = object
-    window_id*: xcb_window_t_1073743252 ## Generated based on nimzo_ffi.h:130:8
+    surface_commit*: wl_listener_1073742772
+    surface_map*: wl_listener_1073742772
+    surface_unmap*: wl_listener_1073742772
+  wlr_xwayland_surface_1073743240 {.pure, inheritable, bycopy.} = object
+    window_id*: xcb_window_t_1073743243 ## Generated based on nimzo_ffi.h:130:8
     xwm*: ptr wlr_xwm
     surface_id*: uint32
     serial*: uint64
-    link*: wl_list_1073742769
-    stack_link*: wl_list_1073742769
-    unpaired_link*: wl_list_1073742769
-    surface*: ptr wlr_surface_1073742886
-    surface_addon*: wlr_addon_1073743108
+    link*: wl_list_1073742758
+    stack_link*: wl_list_1073742758
+    unpaired_link*: wl_list_1073742758
+    surface*: ptr wlr_surface_1073742877
+    surface_addon*: wlr_addon_1073743099
     x*: int16
     y*: int16
     width*: uint16
@@ -2577,18 +2586,18 @@ type
     instance*: cstring
     role*: cstring
     startup_id*: cstring
-    pid*: pid_t_1073742737
-    children*: wl_list_1073742769
-    parent*: ptr wlr_xwayland_surface_1073743250
-    parent_link*: wl_list_1073742769
-    window_type*: ptr xcb_atom_t_1073743254
+    pid*: pid_t_1073742722
+    children*: wl_list_1073742758
+    parent*: ptr wlr_xwayland_surface_1073743241
+    parent_link*: wl_list_1073742758
+    window_type*: ptr xcb_atom_t_1073743245
     window_type_len*: csize_t
-    protocols*: ptr xcb_atom_t_1073743254
+    protocols*: ptr xcb_atom_t_1073743245
     protocols_len*: csize_t
     decorations*: uint32
-    hints*: ptr xcb_icccm_wm_hints_t_1073743238
-    size_hints*: ptr xcb_size_hints_t_1073743256
-    strut_partial*: ptr xcb_ewmh_wm_strut_partial_t_1073743258
+    hints*: ptr xcb_icccm_wm_hints_t_1073743229
+    size_hints*: ptr xcb_size_hints_t_1073743247
+    strut_partial*: ptr xcb_ewmh_wm_strut_partial_t_1073743249
     pinging*: bool
     ping_timer*: ptr wl_event_source
     modal*: bool
@@ -2608,12 +2617,12 @@ type
     events*: wlr_xwayland_surface_events_t
     data*: pointer
     WLR_PRIVATE*: wlr_xwayland_surface_WLR_PRIVATE_t
-  xcb_window_t_1073743251 = uint32 ## Generated based on /nimzo-native-dependency:38:18
-  xcb_atom_t_1073743253 = uint32 ## Generated based on /nimzo-native-dependency:104:18
-  xcb_size_hints_t_1073743255 = xcb_size_hints_t_struct_1073743328 ## Generated based on /nimzo-native-dependency:566:3
-  xcb_ewmh_wm_strut_partial_t_1073743257 = xcb_ewmh_wm_strut_partial_t_struct_1073743330 ## Generated based on /nimzo-native-dependency:374:3
-  wlr_xwayland_surface_configure_event_1073743259 {.pure, inheritable, bycopy.} = object
-    surface*: ptr wlr_xwayland_surface_1073743250 ## Generated based on nimzo_ffi.h:249:8
+  xcb_window_t_1073743242 = uint32 ## Generated based on /nimzo-native-dependency:38:18
+  xcb_atom_t_1073743244 = uint32 ## Generated based on /nimzo-native-dependency:104:18
+  xcb_size_hints_t_1073743246 = xcb_size_hints_t_struct_1073743323 ## Generated based on /nimzo-native-dependency:566:3
+  xcb_ewmh_wm_strut_partial_t_1073743248 = xcb_ewmh_wm_strut_partial_t_struct_1073743325 ## Generated based on /nimzo-native-dependency:374:3
+  wlr_xwayland_surface_configure_event_1073743250 {.pure, inheritable, bycopy.} = object
+    surface*: ptr wlr_xwayland_surface_1073743241 ## Generated based on nimzo_ffi.h:249:8
     x*: int16
     y*: int16
     width*: uint16
@@ -2621,24 +2630,24 @@ type
     mask*: uint16
   siginfo_t_struct_internal_sifields_t_internal_kill_t {.pure, inheritable,
       bycopy.} = object
-    si_pid*: compiler_pid_t_1073742739
-    si_uid*: compiler_uid_t_1073743332
+    si_pid*: compiler_pid_t_1073742724
+    si_uid*: compiler_uid_t_1073743327
   siginfo_t_struct_internal_sifields_t_internal_timer_t {.pure, inheritable,
       bycopy.} = object
     si_tid*: cint
     si_overrun*: cint
-    si_sigval*: compiler_sigval_t_1073743334
+    si_sigval*: compiler_sigval_t_1073743329
   siginfo_t_struct_internal_sifields_t_internal_rt_t {.pure, inheritable, bycopy.} = object
-    si_pid*: compiler_pid_t_1073742739
-    si_uid*: compiler_uid_t_1073743332
-    si_sigval*: compiler_sigval_t_1073743334
+    si_pid*: compiler_pid_t_1073742724
+    si_uid*: compiler_uid_t_1073743327
+    si_sigval*: compiler_sigval_t_1073743329
   siginfo_t_struct_internal_sifields_t_internal_sigchld_t {.pure, inheritable,
       bycopy.} = object
-    si_pid*: compiler_pid_t_1073742739
-    si_uid*: compiler_uid_t_1073743332
+    si_pid*: compiler_pid_t_1073742724
+    si_uid*: compiler_uid_t_1073743327
     si_status*: cint
-    si_utime*: compiler_clock_t_1073743336
-    si_stime*: compiler_clock_t_1073743336
+    si_utime*: compiler_clock_t_1073743267
+    si_stime*: compiler_clock_t_1073743267
   siginfo_t_struct_internal_sifields_t_internal_sigfault_t_internal_bounds_t_internal_addr_bnd_t {.
       pure, inheritable, bycopy.} = object
     internal_lower*: pointer
@@ -2646,7 +2655,7 @@ type
   siginfo_t_struct_internal_sifields_t_internal_sigfault_t_internal_bounds_t {.
       union, bycopy.} = object
     internal_addr_bnd*: siginfo_t_struct_internal_sifields_t_internal_sigfault_t_internal_bounds_t_internal_addr_bnd_t
-    internal_pkey*: compiler_uint32_t_1073743338
+    internal_pkey*: compiler_uint32_t_1073743331
   siginfo_t_struct_internal_sifields_t_internal_sigfault_t {.pure, inheritable,
       bycopy.} = object
     si_addr*: pointer
@@ -2670,127 +2679,129 @@ type
     internal_sigfault*: siginfo_t_struct_internal_sifields_t_internal_sigfault_t
     internal_sigpoll*: siginfo_t_struct_internal_sifields_t_internal_sigpoll_t
     internal_sigsys*: siginfo_t_struct_internal_sifields_t_internal_sigsys_t
-  siginfo_t_struct_1073743261 {.pure, inheritable, bycopy.} = object
+  siginfo_t_struct_1073743252 {.pure, inheritable, bycopy.} = object
     si_signo*: cint          ## Generated based on /nimzo-native-dependency:36:9
     si_errno*: cint
     si_code*: cint
     compiler_pad0*: cint
     internal_sifields*: siginfo_t_struct_internal_sifields_t
-  compiler_sigset_t_struct_1073743263 {.pure, inheritable, bycopy.} = object
+  compiler_sigset_t_struct_1073743254 {.pure, inheritable, bycopy.} = object
     compiler_val*: array[16'i64, culong] ## Generated based on /nimzo-native-dependency:5:9
-  compiler_off_t_1073743265 = clong ## Generated based on /nimzo-native-dependency:152:25
-  compiler_off64_t_1073743269 = clong ## Generated based on /nimzo-native-dependency:153:27
-  compiler_uint64_t_1073743271 = culong ## Generated based on /nimzo-native-dependency:45:27
-  div_t_struct_1073743273 {.pure, inheritable, bycopy.} = object
+  compiler_off_t_1073743256 = clong ## Generated based on /nimzo-native-dependency:152:25
+  compiler_off64_t_1073743260 = clong ## Generated based on /nimzo-native-dependency:153:27
+  compiler_uint64_t_1073743262 = culong ## Generated based on /nimzo-native-dependency:45:27
+  div_t_struct_1073743264 {.pure, inheritable, bycopy.} = object
     quot*: cint              ## Generated based on /nimzo-native-dependency:63:9
     rem*: cint
-  compiler_clockid_t_1073743275 = cint ## Generated based on /nimzo-native-dependency:169:29
-  wl_message_1073743277 {.pure, inheritable, bycopy.} = object
+  compiler_clock_t_1073743266 = clong ## Generated based on /nimzo-native-dependency:156:27
+  compiler_clockid_t_1073743268 = cint ## Generated based on /nimzo-native-dependency:169:29
+  compiler_ssize_t_1073743270 = clong ## Generated based on /nimzo-native-dependency:194:27
+  wl_message_1073743272 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on /nimzo-native-dependency:177:8
     signature*: cstring
-    types*: ptr ptr wl_interface_1073742781
-  wl_object_1073743279 {.pure, inheritable, bycopy.} = object
-    interface_field*: ptr wl_interface_1073742781 ## Generated based on /nimzo-native-dependency:58:8
+    types*: ptr ptr wl_interface_1073742770
+  wl_object_1073743274 {.pure, inheritable, bycopy.} = object
+    interface_field*: ptr wl_interface_1073742770 ## Generated based on /nimzo-native-dependency:58:8
     implementation*: pointer
     id*: uint32
-  wl_resource_destroy_func_t_1073743281 = proc (a0: ptr wl_resource_1073742789): void {.
+  wl_resource_destroy_func_t_1073743276 = proc (a0: ptr wl_resource_1073742778): void {.
       cdecl.}                ## Generated based on /nimzo-native-dependency:533:16
-  wlr_drm_format_1073743283 {.pure, inheritable, bycopy.} = object
+  wlr_drm_format_1073743278 {.pure, inheritable, bycopy.} = object
     format*: uint32          ## Generated based on /nimzo-native-dependency:17:8
     len*: csize_t
     capacity*: csize_t
     modifiers*: ptr uint64
-  pixman_region32_1073743285 {.pure, inheritable, bycopy.} = object
-    extents*: pixman_box32_t_1073743340 ## Generated based on /nimzo-native-dependency:638:8
-    data*: ptr pixman_region32_data_t_1073743342
-  wlr_output_cursor_size_1073743287 {.pure, inheritable, bycopy.} = object
+  pixman_region32_1073743280 {.pure, inheritable, bycopy.} = object
+    extents*: pixman_box32_t_1073743333 ## Generated based on /nimzo-native-dependency:638:8
+    data*: ptr pixman_region32_data_t_1073743335
+  wlr_output_cursor_size_1073743282 {.pure, inheritable, bycopy.} = object
     width*: cint             ## Generated based on /nimzo-native-dependency:28:8
     height*: cint
-  wlr_color_cie1931_xy_1073743289 {.pure, inheritable, bycopy.} = object
+  wlr_color_cie1931_xy_1073743284 {.pure, inheritable, bycopy.} = object
     x*: cfloat               ## Generated based on /nimzo-native-dependency:89:8
     y*: cfloat
-  wlr_serial_ringset_1073743291 {.pure, inheritable, bycopy.} = object
-    data*: array[128'i64, wlr_serial_range_1073743344] ## Generated based on /nimzo-native-dependency:26:8
+  wlr_serial_ringset_1073743286 {.pure, inheritable, bycopy.} = object
+    data*: array[128'i64, wlr_serial_range_1073743337] ## Generated based on /nimzo-native-dependency:26:8
     end_field*: cint
     count*: cint
-  xkb_mod_mask_t_1073743293 = uint32 ## Generated based on /nimzo-native-dependency:226:18
-  wlr_data_source_impl_1073743295 {.pure, inheritable, bycopy.} = object
-    send*: proc (a0: ptr wlr_data_source_1073742966; a1: cstring; a2: int32): void {.
+  xkb_mod_mask_t_1073743288 = uint32 ## Generated based on /nimzo-native-dependency:226:18
+  wlr_data_source_impl_1073743290 {.pure, inheritable, bycopy.} = object
+    send*: proc (a0: ptr wlr_data_source_1073742957; a1: cstring; a2: int32): void {.
         cdecl.}              ## Generated based on /nimzo-native-dependency:54:8
-    accept*: proc (a0: ptr wlr_data_source_1073742966; a1: uint32; a2: cstring): void {.
+    accept*: proc (a0: ptr wlr_data_source_1073742957; a1: uint32; a2: cstring): void {.
         cdecl.}
-    destroy*: proc (a0: ptr wlr_data_source_1073742966): void {.cdecl.}
-    dnd_drop*: proc (a0: ptr wlr_data_source_1073742966): void {.cdecl.}
-    dnd_finish*: proc (a0: ptr wlr_data_source_1073742966): void {.cdecl.}
-    dnd_action*: proc (a0: ptr wlr_data_source_1073742966;
-                       a1: wl_data_device_manager_dnd_action_1073743298): void {.
+    destroy*: proc (a0: ptr wlr_data_source_1073742957): void {.cdecl.}
+    dnd_drop*: proc (a0: ptr wlr_data_source_1073742957): void {.cdecl.}
+    dnd_finish*: proc (a0: ptr wlr_data_source_1073742957): void {.cdecl.}
+    dnd_action*: proc (a0: ptr wlr_data_source_1073742957;
+                       a1: wl_data_device_manager_dnd_action_1073743293): void {.
         cdecl.}
-  wlr_primary_selection_source_impl_1073743299 {.pure, inheritable, bycopy.} = object
-    send*: proc (a0: ptr wlr_primary_selection_source_1073742968; a1: cstring;
+  wlr_primary_selection_source_impl_1073743294 {.pure, inheritable, bycopy.} = object
+    send*: proc (a0: ptr wlr_primary_selection_source_1073742959; a1: cstring;
                  a2: cint): void {.cdecl.} ## Generated based on /nimzo-native-dependency:20:8
-    destroy*: proc (a0: ptr wlr_primary_selection_source_1073742968): void {.
+    destroy*: proc (a0: ptr wlr_primary_selection_source_1073742959): void {.
         cdecl.}
-  wlr_seat_pointer_button_1073743301 {.pure, inheritable, bycopy.} = object
+  wlr_seat_pointer_button_1073743296 {.pure, inheritable, bycopy.} = object
     button*: uint32          ## Generated based on /nimzo-native-dependency:177:8
     n_pressed*: csize_t
-  wlr_keyboard_grab_interface_1073743303 {.pure, inheritable, bycopy.} = object
-    enter*: proc (a0: ptr wlr_seat_keyboard_grab_1073742990;
-                  a1: ptr wlr_surface_1073742886;
+  wlr_keyboard_grab_interface_1073743298 {.pure, inheritable, bycopy.} = object
+    enter*: proc (a0: ptr wlr_seat_keyboard_grab_1073742981;
+                  a1: ptr wlr_surface_1073742877;
                   a2: ptr UncheckedArray[uint32]; a3: csize_t;
-                  a4: ptr wlr_keyboard_modifiers_1073742944): void {.cdecl.} ## Generated based on /nimzo-native-dependency:114:8
-    clear_focus*: proc (a0: ptr wlr_seat_keyboard_grab_1073742990): void {.cdecl.}
-    key*: proc (a0: ptr wlr_seat_keyboard_grab_1073742990; a1: uint32;
+                  a4: ptr wlr_keyboard_modifiers_1073742935): void {.cdecl.} ## Generated based on /nimzo-native-dependency:114:8
+    clear_focus*: proc (a0: ptr wlr_seat_keyboard_grab_1073742981): void {.cdecl.}
+    key*: proc (a0: ptr wlr_seat_keyboard_grab_1073742981; a1: uint32;
                 a2: uint32; a3: uint32): void {.cdecl.}
-    modifiers*: proc (a0: ptr wlr_seat_keyboard_grab_1073742990;
-                      a1: ptr wlr_keyboard_modifiers_1073742944): void {.cdecl.}
-    cancel*: proc (a0: ptr wlr_seat_keyboard_grab_1073742990): void {.cdecl.}
-  wlr_pointer_grab_interface_1073743305 {.pure, inheritable, bycopy.} = object
-    enter*: proc (a0: ptr wlr_seat_pointer_grab_1073742992; a1: ptr wlr_surface_1073742886;
+    modifiers*: proc (a0: ptr wlr_seat_keyboard_grab_1073742981;
+                      a1: ptr wlr_keyboard_modifiers_1073742935): void {.cdecl.}
+    cancel*: proc (a0: ptr wlr_seat_keyboard_grab_1073742981): void {.cdecl.}
+  wlr_pointer_grab_interface_1073743300 {.pure, inheritable, bycopy.} = object
+    enter*: proc (a0: ptr wlr_seat_pointer_grab_1073742983; a1: ptr wlr_surface_1073742877;
                   a2: cdouble; a3: cdouble): void {.cdecl.} ## Generated based on /nimzo-native-dependency:96:8
-    clear_focus*: proc (a0: ptr wlr_seat_pointer_grab_1073742992): void {.cdecl.}
-    motion*: proc (a0: ptr wlr_seat_pointer_grab_1073742992; a1: uint32;
+    clear_focus*: proc (a0: ptr wlr_seat_pointer_grab_1073742983): void {.cdecl.}
+    motion*: proc (a0: ptr wlr_seat_pointer_grab_1073742983; a1: uint32;
                    a2: cdouble; a3: cdouble): void {.cdecl.}
-    button*: proc (a0: ptr wlr_seat_pointer_grab_1073742992; a1: uint32;
-                   a2: uint32; a3: wl_pointer_button_state_1073742793): uint32 {.
+    button*: proc (a0: ptr wlr_seat_pointer_grab_1073742983; a1: uint32;
+                   a2: uint32; a3: wl_pointer_button_state_1073742782): uint32 {.
         cdecl.}
-    axis*: proc (a0: ptr wlr_seat_pointer_grab_1073742992; a1: uint32;
-                 a2: wl_pointer_axis_1073742795; a3: cdouble; a4: int32;
-                 a5: wl_pointer_axis_source_1073742960;
-                 a6: wl_pointer_axis_relative_direction_1073742962): void {.
+    axis*: proc (a0: ptr wlr_seat_pointer_grab_1073742983; a1: uint32;
+                 a2: wl_pointer_axis_1073742784; a3: cdouble; a4: int32;
+                 a5: wl_pointer_axis_source_1073742951;
+                 a6: wl_pointer_axis_relative_direction_1073742953): void {.
         cdecl.}
-    frame*: proc (a0: ptr wlr_seat_pointer_grab_1073742992): void {.cdecl.}
-    cancel*: proc (a0: ptr wlr_seat_pointer_grab_1073742992): void {.cdecl.}
-  wlr_touch_grab_interface_1073743307 {.pure, inheritable, bycopy.} = object
-    down*: proc (a0: ptr wlr_seat_touch_grab_1073742994; a1: uint32;
-                 a2: ptr wlr_touch_point_1073743346): uint32 {.cdecl.} ## Generated based on /nimzo-native-dependency:128:8
-    up*: proc (a0: ptr wlr_seat_touch_grab_1073742994; a1: uint32;
-               a2: ptr wlr_touch_point_1073743346): uint32 {.cdecl.}
-    motion*: proc (a0: ptr wlr_seat_touch_grab_1073742994; a1: uint32;
-                   a2: ptr wlr_touch_point_1073743346): void {.cdecl.}
-    enter*: proc (a0: ptr wlr_seat_touch_grab_1073742994; a1: uint32;
-                  a2: ptr wlr_touch_point_1073743346): void {.cdecl.}
-    frame*: proc (a0: ptr wlr_seat_touch_grab_1073742994): void {.cdecl.}
-    cancel*: proc (a0: ptr wlr_seat_touch_grab_1073742994): void {.cdecl.}
-    wl_cancel*: proc (a0: ptr wlr_seat_touch_grab_1073742994;
-                      a1: ptr wlr_seat_client_1073742912): void {.cdecl.}
-    clear_focus*: proc (a0: ptr wlr_seat_touch_grab_1073742994; a1: uint32;
-                        a2: ptr wlr_touch_point_1073743346): void {.cdecl.}
-  compiler_dev_t_1073743309 = culong ## Generated based on /nimzo-native-dependency:145:25
-  wlr_input_method_v2_preedit_string_1073743311 {.pure, inheritable, bycopy.} = object
+    frame*: proc (a0: ptr wlr_seat_pointer_grab_1073742983): void {.cdecl.}
+    cancel*: proc (a0: ptr wlr_seat_pointer_grab_1073742983): void {.cdecl.}
+  wlr_touch_grab_interface_1073743302 {.pure, inheritable, bycopy.} = object
+    down*: proc (a0: ptr wlr_seat_touch_grab_1073742985; a1: uint32;
+                 a2: ptr wlr_touch_point_1073743339): uint32 {.cdecl.} ## Generated based on /nimzo-native-dependency:128:8
+    up*: proc (a0: ptr wlr_seat_touch_grab_1073742985; a1: uint32;
+               a2: ptr wlr_touch_point_1073743339): uint32 {.cdecl.}
+    motion*: proc (a0: ptr wlr_seat_touch_grab_1073742985; a1: uint32;
+                   a2: ptr wlr_touch_point_1073743339): void {.cdecl.}
+    enter*: proc (a0: ptr wlr_seat_touch_grab_1073742985; a1: uint32;
+                  a2: ptr wlr_touch_point_1073743339): void {.cdecl.}
+    frame*: proc (a0: ptr wlr_seat_touch_grab_1073742985): void {.cdecl.}
+    cancel*: proc (a0: ptr wlr_seat_touch_grab_1073742985): void {.cdecl.}
+    wl_cancel*: proc (a0: ptr wlr_seat_touch_grab_1073742985;
+                      a1: ptr wlr_seat_client_1073742903): void {.cdecl.}
+    clear_focus*: proc (a0: ptr wlr_seat_touch_grab_1073742985; a1: uint32;
+                        a2: ptr wlr_touch_point_1073743339): void {.cdecl.}
+  compiler_dev_t_1073743304 = culong ## Generated based on /nimzo-native-dependency:145:25
+  wlr_input_method_v2_preedit_string_1073743306 {.pure, inheritable, bycopy.} = object
     text*: cstring           ## Generated based on /nimzo-native-dependency:16:8
     cursor_begin*: int32
     cursor_end*: int32
-  wlr_input_method_v2_delete_surrounding_text_1073743313 {.pure, inheritable,
+  wlr_input_method_v2_delete_surrounding_text_1073743308 {.pure, inheritable,
       bycopy.} = object
     before_length*: uint32   ## Generated based on /nimzo-native-dependency:22:8
     after_length*: uint32
-  wlr_surface_synced_impl_1073743315 {.pure, inheritable, bycopy.} = object
+  wlr_surface_synced_impl_1073743310 {.pure, inheritable, bycopy.} = object
     state_size*: csize_t     ## Generated based on /nimzo-native-dependency:499:8
     init_state*: proc (a0: pointer): void {.cdecl.}
     finish_state*: proc (a0: pointer): void {.cdecl.}
     move_state*: proc (a0: pointer; a1: pointer): void {.cdecl.}
-    commit*: proc (a0: ptr wlr_surface_synced_1073743058): void {.cdecl.}
-  wlr_dmabuf_attributes_1073743317 {.pure, inheritable, bycopy.} = object
+    commit*: proc (a0: ptr wlr_surface_synced_1073743049): void {.cdecl.}
+  wlr_dmabuf_attributes_1073743312 {.pure, inheritable, bycopy.} = object
     width*: int32            ## Generated based on /nimzo-native-dependency:34:8
     height*: int32
     format*: uint32
@@ -2799,32 +2810,32 @@ type
     offset*: array[4'i64, uint32]
     stride*: array[4'i64, uint32]
     fd*: array[4'i64, cint]
-  wlr_addon_interface_1073743319 {.pure, inheritable, bycopy.} = object
+  wlr_addon_interface_1073743314 {.pure, inheritable, bycopy.} = object
     name*: cstring           ## Generated based on /nimzo-native-dependency:22:8
-    destroy*: proc (a0: ptr wlr_addon_1073743108): void {.cdecl.}
-  xcb_icccm_wm_hints_t_struct_1073743321 {.pure, inheritable, bycopy.} = object
+    destroy*: proc (a0: ptr wlr_addon_1073743099): void {.cdecl.}
+  xcb_icccm_wm_hints_t_struct_1073743316 {.pure, inheritable, bycopy.} = object
     flags*: int32            ## Generated based on /nimzo-native-dependency:768:9
     input*: uint32
     initial_state*: int32
-    icon_pixmap*: xcb_pixmap_t_1073743348
-    icon_window*: xcb_window_t_1073743252
+    icon_pixmap*: xcb_pixmap_t_1073743341
+    icon_window*: xcb_window_t_1073743243
     icon_x*: int32
     icon_y*: int32
-    icon_mask*: xcb_pixmap_t_1073743348
-    window_group*: xcb_window_t_1073743252
-  wlr_xwayland_server_options_1073743323 {.pure, inheritable, bycopy.} = object
+    icon_mask*: xcb_pixmap_t_1073743341
+    window_group*: xcb_window_t_1073743243
+  wlr_xwayland_server_options_1073743318 {.pure, inheritable, bycopy.} = object
     lazy*: bool              ## Generated based on /nimzo-native-dependency:17:8
     enable_wm*: bool
     no_touch_pointer_emulation*: bool
     force_xrandr_emulation*: bool
     terminate_delay*: cint
-  xcb_generic_event_t_struct_1073743325 {.pure, inheritable, bycopy.} = object
+  xcb_generic_event_t_struct_1073743320 {.pure, inheritable, bycopy.} = object
     response_type*: uint8    ## Generated based on /nimzo-native-dependency:141:9
     pad0*: uint8
     sequence*: uint16
     pad*: array[7'i64, uint32]
     full_sequence*: uint32
-  xcb_size_hints_t_struct_1073743327 {.pure, inheritable, bycopy.} = object
+  xcb_size_hints_t_struct_1073743322 {.pure, inheritable, bycopy.} = object
     flags*: uint32           ## Generated based on /nimzo-native-dependency:545:9
     x*: int32
     y*: int32
@@ -2843,7 +2854,7 @@ type
     base_width*: int32
     base_height*: int32
     win_gravity*: uint32
-  xcb_ewmh_wm_strut_partial_t_struct_1073743329 {.pure, inheritable, bycopy.} = object
+  xcb_ewmh_wm_strut_partial_t_struct_1073743324 {.pure, inheritable, bycopy.} = object
     left*: uint32            ## Generated based on /nimzo-native-dependency:349:9
     right*: uint32
     top*: uint32
@@ -2856,2822 +2867,2854 @@ type
     top_end_x*: uint32
     bottom_start_x*: uint32
     bottom_end_x*: uint32
-  compiler_uid_t_1073743331 = cuint ## Generated based on /nimzo-native-dependency:146:25
-  compiler_sigval_t_1073743333 = sigval_1073743350 ## Generated based on /nimzo-native-dependency:30:22
-  compiler_clock_t_1073743335 = clong ## Generated based on /nimzo-native-dependency:156:27
-  compiler_uint32_t_1073743337 = cuint ## Generated based on /nimzo-native-dependency:42:22
-  pixman_box32_t_1073743339 = pixman_box32_1073743352 ## Generated based on /nimzo-native-dependency:617:30
-  pixman_region32_data_t_1073743341 = pixman_region32_data_1073743354 ## Generated based on /nimzo-native-dependency:616:37
-  wlr_serial_range_1073743343 {.pure, inheritable, bycopy.} = object
+  compiler_uid_t_1073743326 = cuint ## Generated based on /nimzo-native-dependency:146:25
+  compiler_sigval_t_1073743328 = sigval_1073743343 ## Generated based on /nimzo-native-dependency:30:22
+  compiler_uint32_t_1073743330 = cuint ## Generated based on /nimzo-native-dependency:42:22
+  pixman_box32_t_1073743332 = pixman_box32_1073743345 ## Generated based on /nimzo-native-dependency:617:30
+  pixman_region32_data_t_1073743334 = pixman_region32_data_1073743347 ## Generated based on /nimzo-native-dependency:616:37
+  wlr_serial_range_1073743336 {.pure, inheritable, bycopy.} = object
     min_incl*: uint32        ## Generated based on /nimzo-native-dependency:22:8
     max_incl*: uint32
   wlr_touch_point_events_t {.pure, inheritable, bycopy.} = object
-    destroy*: wl_signal_1073742787
+    destroy*: wl_signal_1073742776
   wlr_touch_point_WLR_PRIVATE_t {.pure, inheritable, bycopy.} = object
-    surface_destroy*: wl_listener_1073742783
-    focus_surface_destroy*: wl_listener_1073742783
-    client_destroy*: wl_listener_1073742783
-  wlr_touch_point_1073743345 {.pure, inheritable, bycopy.} = object
+    surface_destroy*: wl_listener_1073742772
+    focus_surface_destroy*: wl_listener_1073742772
+    client_destroy*: wl_listener_1073742772
+  wlr_touch_point_1073743338 {.pure, inheritable, bycopy.} = object
     touch_id*: int32         ## Generated based on /nimzo-native-dependency:72:8
-    surface*: ptr wlr_surface_1073742886
-    client*: ptr wlr_seat_client_1073742912
-    focus_surface*: ptr wlr_surface_1073742886
-    focus_client*: ptr wlr_seat_client_1073742912
+    surface*: ptr wlr_surface_1073742877
+    client*: ptr wlr_seat_client_1073742903
+    focus_surface*: ptr wlr_surface_1073742877
+    focus_client*: ptr wlr_seat_client_1073742903
     sx*: cdouble
     sy*: cdouble
     events*: wlr_touch_point_events_t
-    link*: wl_list_1073742769
+    link*: wl_list_1073742758
     WLR_PRIVATE*: wlr_touch_point_WLR_PRIVATE_t
-  xcb_pixmap_t_1073743347 = uint32 ## Generated based on /nimzo-native-dependency:49:18
-  sigval_1073743349 {.union, bycopy.} = object
+  xcb_pixmap_t_1073743340 = uint32 ## Generated based on /nimzo-native-dependency:49:18
+  sigval_1073743342 {.union, bycopy.} = object
     sival_int*: cint         ## Generated based on /nimzo-native-dependency:24:7
     sival_ptr*: pointer
-  pixman_box32_1073743351 {.pure, inheritable, bycopy.} = object
+  pixman_box32_1073743344 {.pure, inheritable, bycopy.} = object
     x1*: int32               ## Generated based on /nimzo-native-dependency:633:8
     y1*: int32
     x2*: int32
     y2*: int32
-  pixman_region32_data_1073743353 {.pure, inheritable, bycopy.} = object
+  pixman_region32_data_1073743346 {.pure, inheritable, bycopy.} = object
     size*: clong             ## Generated based on /nimzo-native-dependency:621:8
     numRects*: clong
-  wlr_input_device_type_1073742918 = (when declared(wlr_input_device_type):
-    when ownSizeof(wlr_input_device_type) != ownSizeof(wlr_input_device_type_1073742917):
+  wlr_input_device_type_1073742909 = (when declared(wlr_input_device_type):
+    when ownSizeof(wlr_input_device_type) != ownSizeof(wlr_input_device_type_1073742908):
       static :
         warning("Declaration of " & "wlr_input_device_type" &
             " exists but with different size")
     wlr_input_device_type
   else:
-    wlr_input_device_type_1073742917)
-  libinput_config_drag_lock_state_1073742809 = (when declared(
+    wlr_input_device_type_1073742908)
+  libinput_config_drag_lock_state_1073742805 = (when declared(
       libinput_config_drag_lock_state):
     when ownSizeof(libinput_config_drag_lock_state) !=
-        ownSizeof(libinput_config_drag_lock_state_1073742808):
+        ownSizeof(libinput_config_drag_lock_state_1073742804):
       static :
         warning("Declaration of " & "libinput_config_drag_lock_state" &
             " exists but with different size")
     libinput_config_drag_lock_state
   else:
-    libinput_config_drag_lock_state_1073742808)
-  wlr_fbox_1073742854 = (when declared(wlr_fbox):
-    when ownSizeof(wlr_fbox) != ownSizeof(wlr_fbox_1073742853):
+    libinput_config_drag_lock_state_1073742804)
+  wlr_fbox_1073742843 = (when declared(wlr_fbox):
+    when ownSizeof(wlr_fbox) != ownSizeof(wlr_fbox_1073742842):
       static :
         warning("Declaration of " & "wlr_fbox" &
             " exists but with different size")
     wlr_fbox
   else:
-    wlr_fbox_1073742853)
-  xcb_window_t_1073743252 = (when declared(xcb_window_t):
-    when ownSizeof(xcb_window_t) != ownSizeof(xcb_window_t_1073743251):
+    wlr_fbox_1073742842)
+  xcb_window_t_1073743243 = (when declared(xcb_window_t):
+    when ownSizeof(xcb_window_t) != ownSizeof(xcb_window_t_1073743242):
       static :
         warning("Declaration of " & "xcb_window_t" &
             " exists but with different size")
     xcb_window_t
   else:
-    xcb_window_t_1073743251)
-  wlr_data_source_1073742966 = (when declared(wlr_data_source):
-    when ownSizeof(wlr_data_source) != ownSizeof(wlr_data_source_1073742965):
+    xcb_window_t_1073743242)
+  wlr_data_source_1073742957 = (when declared(wlr_data_source):
+    when ownSizeof(wlr_data_source) != ownSizeof(wlr_data_source_1073742956):
       static :
         warning("Declaration of " & "wlr_data_source" &
             " exists but with different size")
     wlr_data_source
   else:
-    wlr_data_source_1073742965)
-  wl_object_1073743280 = (when declared(wl_object):
-    when ownSizeof(wl_object) != ownSizeof(wl_object_1073743279):
+    wlr_data_source_1073742956)
+  wl_object_1073743275 = (when declared(wl_object):
+    when ownSizeof(wl_object) != ownSizeof(wl_object_1073743274):
       static :
         warning("Declaration of " & "wl_object" &
             " exists but with different size")
     wl_object
   else:
-    wl_object_1073743279)
-  wlr_cursor_shape_manager_v1_device_type_1073742914 = (when declared(
+    wl_object_1073743274)
+  wlr_cursor_shape_manager_v1_device_type_1073742905 = (when declared(
       wlr_cursor_shape_manager_v1_device_type):
     when ownSizeof(wlr_cursor_shape_manager_v1_device_type) !=
-        ownSizeof(wlr_cursor_shape_manager_v1_device_type_1073742913):
+        ownSizeof(wlr_cursor_shape_manager_v1_device_type_1073742904):
       static :
         warning("Declaration of " & "wlr_cursor_shape_manager_v1_device_type" &
             " exists but with different size")
     wlr_cursor_shape_manager_v1_device_type
   else:
-    wlr_cursor_shape_manager_v1_device_type_1073742913)
-  wlr_scene_debug_damage_option_1073743102 = (when declared(
+    wlr_cursor_shape_manager_v1_device_type_1073742904)
+  wlr_scene_debug_damage_option_1073743093 = (when declared(
       wlr_scene_debug_damage_option):
     when ownSizeof(wlr_scene_debug_damage_option) !=
-        ownSizeof(wlr_scene_debug_damage_option_1073743101):
+        ownSizeof(wlr_scene_debug_damage_option_1073743092):
       static :
         warning("Declaration of " & "wlr_scene_debug_damage_option" &
             " exists but with different size")
     wlr_scene_debug_damage_option
   else:
-    wlr_scene_debug_damage_option_1073743101)
-  libinput_config_click_method_1073742822 = (when declared(
+    wlr_scene_debug_damage_option_1073743092)
+  libinput_config_click_method_1073742811 = (when declared(
       libinput_config_click_method):
     when ownSizeof(libinput_config_click_method) !=
-        ownSizeof(libinput_config_click_method_1073742821):
+        ownSizeof(libinput_config_click_method_1073742810):
       static :
         warning("Declaration of " & "libinput_config_click_method" &
             " exists but with different size")
     libinput_config_click_method
   else:
-    libinput_config_click_method_1073742821)
-  wlr_input_method_v2_preedit_string_1073743312 = (when declared(
+    libinput_config_click_method_1073742810)
+  wlr_input_method_v2_preedit_string_1073743307 = (when declared(
       wlr_input_method_v2_preedit_string):
     when ownSizeof(wlr_input_method_v2_preedit_string) !=
-        ownSizeof(wlr_input_method_v2_preedit_string_1073743311):
+        ownSizeof(wlr_input_method_v2_preedit_string_1073743306):
       static :
         warning("Declaration of " & "wlr_input_method_v2_preedit_string" &
             " exists but with different size")
     wlr_input_method_v2_preedit_string
   else:
-    wlr_input_method_v2_preedit_string_1073743311)
-  wlr_session_lock_surface_v1_state_1073743156 = (when declared(
+    wlr_input_method_v2_preedit_string_1073743306)
+  wlr_session_lock_surface_v1_state_1073743147 = (when declared(
       wlr_session_lock_surface_v1_state):
     when ownSizeof(wlr_session_lock_surface_v1_state) !=
-        ownSizeof(wlr_session_lock_surface_v1_state_1073743155):
+        ownSizeof(wlr_session_lock_surface_v1_state_1073743146):
       static :
         warning("Declaration of " & "wlr_session_lock_surface_v1_state" &
             " exists but with different size")
     wlr_session_lock_surface_v1_state
   else:
-    wlr_session_lock_surface_v1_state_1073743155)
-  xkb_keymap_compile_flags_1073742932 = (when declared(xkb_keymap_compile_flags):
+    wlr_session_lock_surface_v1_state_1073743146)
+  xkb_keymap_compile_flags_1073742923 = (when declared(xkb_keymap_compile_flags):
     when ownSizeof(xkb_keymap_compile_flags) !=
-        ownSizeof(xkb_keymap_compile_flags_1073742931):
+        ownSizeof(xkb_keymap_compile_flags_1073742922):
       static :
         warning("Declaration of " & "xkb_keymap_compile_flags" &
             " exists but with different size")
     xkb_keymap_compile_flags
   else:
-    xkb_keymap_compile_flags_1073742931)
-  wlr_drag_icon_1073742996 = (when declared(wlr_drag_icon):
-    when ownSizeof(wlr_drag_icon) != ownSizeof(wlr_drag_icon_1073742995):
+    xkb_keymap_compile_flags_1073742922)
+  wlr_drag_icon_1073742987 = (when declared(wlr_drag_icon):
+    when ownSizeof(wlr_drag_icon) != ownSizeof(wlr_drag_icon_1073742986):
       static :
         warning("Declaration of " & "wlr_drag_icon" &
             " exists but with different size")
     wlr_drag_icon
   else:
-    wlr_drag_icon_1073742995)
-  wlr_cursor_shape_manager_v1_request_set_shape_event_1073742910 = (when declared(
+    wlr_drag_icon_1073742986)
+  wlr_cursor_shape_manager_v1_request_set_shape_event_1073742901 = (when declared(
       wlr_cursor_shape_manager_v1_request_set_shape_event):
     when ownSizeof(wlr_cursor_shape_manager_v1_request_set_shape_event) !=
-        ownSizeof(wlr_cursor_shape_manager_v1_request_set_shape_event_1073742909):
+        ownSizeof(wlr_cursor_shape_manager_v1_request_set_shape_event_1073742900):
       static :
         warning("Declaration of " &
             "wlr_cursor_shape_manager_v1_request_set_shape_event" &
             " exists but with different size")
     wlr_cursor_shape_manager_v1_request_set_shape_event
   else:
-    wlr_cursor_shape_manager_v1_request_set_shape_event_1073742909)
-  compiler_sighandler_t_1073742747 = (when declared(compiler_sighandler_t):
-    when ownSizeof(compiler_sighandler_t) != ownSizeof(compiler_sighandler_t_1073742746):
+    wlr_cursor_shape_manager_v1_request_set_shape_event_1073742900)
+  compiler_sighandler_t_1073742732 = (when declared(compiler_sighandler_t):
+    when ownSizeof(compiler_sighandler_t) != ownSizeof(compiler_sighandler_t_1073742731):
       static :
         warning("Declaration of " & "compiler_sighandler_t" &
             " exists but with different size")
     compiler_sighandler_t
   else:
-    compiler_sighandler_t_1073742746)
-  wlr_output_power_v1_set_mode_event_1073743076 = (when declared(
+    compiler_sighandler_t_1073742731)
+  wlr_output_power_v1_set_mode_event_1073743067 = (when declared(
       wlr_output_power_v1_set_mode_event):
     when ownSizeof(wlr_output_power_v1_set_mode_event) !=
-        ownSizeof(wlr_output_power_v1_set_mode_event_1073743075):
+        ownSizeof(wlr_output_power_v1_set_mode_event_1073743066):
       static :
         warning("Declaration of " & "wlr_output_power_v1_set_mode_event" &
             " exists but with different size")
     wlr_output_power_v1_set_mode_event
   else:
-    wlr_output_power_v1_set_mode_event_1073743075)
-  xcb_ewmh_wm_strut_partial_t_struct_1073743330 = (when declared(
+    wlr_output_power_v1_set_mode_event_1073743066)
+  xcb_ewmh_wm_strut_partial_t_struct_1073743325 = (when declared(
       xcb_ewmh_wm_strut_partial_t_struct):
     when ownSizeof(xcb_ewmh_wm_strut_partial_t_struct) !=
-        ownSizeof(xcb_ewmh_wm_strut_partial_t_struct_1073743329):
+        ownSizeof(xcb_ewmh_wm_strut_partial_t_struct_1073743324):
       static :
         warning("Declaration of " & "xcb_ewmh_wm_strut_partial_t_struct" &
             " exists but with different size")
     xcb_ewmh_wm_strut_partial_t_struct
   else:
-    xcb_ewmh_wm_strut_partial_t_struct_1073743329)
-  libinput_config_drag_state_1073742807 = (when declared(
+    xcb_ewmh_wm_strut_partial_t_struct_1073743324)
+  libinput_config_drag_state_1073742803 = (when declared(
       libinput_config_drag_state):
     when ownSizeof(libinput_config_drag_state) !=
-        ownSizeof(libinput_config_drag_state_1073742806):
+        ownSizeof(libinput_config_drag_state_1073742802):
       static :
         warning("Declaration of " & "libinput_config_drag_state" &
             " exists but with different size")
     libinput_config_drag_state
   else:
-    libinput_config_drag_state_1073742806)
-  compiler_uint64_t_1073743272 = (when declared(compiler_uint64_t):
-    when ownSizeof(compiler_uint64_t) != ownSizeof(compiler_uint64_t_1073743271):
+    libinput_config_drag_state_1073742802)
+  compiler_uint64_t_1073743263 = (when declared(compiler_uint64_t):
+    when ownSizeof(compiler_uint64_t) != ownSizeof(compiler_uint64_t_1073743262):
       static :
         warning("Declaration of " & "compiler_uint64_t" &
             " exists but with different size")
     compiler_uint64_t
   else:
-    compiler_uint64_t_1073743271)
-  wlr_session_1073742878 = (when declared(wlr_session):
-    when ownSizeof(wlr_session) != ownSizeof(wlr_session_1073742877):
+    compiler_uint64_t_1073743262)
+  wlr_session_1073742867 = (when declared(wlr_session):
+    when ownSizeof(wlr_session) != ownSizeof(wlr_session_1073742866):
       static :
         warning("Declaration of " & "wlr_session" &
             " exists but with different size")
     wlr_session
   else:
-    wlr_session_1073742877)
-  wlr_xdg_toplevel_state_1073743214 = (when declared(wlr_xdg_toplevel_state):
-    when ownSizeof(wlr_xdg_toplevel_state) != ownSizeof(wlr_xdg_toplevel_state_1073743213):
+    wlr_session_1073742866)
+  wlr_xdg_toplevel_state_1073743205 = (when declared(wlr_xdg_toplevel_state):
+    when ownSizeof(wlr_xdg_toplevel_state) != ownSizeof(wlr_xdg_toplevel_state_1073743204):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_state" &
             " exists but with different size")
     wlr_xdg_toplevel_state
   else:
-    wlr_xdg_toplevel_state_1073743213)
-  xkb_led_index_t_1073742940 = (when declared(xkb_led_index_t):
-    when ownSizeof(xkb_led_index_t) != ownSizeof(xkb_led_index_t_1073742939):
+    wlr_xdg_toplevel_state_1073743204)
+  xkb_led_index_t_1073742931 = (when declared(xkb_led_index_t):
+    when ownSizeof(xkb_led_index_t) != ownSizeof(xkb_led_index_t_1073742930):
       static :
         warning("Declaration of " & "xkb_led_index_t" &
             " exists but with different size")
     xkb_led_index_t
   else:
-    xkb_led_index_t_1073742939)
-  wlr_pointer_motion_absolute_event_1073742954 = (when declared(
+    xkb_led_index_t_1073742930)
+  wlr_pointer_motion_absolute_event_1073742945 = (when declared(
       wlr_pointer_motion_absolute_event):
     when ownSizeof(wlr_pointer_motion_absolute_event) !=
-        ownSizeof(wlr_pointer_motion_absolute_event_1073742953):
+        ownSizeof(wlr_pointer_motion_absolute_event_1073742944):
       static :
         warning("Declaration of " & "wlr_pointer_motion_absolute_event" &
             " exists but with different size")
     wlr_pointer_motion_absolute_event
   else:
-    wlr_pointer_motion_absolute_event_1073742953)
-  wlr_output_mode_aspect_ratio_1073742846 = (when declared(
+    wlr_pointer_motion_absolute_event_1073742944)
+  wlr_output_mode_aspect_ratio_1073742835 = (when declared(
       wlr_output_mode_aspect_ratio):
     when ownSizeof(wlr_output_mode_aspect_ratio) !=
-        ownSizeof(wlr_output_mode_aspect_ratio_1073742845):
+        ownSizeof(wlr_output_mode_aspect_ratio_1073742834):
       static :
         warning("Declaration of " & "wlr_output_mode_aspect_ratio" &
             " exists but with different size")
     wlr_output_mode_aspect_ratio
   else:
-    wlr_output_mode_aspect_ratio_1073742845)
-  wlr_output_state_1073742848 = (when declared(wlr_output_state):
-    when ownSizeof(wlr_output_state) != ownSizeof(wlr_output_state_1073742847):
+    wlr_output_mode_aspect_ratio_1073742834)
+  wlr_output_state_1073742837 = (when declared(wlr_output_state):
+    when ownSizeof(wlr_output_state) != ownSizeof(wlr_output_state_1073742836):
       static :
         warning("Declaration of " & "wlr_output_state" &
             " exists but with different size")
     wlr_output_state
   else:
-    wlr_output_state_1073742847)
-  compiler_sigset_t_struct_1073743264 = (when declared(compiler_sigset_t_struct):
+    wlr_output_state_1073742836)
+  compiler_sigset_t_struct_1073743255 = (when declared(compiler_sigset_t_struct):
     when ownSizeof(compiler_sigset_t_struct) !=
-        ownSizeof(compiler_sigset_t_struct_1073743263):
+        ownSizeof(compiler_sigset_t_struct_1073743254):
       static :
         warning("Declaration of " & "compiler_sigset_t_struct" &
             " exists but with different size")
     compiler_sigset_t_struct
   else:
-    compiler_sigset_t_struct_1073743263)
-  wlr_pointer_axis_event_1073742958 = (when declared(wlr_pointer_axis_event):
-    when ownSizeof(wlr_pointer_axis_event) != ownSizeof(wlr_pointer_axis_event_1073742957):
+    compiler_sigset_t_struct_1073743254)
+  wlr_pointer_axis_event_1073742949 = (when declared(wlr_pointer_axis_event):
+    when ownSizeof(wlr_pointer_axis_event) != ownSizeof(wlr_pointer_axis_event_1073742948):
       static :
         warning("Declaration of " & "wlr_pointer_axis_event" &
             " exists but with different size")
     wlr_pointer_axis_event
   else:
-    wlr_pointer_axis_event_1073742957)
-  wlr_session_lock_surface_v1_1073743154 = (when declared(
+    wlr_pointer_axis_event_1073742948)
+  wlr_session_lock_surface_v1_1073743145 = (when declared(
       wlr_session_lock_surface_v1):
     when ownSizeof(wlr_session_lock_surface_v1) !=
-        ownSizeof(wlr_session_lock_surface_v1_1073743153):
+        ownSizeof(wlr_session_lock_surface_v1_1073743144):
       static :
         warning("Declaration of " & "wlr_session_lock_surface_v1" &
             " exists but with different size")
     wlr_session_lock_surface_v1
   else:
-    wlr_session_lock_surface_v1_1073743153)
-  xcb_size_hints_t_1073743256 = (when declared(xcb_size_hints_t):
-    when ownSizeof(xcb_size_hints_t) != ownSizeof(xcb_size_hints_t_1073743255):
+    wlr_session_lock_surface_v1_1073743144)
+  xcb_size_hints_t_1073743247 = (when declared(xcb_size_hints_t):
+    when ownSizeof(xcb_size_hints_t) != ownSizeof(xcb_size_hints_t_1073743246):
       static :
         warning("Declaration of " & "xcb_size_hints_t" &
             " exists but with different size")
     xcb_size_hints_t
   else:
-    xcb_size_hints_t_1073743255)
-  wlr_xdg_surface_state_1073743222 = (when declared(wlr_xdg_surface_state):
-    when ownSizeof(wlr_xdg_surface_state) != ownSizeof(wlr_xdg_surface_state_1073743221):
+    xcb_size_hints_t_1073743246)
+  wlr_surface_state_field_1073742875 = (when declared(wlr_surface_state_field):
+    when ownSizeof(wlr_surface_state_field) !=
+        ownSizeof(wlr_surface_state_field_1073742874):
       static :
-        warning("Declaration of " & "wlr_xdg_surface_state" &
+        warning("Declaration of " & "wlr_surface_state_field" &
             " exists but with different size")
-    wlr_xdg_surface_state
+    wlr_surface_state_field
   else:
-    wlr_xdg_surface_state_1073743221)
-  wlr_scene_tree_1073743098 = (when declared(wlr_scene_tree):
-    when ownSizeof(wlr_scene_tree) != ownSizeof(wlr_scene_tree_1073743097):
+    wlr_surface_state_field_1073742874)
+  wlr_scene_tree_1073743089 = (when declared(wlr_scene_tree):
+    when ownSizeof(wlr_scene_tree) != ownSizeof(wlr_scene_tree_1073743088):
       static :
         warning("Declaration of " & "wlr_scene_tree" &
             " exists but with different size")
     wlr_scene_tree
   else:
-    wlr_scene_tree_1073743097)
-  wlr_xdg_toplevel_wm_capabilities_1073743210 = (when declared(
+    wlr_scene_tree_1073743088)
+  wlr_xdg_toplevel_wm_capabilities_1073743201 = (when declared(
       wlr_xdg_toplevel_wm_capabilities):
     when ownSizeof(wlr_xdg_toplevel_wm_capabilities) !=
-        ownSizeof(wlr_xdg_toplevel_wm_capabilities_1073743209):
+        ownSizeof(wlr_xdg_toplevel_wm_capabilities_1073743200):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_wm_capabilities" &
             " exists but with different size")
     wlr_xdg_toplevel_wm_capabilities
   else:
-    wlr_xdg_toplevel_wm_capabilities_1073743209)
-  wl_listener_1073742783 = (when declared(wl_listener):
-    when ownSizeof(wl_listener) != ownSizeof(wl_listener_1073742782):
+    wlr_xdg_toplevel_wm_capabilities_1073743200)
+  wlr_xdg_surface_state_1073743213 = (when declared(wlr_xdg_surface_state):
+    when ownSizeof(wlr_xdg_surface_state) != ownSizeof(wlr_xdg_surface_state_1073743212):
+      static :
+        warning("Declaration of " & "wlr_xdg_surface_state" &
+            " exists but with different size")
+    wlr_xdg_surface_state
+  else:
+    wlr_xdg_surface_state_1073743212)
+  wl_listener_1073742772 = (when declared(wl_listener):
+    when ownSizeof(wl_listener) != ownSizeof(wl_listener_1073742771):
       static :
         warning("Declaration of " & "wl_listener" &
             " exists but with different size")
     wl_listener
   else:
-    wl_listener_1073742782)
-  compiler_off64_t_1073743270 = (when declared(compiler_off64_t):
-    when ownSizeof(compiler_off64_t) != ownSizeof(compiler_off64_t_1073743269):
+    wl_listener_1073742771)
+  compiler_off64_t_1073743261 = (when declared(compiler_off64_t):
+    when ownSizeof(compiler_off64_t) != ownSizeof(compiler_off64_t_1073743260):
       static :
         warning("Declaration of " & "compiler_off64_t" &
             " exists but with different size")
     compiler_off64_t
   else:
-    compiler_off64_t_1073743269)
-  wlr_scale_filter_mode_1073743116 = (when declared(wlr_scale_filter_mode):
-    when ownSizeof(wlr_scale_filter_mode) != ownSizeof(wlr_scale_filter_mode_1073743115):
+    compiler_off64_t_1073743260)
+  wlr_scale_filter_mode_1073743107 = (when declared(wlr_scale_filter_mode):
+    when ownSizeof(wlr_scale_filter_mode) != ownSizeof(wlr_scale_filter_mode_1073743106):
       static :
         warning("Declaration of " & "wlr_scale_filter_mode" &
             " exists but with different size")
     wlr_scale_filter_mode
   else:
-    wlr_scale_filter_mode_1073743115)
-  sigval_1073743350 = (when declared(sigval):
-    when ownSizeof(sigval) != ownSizeof(sigval_1073743349):
+    wlr_scale_filter_mode_1073743106)
+  sigval_1073743343 = (when declared(sigval):
+    when ownSizeof(sigval) != ownSizeof(sigval_1073743342):
       static :
         warning("Declaration of " & "sigval" & " exists but with different size")
     sigval
   else:
-    sigval_1073743349)
-  xdg_positioner_constraint_adjustment_1073743196 = (when declared(
+    sigval_1073743342)
+  xdg_positioner_constraint_adjustment_1073743187 = (when declared(
       xdg_positioner_constraint_adjustment):
     when ownSizeof(xdg_positioner_constraint_adjustment) !=
-        ownSizeof(xdg_positioner_constraint_adjustment_1073743195):
+        ownSizeof(xdg_positioner_constraint_adjustment_1073743186):
       static :
         warning("Declaration of " & "xdg_positioner_constraint_adjustment" &
             " exists but with different size")
     xdg_positioner_constraint_adjustment
   else:
-    xdg_positioner_constraint_adjustment_1073743195)
-  wlr_seat_pointer_grab_1073742992 = (when declared(wlr_seat_pointer_grab):
-    when ownSizeof(wlr_seat_pointer_grab) != ownSizeof(wlr_seat_pointer_grab_1073742991):
+    xdg_positioner_constraint_adjustment_1073743186)
+  wlr_seat_pointer_grab_1073742983 = (when declared(wlr_seat_pointer_grab):
+    when ownSizeof(wlr_seat_pointer_grab) != ownSizeof(wlr_seat_pointer_grab_1073742982):
       static :
         warning("Declaration of " & "wlr_seat_pointer_grab" &
             " exists but with different size")
     wlr_seat_pointer_grab
   else:
-    wlr_seat_pointer_grab_1073742991)
-  wl_pointer_axis_relative_direction_1073742962 = (when declared(
+    wlr_seat_pointer_grab_1073742982)
+  wl_pointer_axis_relative_direction_1073742953 = (when declared(
       wl_pointer_axis_relative_direction):
     when ownSizeof(wl_pointer_axis_relative_direction) !=
-        ownSizeof(wl_pointer_axis_relative_direction_1073742961):
+        ownSizeof(wl_pointer_axis_relative_direction_1073742952):
       static :
         warning("Declaration of " & "wl_pointer_axis_relative_direction" &
             " exists but with different size")
     wl_pointer_axis_relative_direction
   else:
-    wl_pointer_axis_relative_direction_1073742961)
-  wl_pointer_axis_source_1073742960 = (when declared(wl_pointer_axis_source):
-    when ownSizeof(wl_pointer_axis_source) != ownSizeof(wl_pointer_axis_source_1073742959):
+    wl_pointer_axis_relative_direction_1073742952)
+  wl_pointer_axis_source_1073742951 = (when declared(wl_pointer_axis_source):
+    when ownSizeof(wl_pointer_axis_source) != ownSizeof(wl_pointer_axis_source_1073742950):
       static :
         warning("Declaration of " & "wl_pointer_axis_source" &
             " exists but with different size")
     wl_pointer_axis_source
   else:
-    wl_pointer_axis_source_1073742959)
-  wlr_output_1073742860 = (when declared(wlr_output):
-    when ownSizeof(wlr_output) != ownSizeof(wlr_output_1073742859):
+    wl_pointer_axis_source_1073742950)
+  wlr_output_1073742849 = (when declared(wlr_output):
+    when ownSizeof(wlr_output) != ownSizeof(wlr_output_1073742848):
       static :
         warning("Declaration of " & "wlr_output" &
             " exists but with different size")
     wlr_output
   else:
-    wlr_output_1073742859)
-  compiler_clock_t_1073743336 = (when declared(compiler_clock_t):
-    when ownSizeof(compiler_clock_t) != ownSizeof(compiler_clock_t_1073743335):
+    wlr_output_1073742848)
+  compiler_clock_t_1073743267 = (when declared(compiler_clock_t):
+    when ownSizeof(compiler_clock_t) != ownSizeof(compiler_clock_t_1073743266):
       static :
         warning("Declaration of " & "compiler_clock_t" &
             " exists but with different size")
     compiler_clock_t
   else:
-    compiler_clock_t_1073743335)
-  wlr_xdg_toplevel_decoration_v1_1073743228 = (when declared(
+    compiler_clock_t_1073743266)
+  wlr_xdg_toplevel_decoration_v1_1073743219 = (when declared(
       wlr_xdg_toplevel_decoration_v1):
     when ownSizeof(wlr_xdg_toplevel_decoration_v1) !=
-        ownSizeof(wlr_xdg_toplevel_decoration_v1_1073743227):
+        ownSizeof(wlr_xdg_toplevel_decoration_v1_1073743218):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_decoration_v1" &
             " exists but with different size")
     wlr_xdg_toplevel_decoration_v1
   else:
-    wlr_xdg_toplevel_decoration_v1_1073743227)
-  xcb_atom_t_1073743254 = (when declared(xcb_atom_t):
-    when ownSizeof(xcb_atom_t) != ownSizeof(xcb_atom_t_1073743253):
+    wlr_xdg_toplevel_decoration_v1_1073743218)
+  xcb_atom_t_1073743245 = (when declared(xcb_atom_t):
+    when ownSizeof(xcb_atom_t) != ownSizeof(xcb_atom_t_1073743244):
       static :
         warning("Declaration of " & "xcb_atom_t" &
             " exists but with different size")
     xcb_atom_t
   else:
-    xcb_atom_t_1073743253)
-  pixman_box32_t_1073743340 = (when declared(pixman_box32_t):
-    when ownSizeof(pixman_box32_t) != ownSizeof(pixman_box32_t_1073743339):
+    xcb_atom_t_1073743244)
+  pixman_box32_t_1073743333 = (when declared(pixman_box32_t):
+    when ownSizeof(pixman_box32_t) != ownSizeof(pixman_box32_t_1073743332):
       static :
         warning("Declaration of " & "pixman_box32_t" &
             " exists but with different size")
     pixman_box32_t
   else:
-    pixman_box32_t_1073743339)
-  wlr_keyboard_modifiers_1073742944 = (when declared(wlr_keyboard_modifiers):
-    when ownSizeof(wlr_keyboard_modifiers) != ownSizeof(wlr_keyboard_modifiers_1073742943):
+    pixman_box32_t_1073743332)
+  wlr_keyboard_modifiers_1073742935 = (when declared(wlr_keyboard_modifiers):
+    when ownSizeof(wlr_keyboard_modifiers) != ownSizeof(wlr_keyboard_modifiers_1073742934):
       static :
         warning("Declaration of " & "wlr_keyboard_modifiers" &
             " exists but with different size")
     wlr_keyboard_modifiers
   else:
-    wlr_keyboard_modifiers_1073742943)
-  wlr_scene_timer_1073743138 = (when declared(wlr_scene_timer):
-    when ownSizeof(wlr_scene_timer) != ownSizeof(wlr_scene_timer_1073743137):
+    wlr_keyboard_modifiers_1073742934)
+  wlr_scene_timer_1073743129 = (when declared(wlr_scene_timer):
+    when ownSizeof(wlr_scene_timer) != ownSizeof(wlr_scene_timer_1073743128):
       static :
         warning("Declaration of " & "wlr_scene_timer" &
             " exists but with different size")
     wlr_scene_timer
   else:
-    wlr_scene_timer_1073743137)
-  wlr_ext_foreign_toplevel_handle_v1_1073743014 = (when declared(
+    wlr_scene_timer_1073743128)
+  wlr_ext_foreign_toplevel_handle_v1_1073743005 = (when declared(
       wlr_ext_foreign_toplevel_handle_v1):
     when ownSizeof(wlr_ext_foreign_toplevel_handle_v1) !=
-        ownSizeof(wlr_ext_foreign_toplevel_handle_v1_1073743013):
+        ownSizeof(wlr_ext_foreign_toplevel_handle_v1_1073743004):
       static :
         warning("Declaration of " & "wlr_ext_foreign_toplevel_handle_v1" &
             " exists but with different size")
     wlr_ext_foreign_toplevel_handle_v1
   else:
-    wlr_ext_foreign_toplevel_handle_v1_1073743013)
-  wlr_ext_foreign_toplevel_handle_v1_state_1073743024 = (when declared(
+    wlr_ext_foreign_toplevel_handle_v1_1073743004)
+  wlr_ext_foreign_toplevel_handle_v1_state_1073743015 = (when declared(
       wlr_ext_foreign_toplevel_handle_v1_state):
     when ownSizeof(wlr_ext_foreign_toplevel_handle_v1_state) !=
-        ownSizeof(wlr_ext_foreign_toplevel_handle_v1_state_1073743023):
+        ownSizeof(wlr_ext_foreign_toplevel_handle_v1_state_1073743014):
       static :
         warning("Declaration of " & "wlr_ext_foreign_toplevel_handle_v1_state" &
             " exists but with different size")
     wlr_ext_foreign_toplevel_handle_v1_state
   else:
-    wlr_ext_foreign_toplevel_handle_v1_state_1073743023)
-  wlr_xcursor_image_1073743184 = (when declared(wlr_xcursor_image):
-    when ownSizeof(wlr_xcursor_image) != ownSizeof(wlr_xcursor_image_1073743183):
+    wlr_ext_foreign_toplevel_handle_v1_state_1073743014)
+  wlr_xcursor_image_1073743175 = (when declared(wlr_xcursor_image):
+    when ownSizeof(wlr_xcursor_image) != ownSizeof(wlr_xcursor_image_1073743174):
       static :
         warning("Declaration of " & "wlr_xcursor_image" &
             " exists but with different size")
     wlr_xcursor_image
   else:
-    wlr_xcursor_image_1073743183)
-  wlr_xdg_toplevel_configure_1073743216 = (when declared(
+    wlr_xcursor_image_1073743174)
+  wlr_xdg_toplevel_configure_1073743207 = (when declared(
       wlr_xdg_toplevel_configure):
     when ownSizeof(wlr_xdg_toplevel_configure) !=
-        ownSizeof(wlr_xdg_toplevel_configure_1073743215):
+        ownSizeof(wlr_xdg_toplevel_configure_1073743206):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_configure" &
             " exists but with different size")
     wlr_xdg_toplevel_configure
   else:
-    wlr_xdg_toplevel_configure_1073743215)
-  wlr_output_image_description_1073742858 = (when declared(
+    wlr_xdg_toplevel_configure_1073743206)
+  wlr_output_image_description_1073742847 = (when declared(
       wlr_output_image_description):
     when ownSizeof(wlr_output_image_description) !=
-        ownSizeof(wlr_output_image_description_1073742857):
+        ownSizeof(wlr_output_image_description_1073742846):
       static :
         warning("Declaration of " & "wlr_output_image_description" &
             " exists but with different size")
     wlr_output_image_description
   else:
-    wlr_output_image_description_1073742857)
-  xkb_keysym_t_1073742922 = (when declared(xkb_keysym_t):
-    when ownSizeof(xkb_keysym_t) != ownSizeof(xkb_keysym_t_1073742921):
+    wlr_output_image_description_1073742846)
+  xkb_keysym_t_1073742913 = (when declared(xkb_keysym_t):
+    when ownSizeof(xkb_keysym_t) != ownSizeof(xkb_keysym_t_1073742912):
       static :
         warning("Declaration of " & "xkb_keysym_t" &
             " exists but with different size")
     xkb_keysym_t
   else:
-    xkb_keysym_t_1073742921)
-  zwlr_layer_shell_v1_layer_1073743048 = (when declared(
+    xkb_keysym_t_1073742912)
+  zwlr_layer_shell_v1_layer_1073743039 = (when declared(
       zwlr_layer_shell_v1_layer):
     when ownSizeof(zwlr_layer_shell_v1_layer) !=
-        ownSizeof(zwlr_layer_shell_v1_layer_1073743047):
+        ownSizeof(zwlr_layer_shell_v1_layer_1073743038):
       static :
         warning("Declaration of " & "zwlr_layer_shell_v1_layer" &
             " exists but with different size")
     zwlr_layer_shell_v1_layer
   else:
-    zwlr_layer_shell_v1_layer_1073743047)
-  libinput_config_tap_button_map_1073742805 = (when declared(
+    zwlr_layer_shell_v1_layer_1073743038)
+  libinput_config_tap_button_map_1073742794 = (when declared(
       libinput_config_tap_button_map):
     when ownSizeof(libinput_config_tap_button_map) !=
-        ownSizeof(libinput_config_tap_button_map_1073742804):
+        ownSizeof(libinput_config_tap_button_map_1073742793):
       static :
         warning("Declaration of " & "libinput_config_tap_button_map" &
             " exists but with different size")
     libinput_config_tap_button_map
   else:
-    libinput_config_tap_button_map_1073742804)
-  wlr_seat_pointer_state_1073742972 = (when declared(wlr_seat_pointer_state):
-    when ownSizeof(wlr_seat_pointer_state) != ownSizeof(wlr_seat_pointer_state_1073742971):
+    libinput_config_tap_button_map_1073742793)
+  wlr_seat_pointer_state_1073742963 = (when declared(wlr_seat_pointer_state):
+    when ownSizeof(wlr_seat_pointer_state) != ownSizeof(wlr_seat_pointer_state_1073742962):
       static :
         warning("Declaration of " & "wlr_seat_pointer_state" &
             " exists but with different size")
     wlr_seat_pointer_state
   else:
-    wlr_seat_pointer_state_1073742971)
-  wlr_idle_inhibit_manager_v1_1073743030 = (when declared(
+    wlr_seat_pointer_state_1073742962)
+  wlr_idle_inhibit_manager_v1_1073743021 = (when declared(
       wlr_idle_inhibit_manager_v1):
     when ownSizeof(wlr_idle_inhibit_manager_v1) !=
-        ownSizeof(wlr_idle_inhibit_manager_v1_1073743029):
+        ownSizeof(wlr_idle_inhibit_manager_v1_1073743020):
       static :
         warning("Declaration of " & "wlr_idle_inhibit_manager_v1" &
             " exists but with different size")
     wlr_idle_inhibit_manager_v1
   else:
-    wlr_idle_inhibit_manager_v1_1073743029)
-  wlr_surface_state_1073742892 = (when declared(wlr_surface_state):
-    when ownSizeof(wlr_surface_state) != ownSizeof(wlr_surface_state_1073742891):
+    wlr_idle_inhibit_manager_v1_1073743020)
+  wlr_surface_state_1073742883 = (when declared(wlr_surface_state):
+    when ownSizeof(wlr_surface_state) != ownSizeof(wlr_surface_state_1073742882):
       static :
         warning("Declaration of " & "wlr_surface_state" &
             " exists but with different size")
     wlr_surface_state
   else:
-    wlr_surface_state_1073742891)
-  wlr_xdg_output_manager_v1_1073743232 = (when declared(
+    wlr_surface_state_1073742882)
+  wlr_xdg_output_manager_v1_1073743223 = (when declared(
       wlr_xdg_output_manager_v1):
     when ownSizeof(wlr_xdg_output_manager_v1) !=
-        ownSizeof(wlr_xdg_output_manager_v1_1073743231):
+        ownSizeof(wlr_xdg_output_manager_v1_1073743222):
       static :
         warning("Declaration of " & "wlr_xdg_output_manager_v1" &
             " exists but with different size")
     wlr_xdg_output_manager_v1
   else:
-    wlr_xdg_output_manager_v1_1073743231)
-  xcb_icccm_wm_hints_t_struct_1073743322 = (when declared(
+    wlr_xdg_output_manager_v1_1073743222)
+  xcb_icccm_wm_hints_t_struct_1073743317 = (when declared(
       xcb_icccm_wm_hints_t_struct):
     when ownSizeof(xcb_icccm_wm_hints_t_struct) !=
-        ownSizeof(xcb_icccm_wm_hints_t_struct_1073743321):
+        ownSizeof(xcb_icccm_wm_hints_t_struct_1073743316):
       static :
         warning("Declaration of " & "xcb_icccm_wm_hints_t_struct" &
             " exists but with different size")
     xcb_icccm_wm_hints_t_struct
   else:
-    xcb_icccm_wm_hints_t_struct_1073743321)
-  wlr_allocator_1073742870 = (when declared(wlr_allocator):
-    when ownSizeof(wlr_allocator) != ownSizeof(wlr_allocator_1073742869):
+    xcb_icccm_wm_hints_t_struct_1073743316)
+  wlr_allocator_1073742859 = (when declared(wlr_allocator):
+    when ownSizeof(wlr_allocator) != ownSizeof(wlr_allocator_1073742858):
       static :
         warning("Declaration of " & "wlr_allocator" &
             " exists but with different size")
     wlr_allocator
   else:
-    wlr_allocator_1073742869)
-  wl_notify_func_t_1073742785 = (when declared(wl_notify_func_t):
-    when ownSizeof(wl_notify_func_t) != ownSizeof(wl_notify_func_t_1073742784):
+    wlr_allocator_1073742858)
+  wl_notify_func_t_1073742774 = (when declared(wl_notify_func_t):
+    when ownSizeof(wl_notify_func_t) != ownSizeof(wl_notify_func_t_1073742773):
       static :
         warning("Declaration of " & "wl_notify_func_t" &
             " exists but with different size")
     wl_notify_func_t
   else:
-    wl_notify_func_t_1073742784)
-  wlr_pointer_constraint_v1_type_1073743080 = (when declared(
+    wl_notify_func_t_1073742773)
+  wlr_pointer_constraint_v1_type_1073743071 = (when declared(
       wlr_pointer_constraint_v1_type):
     when ownSizeof(wlr_pointer_constraint_v1_type) !=
-        ownSizeof(wlr_pointer_constraint_v1_type_1073743079):
+        ownSizeof(wlr_pointer_constraint_v1_type_1073743070):
       static :
         warning("Declaration of " & "wlr_pointer_constraint_v1_type" &
             " exists but with different size")
     wlr_pointer_constraint_v1_type
   else:
-    wlr_pointer_constraint_v1_type_1073743079)
-  timespec_1073742741 = (when declared(timespec):
-    when ownSizeof(timespec) != ownSizeof(timespec_1073742740):
+    wlr_pointer_constraint_v1_type_1073743070)
+  timespec_1073742726 = (when declared(timespec):
+    when ownSizeof(timespec) != ownSizeof(timespec_1073742725):
       static :
         warning("Declaration of " & "timespec" &
             " exists but with different size")
     timespec
   else:
-    timespec_1073742740)
-  wl_display_global_filter_func_t_1073742779 = (when declared(
+    timespec_1073742725)
+  wl_display_global_filter_func_t_1073742768 = (when declared(
       wl_display_global_filter_func_t):
     when ownSizeof(wl_display_global_filter_func_t) !=
-        ownSizeof(wl_display_global_filter_func_t_1073742778):
+        ownSizeof(wl_display_global_filter_func_t_1073742767):
       static :
         warning("Declaration of " & "wl_display_global_filter_func_t" &
             " exists but with different size")
     wl_display_global_filter_func_t
   else:
-    wl_display_global_filter_func_t_1073742778)
-  wlr_xwayland_icccm_input_model_1073743246 = (when declared(
+    wl_display_global_filter_func_t_1073742767)
+  wlr_xwayland_icccm_input_model_1073743237 = (when declared(
       wlr_xwayland_icccm_input_model):
     when ownSizeof(wlr_xwayland_icccm_input_model) !=
-        ownSizeof(wlr_xwayland_icccm_input_model_1073743245):
+        ownSizeof(wlr_xwayland_icccm_input_model_1073743236):
       static :
         warning("Declaration of " & "wlr_xwayland_icccm_input_model" &
             " exists but with different size")
     wlr_xwayland_icccm_input_model
   else:
-    wlr_xwayland_icccm_input_model_1073743245)
-  pid_t_1073742737 = (when declared(pid_t):
-    when ownSizeof(pid_t) != ownSizeof(pid_t_1073742736):
+    wlr_xwayland_icccm_input_model_1073743236)
+  pid_t_1073742722 = (when declared(pid_t):
+    when ownSizeof(pid_t) != ownSizeof(pid_t_1073742721):
       static :
         warning("Declaration of " & "pid_t" & " exists but with different size")
     pid_t
   else:
-    pid_t_1073742736)
-  wlr_addon_interface_1073743320 = (when declared(wlr_addon_interface):
-    when ownSizeof(wlr_addon_interface) != ownSizeof(wlr_addon_interface_1073743319):
+    pid_t_1073742721)
+  wlr_addon_interface_1073743315 = (when declared(wlr_addon_interface):
+    when ownSizeof(wlr_addon_interface) != ownSizeof(wlr_addon_interface_1073743314):
       static :
         warning("Declaration of " & "wlr_addon_interface" &
             " exists but with different size")
     wlr_addon_interface
   else:
-    wlr_addon_interface_1073743319)
-  wlr_linux_dmabuf_feedback_v1_init_options_1073743128 = (when declared(
+    wlr_addon_interface_1073743314)
+  wlr_linux_dmabuf_feedback_v1_init_options_1073743119 = (when declared(
       wlr_linux_dmabuf_feedback_v1_init_options):
     when ownSizeof(wlr_linux_dmabuf_feedback_v1_init_options) !=
-        ownSizeof(wlr_linux_dmabuf_feedback_v1_init_options_1073743127):
+        ownSizeof(wlr_linux_dmabuf_feedback_v1_init_options_1073743118):
       static :
         warning("Declaration of " & "wlr_linux_dmabuf_feedback_v1_init_options" &
             " exists but with different size")
     wlr_linux_dmabuf_feedback_v1_init_options
   else:
-    wlr_linux_dmabuf_feedback_v1_init_options_1073743127)
-  wlr_xcursor_1073743182 = (when declared(wlr_xcursor):
-    when ownSizeof(wlr_xcursor) != ownSizeof(wlr_xcursor_1073743181):
+    wlr_linux_dmabuf_feedback_v1_init_options_1073743118)
+  wlr_xcursor_1073743173 = (when declared(wlr_xcursor):
+    when ownSizeof(wlr_xcursor) != ownSizeof(wlr_xcursor_1073743172):
       static :
         warning("Declaration of " & "wlr_xcursor" &
             " exists but with different size")
     wlr_xcursor
   else:
-    wlr_xcursor_1073743181)
-  wlr_data_source_impl_1073743296 = (when declared(wlr_data_source_impl):
-    when ownSizeof(wlr_data_source_impl) != ownSizeof(wlr_data_source_impl_1073743295):
+    wlr_xcursor_1073743172)
+  wlr_data_source_impl_1073743291 = (when declared(wlr_data_source_impl):
+    when ownSizeof(wlr_data_source_impl) != ownSizeof(wlr_data_source_impl_1073743290):
       static :
         warning("Declaration of " & "wlr_data_source_impl" &
             " exists but with different size")
     wlr_data_source_impl
   else:
-    wlr_data_source_impl_1073743295)
-  wlr_xwayland_surface_configure_event_1073743260 = (when declared(
+    wlr_data_source_impl_1073743290)
+  wlr_xwayland_surface_configure_event_1073743251 = (when declared(
       wlr_xwayland_surface_configure_event):
     when ownSizeof(wlr_xwayland_surface_configure_event) !=
-        ownSizeof(wlr_xwayland_surface_configure_event_1073743259):
+        ownSizeof(wlr_xwayland_surface_configure_event_1073743250):
       static :
         warning("Declaration of " & "wlr_xwayland_surface_configure_event" &
             " exists but with different size")
     wlr_xwayland_surface_configure_event
   else:
-    wlr_xwayland_surface_configure_event_1073743259)
-  xcb_pixmap_t_1073743348 = (when declared(xcb_pixmap_t):
-    when ownSizeof(xcb_pixmap_t) != ownSizeof(xcb_pixmap_t_1073743347):
+    wlr_xwayland_surface_configure_event_1073743250)
+  xcb_pixmap_t_1073743341 = (when declared(xcb_pixmap_t):
+    when ownSizeof(xcb_pixmap_t) != ownSizeof(xcb_pixmap_t_1073743340):
       static :
         warning("Declaration of " & "xcb_pixmap_t" &
             " exists but with different size")
     xcb_pixmap_t
   else:
-    xcb_pixmap_t_1073743347)
-  wlr_seat_request_set_selection_event_1073742980 = (when declared(
+    xcb_pixmap_t_1073743340)
+  wlr_seat_request_set_selection_event_1073742971 = (when declared(
       wlr_seat_request_set_selection_event):
     when ownSizeof(wlr_seat_request_set_selection_event) !=
-        ownSizeof(wlr_seat_request_set_selection_event_1073742979):
+        ownSizeof(wlr_seat_request_set_selection_event_1073742970):
       static :
         warning("Declaration of " & "wlr_seat_request_set_selection_event" &
             " exists but with different size")
     wlr_seat_request_set_selection_event
   else:
-    wlr_seat_request_set_selection_event_1073742979)
-  xkb_level_index_t_1073742926 = (when declared(xkb_level_index_t):
-    when ownSizeof(xkb_level_index_t) != ownSizeof(xkb_level_index_t_1073742925):
+    wlr_seat_request_set_selection_event_1073742970)
+  xkb_level_index_t_1073742917 = (when declared(xkb_level_index_t):
+    when ownSizeof(xkb_level_index_t) != ownSizeof(xkb_level_index_t_1073742916):
       static :
         warning("Declaration of " & "xkb_level_index_t" &
             " exists but with different size")
     xkb_level_index_t
   else:
-    xkb_level_index_t_1073742925)
-  pixman_region32_data_1073743354 = (when declared(pixman_region32_data):
-    when ownSizeof(pixman_region32_data) != ownSizeof(pixman_region32_data_1073743353):
+    xkb_level_index_t_1073742916)
+  pixman_region32_data_1073743347 = (when declared(pixman_region32_data):
+    when ownSizeof(pixman_region32_data) != ownSizeof(pixman_region32_data_1073743346):
       static :
         warning("Declaration of " & "pixman_region32_data" &
             " exists but with different size")
     pixman_region32_data
   else:
-    pixman_region32_data_1073743353)
-  wlr_gamma_control_manager_v1_1073743028 = (when declared(
+    pixman_region32_data_1073743346)
+  wlr_gamma_control_manager_v1_1073743019 = (when declared(
       wlr_gamma_control_manager_v1):
     when ownSizeof(wlr_gamma_control_manager_v1) !=
-        ownSizeof(wlr_gamma_control_manager_v1_1073743027):
+        ownSizeof(wlr_gamma_control_manager_v1_1073743018):
       static :
         warning("Declaration of " & "wlr_gamma_control_manager_v1" &
             " exists but with different size")
     wlr_gamma_control_manager_v1
   else:
-    wlr_gamma_control_manager_v1_1073743027)
-  wlr_pointer_constraint_v1_state_1073743088 = (when declared(
+    wlr_gamma_control_manager_v1_1073743018)
+  wlr_pointer_constraint_v1_state_1073743079 = (when declared(
       wlr_pointer_constraint_v1_state):
     when ownSizeof(wlr_pointer_constraint_v1_state) !=
-        ownSizeof(wlr_pointer_constraint_v1_state_1073743087):
+        ownSizeof(wlr_pointer_constraint_v1_state_1073743078):
       static :
         warning("Declaration of " & "wlr_pointer_constraint_v1_state" &
             " exists but with different size")
     wlr_pointer_constraint_v1_state
   else:
-    wlr_pointer_constraint_v1_state_1073743087)
-  wlr_output_head_v1_state_1073743070 = (when declared(wlr_output_head_v1_state):
+    wlr_pointer_constraint_v1_state_1073743078)
+  wlr_output_head_v1_state_1073743061 = (when declared(wlr_output_head_v1_state):
     when ownSizeof(wlr_output_head_v1_state) !=
-        ownSizeof(wlr_output_head_v1_state_1073743069):
+        ownSizeof(wlr_output_head_v1_state_1073743060):
       static :
         warning("Declaration of " & "wlr_output_head_v1_state" &
             " exists but with different size")
     wlr_output_head_v1_state
   else:
-    wlr_output_head_v1_state_1073743069)
-  wlr_input_method_manager_v2_1073743044 = (when declared(
+    wlr_output_head_v1_state_1073743060)
+  wlr_input_method_manager_v2_1073743035 = (when declared(
       wlr_input_method_manager_v2):
     when ownSizeof(wlr_input_method_manager_v2) !=
-        ownSizeof(wlr_input_method_manager_v2_1073743043):
+        ownSizeof(wlr_input_method_manager_v2_1073743034):
       static :
         warning("Declaration of " & "wlr_input_method_manager_v2" &
             " exists but with different size")
     wlr_input_method_manager_v2
   else:
-    wlr_input_method_manager_v2_1073743043)
-  wlr_text_input_manager_v3_1073743168 = (when declared(
+    wlr_input_method_manager_v2_1073743034)
+  wlr_text_input_manager_v3_1073743159 = (when declared(
       wlr_text_input_manager_v3):
     when ownSizeof(wlr_text_input_manager_v3) !=
-        ownSizeof(wlr_text_input_manager_v3_1073743167):
+        ownSizeof(wlr_text_input_manager_v3_1073743158):
       static :
         warning("Declaration of " & "wlr_text_input_manager_v3" &
             " exists but with different size")
     wlr_text_input_manager_v3
   else:
-    wlr_text_input_manager_v3_1073743167)
-  xcb_icccm_wm_hints_t_1073743238 = (when declared(xcb_icccm_wm_hints_t):
-    when ownSizeof(xcb_icccm_wm_hints_t) != ownSizeof(xcb_icccm_wm_hints_t_1073743237):
+    wlr_text_input_manager_v3_1073743158)
+  xcb_icccm_wm_hints_t_1073743229 = (when declared(xcb_icccm_wm_hints_t):
+    when ownSizeof(xcb_icccm_wm_hints_t) != ownSizeof(xcb_icccm_wm_hints_t_1073743228):
       static :
         warning("Declaration of " & "xcb_icccm_wm_hints_t" &
             " exists but with different size")
     xcb_icccm_wm_hints_t
   else:
-    xcb_icccm_wm_hints_t_1073743237)
-  wlr_session_lock_manager_v1_1073743148 = (when declared(
+    xcb_icccm_wm_hints_t_1073743228)
+  wlr_session_lock_manager_v1_1073743139 = (when declared(
       wlr_session_lock_manager_v1):
     when ownSizeof(wlr_session_lock_manager_v1) !=
-        ownSizeof(wlr_session_lock_manager_v1_1073743147):
+        ownSizeof(wlr_session_lock_manager_v1_1073743138):
       static :
         warning("Declaration of " & "wlr_session_lock_manager_v1" &
             " exists but with different size")
     wlr_session_lock_manager_v1
   else:
-    wlr_session_lock_manager_v1_1073743147)
-  wlr_output_configuration_v1_1073743066 = (when declared(
+    wlr_session_lock_manager_v1_1073743138)
+  wlr_output_configuration_v1_1073743057 = (when declared(
       wlr_output_configuration_v1):
     when ownSizeof(wlr_output_configuration_v1) !=
-        ownSizeof(wlr_output_configuration_v1_1073743065):
+        ownSizeof(wlr_output_configuration_v1_1073743056):
       static :
         warning("Declaration of " & "wlr_output_configuration_v1" &
             " exists but with different size")
     wlr_output_configuration_v1
   else:
-    wlr_output_configuration_v1_1073743065)
-  internal_IO_FILE_1073742759 = (when declared(internal_IO_FILE):
-    when ownSizeof(internal_IO_FILE) != ownSizeof(internal_IO_FILE_1073742758):
+    wlr_output_configuration_v1_1073743056)
+  internal_IO_FILE_1073742744 = (when declared(internal_IO_FILE):
+    when ownSizeof(internal_IO_FILE) != ownSizeof(internal_IO_FILE_1073742743):
       static :
         warning("Declaration of " & "internal_IO_FILE" &
             " exists but with different size")
     internal_IO_FILE
   else:
-    internal_IO_FILE_1073742758)
-  wlr_session_lock_surface_v1_configure_1073743152 = (when declared(
+    internal_IO_FILE_1073742743)
+  wlr_session_lock_surface_v1_configure_1073743143 = (when declared(
       wlr_session_lock_surface_v1_configure):
     when ownSizeof(wlr_session_lock_surface_v1_configure) !=
-        ownSizeof(wlr_session_lock_surface_v1_configure_1073743151):
+        ownSizeof(wlr_session_lock_surface_v1_configure_1073743142):
       static :
         warning("Declaration of " & "wlr_session_lock_surface_v1_configure" &
             " exists but with different size")
     wlr_session_lock_surface_v1_configure
   else:
-    wlr_session_lock_surface_v1_configure_1073743151)
-  wlr_xdg_toplevel_decoration_v1_mode_1073743224 = (when declared(
+    wlr_session_lock_surface_v1_configure_1073743142)
+  wlr_xdg_toplevel_decoration_v1_mode_1073743215 = (when declared(
       wlr_xdg_toplevel_decoration_v1_mode):
     when ownSizeof(wlr_xdg_toplevel_decoration_v1_mode) !=
-        ownSizeof(wlr_xdg_toplevel_decoration_v1_mode_1073743223):
+        ownSizeof(wlr_xdg_toplevel_decoration_v1_mode_1073743214):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_decoration_v1_mode" &
             " exists but with different size")
     wlr_xdg_toplevel_decoration_v1_mode
   else:
-    wlr_xdg_toplevel_decoration_v1_mode_1073743223)
-  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743012 = (when declared(
+    wlr_xdg_toplevel_decoration_v1_mode_1073743214)
+  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743003 = (when declared(
       wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request):
     when ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request) !=
-        ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743011):
+        ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743002):
       static :
         warning("Declaration of " &
             "wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request" &
             " exists but with different size")
     wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request
   else:
-    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743011)
-  wlr_linux_drm_syncobj_manager_v1_1073743062 = (when declared(
+    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743002)
+  wlr_linux_drm_syncobj_manager_v1_1073743053 = (when declared(
       wlr_linux_drm_syncobj_manager_v1):
     when ownSizeof(wlr_linux_drm_syncobj_manager_v1) !=
-        ownSizeof(wlr_linux_drm_syncobj_manager_v1_1073743061):
+        ownSizeof(wlr_linux_drm_syncobj_manager_v1_1073743052):
       static :
         warning("Declaration of " & "wlr_linux_drm_syncobj_manager_v1" &
             " exists but with different size")
     wlr_linux_drm_syncobj_manager_v1
   else:
-    wlr_linux_drm_syncobj_manager_v1_1073743061)
-  wlr_surface_iterator_func_t_1073742896 = (when declared(
+    wlr_linux_drm_syncobj_manager_v1_1073743052)
+  wlr_surface_iterator_func_t_1073742887 = (when declared(
       wlr_surface_iterator_func_t):
     when ownSizeof(wlr_surface_iterator_func_t) !=
-        ownSizeof(wlr_surface_iterator_func_t_1073742895):
+        ownSizeof(wlr_surface_iterator_func_t_1073742886):
       static :
         warning("Declaration of " & "wlr_surface_iterator_func_t" &
             " exists but with different size")
     wlr_surface_iterator_func_t
   else:
-    wlr_surface_iterator_func_t_1073742895)
-  uint_typedef_1073742761 = (when declared(uint_typedef):
-    when ownSizeof(uint_typedef) != ownSizeof(uint_typedef_1073742760):
+    wlr_surface_iterator_func_t_1073742886)
+  uint_typedef_1073742746 = (when declared(uint_typedef):
+    when ownSizeof(uint_typedef) != ownSizeof(uint_typedef_1073742745):
       static :
         warning("Declaration of " & "uint_typedef" &
             " exists but with different size")
     uint_typedef
   else:
-    uint_typedef_1073742760)
-  compiler_syscall_slong_t_1073742745 = (when declared(compiler_syscall_slong_t):
+    uint_typedef_1073742745)
+  compiler_syscall_slong_t_1073742730 = (when declared(compiler_syscall_slong_t):
     when ownSizeof(compiler_syscall_slong_t) !=
-        ownSizeof(compiler_syscall_slong_t_1073742744):
+        ownSizeof(compiler_syscall_slong_t_1073742729):
       static :
         warning("Declaration of " & "compiler_syscall_slong_t" &
             " exists but with different size")
     compiler_syscall_slong_t
   else:
-    compiler_syscall_slong_t_1073742744)
-  wlr_primary_selection_v1_device_manager_1073743092 = (when declared(
+    compiler_syscall_slong_t_1073742729)
+  wlr_primary_selection_v1_device_manager_1073743083 = (when declared(
       wlr_primary_selection_v1_device_manager):
     when ownSizeof(wlr_primary_selection_v1_device_manager) !=
-        ownSizeof(wlr_primary_selection_v1_device_manager_1073743091):
+        ownSizeof(wlr_primary_selection_v1_device_manager_1073743082):
       static :
         warning("Declaration of " & "wlr_primary_selection_v1_device_manager" &
             " exists but with different size")
     wlr_primary_selection_v1_device_manager
   else:
-    wlr_primary_selection_v1_device_manager_1073743091)
-  wlr_data_device_manager_1073742998 = (when declared(wlr_data_device_manager):
+    wlr_primary_selection_v1_device_manager_1073743082)
+  wlr_data_device_manager_1073742989 = (when declared(wlr_data_device_manager):
     when ownSizeof(wlr_data_device_manager) !=
-        ownSizeof(wlr_data_device_manager_1073742997):
+        ownSizeof(wlr_data_device_manager_1073742988):
       static :
         warning("Declaration of " & "wlr_data_device_manager" &
             " exists but with different size")
     wlr_data_device_manager
   else:
-    wlr_data_device_manager_1073742997)
-  wlr_backend_output_state_1073742876 = (when declared(wlr_backend_output_state):
+    wlr_data_device_manager_1073742988)
+  wlr_backend_output_state_1073742865 = (when declared(wlr_backend_output_state):
     when ownSizeof(wlr_backend_output_state) !=
-        ownSizeof(wlr_backend_output_state_1073742875):
+        ownSizeof(wlr_backend_output_state_1073742864):
       static :
         warning("Declaration of " & "wlr_backend_output_state" &
             " exists but with different size")
     wlr_backend_output_state
   else:
-    wlr_backend_output_state_1073742875)
-  xcb_generic_event_t_struct_1073743326 = (when declared(
+    wlr_backend_output_state_1073742864)
+  xcb_generic_event_t_struct_1073743321 = (when declared(
       xcb_generic_event_t_struct):
     when ownSizeof(xcb_generic_event_t_struct) !=
-        ownSizeof(xcb_generic_event_t_struct_1073743325):
+        ownSizeof(xcb_generic_event_t_struct_1073743320):
       static :
         warning("Declaration of " & "xcb_generic_event_t_struct" &
             " exists but with different size")
     xcb_generic_event_t_struct
   else:
-    xcb_generic_event_t_struct_1073743325)
-  wlr_texture_1073743126 = (when declared(wlr_texture):
-    when ownSizeof(wlr_texture) != ownSizeof(wlr_texture_1073743125):
+    xcb_generic_event_t_struct_1073743320)
+  wlr_texture_1073743117 = (when declared(wlr_texture):
+    when ownSizeof(wlr_texture) != ownSizeof(wlr_texture_1073743116):
       static :
         warning("Declaration of " & "wlr_texture" &
             " exists but with different size")
     wlr_texture
   else:
-    wlr_texture_1073743125)
-  xdg_positioner_gravity_1073743194 = (when declared(xdg_positioner_gravity):
-    when ownSizeof(xdg_positioner_gravity) != ownSizeof(xdg_positioner_gravity_1073743193):
+    wlr_texture_1073743116)
+  clock_t_1073742750 = (when declared(clock_t):
+    when ownSizeof(clock_t) != ownSizeof(clock_t_1073742749):
+      static :
+        warning("Declaration of " & "clock_t" &
+            " exists but with different size")
+    clock_t
+  else:
+    clock_t_1073742749)
+  xdg_positioner_gravity_1073743185 = (when declared(xdg_positioner_gravity):
+    when ownSizeof(xdg_positioner_gravity) != ownSizeof(xdg_positioner_gravity_1073743184):
       static :
         warning("Declaration of " & "xdg_positioner_gravity" &
             " exists but with different size")
     xdg_positioner_gravity
   else:
-    xdg_positioner_gravity_1073743193)
-  wlr_xdg_surface_1073743140 = (when declared(wlr_xdg_surface):
-    when ownSizeof(wlr_xdg_surface) != ownSizeof(wlr_xdg_surface_1073743139):
+    xdg_positioner_gravity_1073743184)
+  wlr_xdg_surface_1073743131 = (when declared(wlr_xdg_surface):
+    when ownSizeof(wlr_xdg_surface) != ownSizeof(wlr_xdg_surface_1073743130):
       static :
         warning("Declaration of " & "wlr_xdg_surface" &
             " exists but with different size")
     wlr_xdg_surface
   else:
-    wlr_xdg_surface_1073743139)
-  xkb_keycode_t_1073742920 = (when declared(xkb_keycode_t):
-    when ownSizeof(xkb_keycode_t) != ownSizeof(xkb_keycode_t_1073742919):
+    wlr_xdg_surface_1073743130)
+  xkb_keycode_t_1073742911 = (when declared(xkb_keycode_t):
+    when ownSizeof(xkb_keycode_t) != ownSizeof(xkb_keycode_t_1073742910):
       static :
         warning("Declaration of " & "xkb_keycode_t" &
             " exists but with different size")
     xkb_keycode_t
   else:
-    xkb_keycode_t_1073742919)
-  wlr_color_named_primaries_1073743120 = (when declared(
+    xkb_keycode_t_1073742910)
+  wlr_color_named_primaries_1073743111 = (when declared(
       wlr_color_named_primaries):
     when ownSizeof(wlr_color_named_primaries) !=
-        ownSizeof(wlr_color_named_primaries_1073743119):
+        ownSizeof(wlr_color_named_primaries_1073743110):
       static :
         warning("Declaration of " & "wlr_color_named_primaries" &
             " exists but with different size")
     wlr_color_named_primaries
   else:
-    wlr_color_named_primaries_1073743119)
-  wlr_scene_output_state_options_1073743136 = (when declared(
+    wlr_color_named_primaries_1073743110)
+  wlr_scene_output_state_options_1073743127 = (when declared(
       wlr_scene_output_state_options):
     when ownSizeof(wlr_scene_output_state_options) !=
-        ownSizeof(wlr_scene_output_state_options_1073743135):
+        ownSizeof(wlr_scene_output_state_options_1073743126):
       static :
         warning("Declaration of " & "wlr_scene_output_state_options" &
             " exists but with different size")
     wlr_scene_output_state_options
   else:
-    wlr_scene_output_state_options_1073743135)
-  xcb_ewmh_wm_strut_partial_t_1073743258 = (when declared(
+    wlr_scene_output_state_options_1073743126)
+  xcb_ewmh_wm_strut_partial_t_1073743249 = (when declared(
       xcb_ewmh_wm_strut_partial_t):
     when ownSizeof(xcb_ewmh_wm_strut_partial_t) !=
-        ownSizeof(xcb_ewmh_wm_strut_partial_t_1073743257):
+        ownSizeof(xcb_ewmh_wm_strut_partial_t_1073743248):
       static :
         warning("Declaration of " & "xcb_ewmh_wm_strut_partial_t" &
             " exists but with different size")
     xcb_ewmh_wm_strut_partial_t
   else:
-    xcb_ewmh_wm_strut_partial_t_1073743257)
-  wl_list_1073742769 = (when declared(wl_list):
-    when ownSizeof(wl_list) != ownSizeof(wl_list_1073742768):
+    xcb_ewmh_wm_strut_partial_t_1073743248)
+  wl_list_1073742758 = (when declared(wl_list):
+    when ownSizeof(wl_list) != ownSizeof(wl_list_1073742757):
       static :
         warning("Declaration of " & "wl_list" &
             " exists but with different size")
     wl_list
   else:
-    wl_list_1073742768)
-  wlr_seat_touch_grab_1073742994 = (when declared(wlr_seat_touch_grab):
-    when ownSizeof(wlr_seat_touch_grab) != ownSizeof(wlr_seat_touch_grab_1073742993):
+    wl_list_1073742757)
+  wlr_seat_touch_grab_1073742985 = (when declared(wlr_seat_touch_grab):
+    when ownSizeof(wlr_seat_touch_grab) != ownSizeof(wlr_seat_touch_grab_1073742984):
       static :
         warning("Declaration of " & "wlr_seat_touch_grab" &
             " exists but with different size")
     wlr_seat_touch_grab
   else:
-    wlr_seat_touch_grab_1073742993)
-  wlr_subcompositor_1073743160 = (when declared(wlr_subcompositor):
-    when ownSizeof(wlr_subcompositor) != ownSizeof(wlr_subcompositor_1073743159):
+    wlr_seat_touch_grab_1073742984)
+  wlr_subcompositor_1073743151 = (when declared(wlr_subcompositor):
+    when ownSizeof(wlr_subcompositor) != ownSizeof(wlr_subcompositor_1073743150):
       static :
         warning("Declaration of " & "wlr_subcompositor" &
             " exists but with different size")
     wlr_subcompositor
   else:
-    wlr_subcompositor_1073743159)
-  siginfo_t_struct_1073743262 = (when declared(siginfo_t_struct):
-    when ownSizeof(siginfo_t_struct) != ownSizeof(siginfo_t_struct_1073743261):
+    wlr_subcompositor_1073743150)
+  siginfo_t_struct_1073743253 = (when declared(siginfo_t_struct):
+    when ownSizeof(siginfo_t_struct) != ownSizeof(siginfo_t_struct_1073743252):
       static :
         warning("Declaration of " & "siginfo_t_struct" &
             " exists but with different size")
     siginfo_t_struct
   else:
-    siginfo_t_struct_1073743261)
-  xkb_mod_mask_t_1073743294 = (when declared(xkb_mod_mask_t):
-    when ownSizeof(xkb_mod_mask_t) != ownSizeof(xkb_mod_mask_t_1073743293):
+    siginfo_t_struct_1073743252)
+  xkb_mod_mask_t_1073743289 = (when declared(xkb_mod_mask_t):
+    when ownSizeof(xkb_mod_mask_t) != ownSizeof(xkb_mod_mask_t_1073743288):
       static :
         warning("Declaration of " & "xkb_mod_mask_t" &
             " exists but with different size")
     xkb_mod_mask_t
   else:
-    xkb_mod_mask_t_1073743293)
-  wl_keyboard_key_state_1073742797 = (when declared(wl_keyboard_key_state):
-    when ownSizeof(wl_keyboard_key_state) != ownSizeof(wl_keyboard_key_state_1073742796):
+    xkb_mod_mask_t_1073743288)
+  wl_keyboard_key_state_1073742786 = (when declared(wl_keyboard_key_state):
+    when ownSizeof(wl_keyboard_key_state) != ownSizeof(wl_keyboard_key_state_1073742785):
       static :
         warning("Declaration of " & "wl_keyboard_key_state" &
             " exists but with different size")
     wl_keyboard_key_state
   else:
-    wl_keyboard_key_state_1073742796)
-  wlr_presentation_1073743090 = (when declared(wlr_presentation):
-    when ownSizeof(wlr_presentation) != ownSizeof(wlr_presentation_1073743089):
+    wl_keyboard_key_state_1073742785)
+  wlr_presentation_1073743081 = (when declared(wlr_presentation):
+    when ownSizeof(wlr_presentation) != ownSizeof(wlr_presentation_1073743080):
       static :
         warning("Declaration of " & "wlr_presentation" &
             " exists but with different size")
     wlr_presentation
   else:
-    wlr_presentation_1073743089)
-  wlr_pointer_impl_1073742950 = (when declared(wlr_pointer_impl):
-    when ownSizeof(wlr_pointer_impl) != ownSizeof(wlr_pointer_impl_1073742949):
+    wlr_presentation_1073743080)
+  wlr_pointer_impl_1073742941 = (when declared(wlr_pointer_impl):
+    when ownSizeof(wlr_pointer_impl) != ownSizeof(wlr_pointer_impl_1073742940):
       static :
         warning("Declaration of " & "wlr_pointer_impl" &
             " exists but with different size")
     wlr_pointer_impl
   else:
-    wlr_pointer_impl_1073742949)
-  wlr_seat_keyboard_state_1073742974 = (when declared(wlr_seat_keyboard_state):
+    wlr_pointer_impl_1073742940)
+  wlr_seat_keyboard_state_1073742965 = (when declared(wlr_seat_keyboard_state):
     when ownSizeof(wlr_seat_keyboard_state) !=
-        ownSizeof(wlr_seat_keyboard_state_1073742973):
+        ownSizeof(wlr_seat_keyboard_state_1073742964):
       static :
         warning("Declaration of " & "wlr_seat_keyboard_state" &
             " exists but with different size")
     wlr_seat_keyboard_state
   else:
-    wlr_seat_keyboard_state_1073742973)
-  wlr_alpha_modifier_v1_1073742884 = (when declared(wlr_alpha_modifier_v1):
-    when ownSizeof(wlr_alpha_modifier_v1) != ownSizeof(wlr_alpha_modifier_v1_1073742883):
+    wlr_seat_keyboard_state_1073742964)
+  wlr_alpha_modifier_v1_1073742873 = (when declared(wlr_alpha_modifier_v1):
+    when ownSizeof(wlr_alpha_modifier_v1) != ownSizeof(wlr_alpha_modifier_v1_1073742872):
       static :
         warning("Declaration of " & "wlr_alpha_modifier_v1" &
             " exists but with different size")
     wlr_alpha_modifier_v1
   else:
-    wlr_alpha_modifier_v1_1073742883)
-  wlr_xdg_shell_1073743198 = (when declared(wlr_xdg_shell):
-    when ownSizeof(wlr_xdg_shell) != ownSizeof(wlr_xdg_shell_1073743197):
+    wlr_alpha_modifier_v1_1073742872)
+  wlr_xdg_shell_1073743189 = (when declared(wlr_xdg_shell):
+    when ownSizeof(wlr_xdg_shell) != ownSizeof(wlr_xdg_shell_1073743188):
       static :
         warning("Declaration of " & "wlr_xdg_shell" &
             " exists but with different size")
     wlr_xdg_shell
   else:
-    wlr_xdg_shell_1073743197)
-  wlr_drag_grab_type_1073742988 = (when declared(wlr_drag_grab_type):
-    when ownSizeof(wlr_drag_grab_type) != ownSizeof(wlr_drag_grab_type_1073742987):
+    wlr_xdg_shell_1073743188)
+  wlr_drag_grab_type_1073742979 = (when declared(wlr_drag_grab_type):
+    when ownSizeof(wlr_drag_grab_type) != ownSizeof(wlr_drag_grab_type_1073742978):
       static :
         warning("Declaration of " & "wlr_drag_grab_type" &
             " exists but with different size")
     wlr_drag_grab_type
   else:
-    wlr_drag_grab_type_1073742987)
-  wlr_drm_format_1073743284 = (when declared(wlr_drm_format):
-    when ownSizeof(wlr_drm_format) != ownSizeof(wlr_drm_format_1073743283):
+    wlr_drag_grab_type_1073742978)
+  wlr_drm_format_1073743279 = (when declared(wlr_drm_format):
+    when ownSizeof(wlr_drm_format) != ownSizeof(wlr_drm_format_1073743278):
       static :
         warning("Declaration of " & "wlr_drm_format" &
             " exists but with different size")
     wlr_drm_format
   else:
-    wlr_drm_format_1073743283)
-  wlr_pointer_constraint_v1_1073743082 = (when declared(
+    wlr_drm_format_1073743278)
+  wlr_pointer_constraint_v1_1073743073 = (when declared(
       wlr_pointer_constraint_v1):
     when ownSizeof(wlr_pointer_constraint_v1) !=
-        ownSizeof(wlr_pointer_constraint_v1_1073743081):
+        ownSizeof(wlr_pointer_constraint_v1_1073743072):
       static :
         warning("Declaration of " & "wlr_pointer_constraint_v1" &
             " exists but with different size")
     wlr_pointer_constraint_v1
   else:
-    wlr_pointer_constraint_v1_1073743081)
-  compiler_dev_t_1073743310 = (when declared(compiler_dev_t):
-    when ownSizeof(compiler_dev_t) != ownSizeof(compiler_dev_t_1073743309):
+    wlr_pointer_constraint_v1_1073743072)
+  compiler_dev_t_1073743305 = (when declared(compiler_dev_t):
+    when ownSizeof(compiler_dev_t) != ownSizeof(compiler_dev_t_1073743304):
       static :
         warning("Declaration of " & "compiler_dev_t" &
             " exists but with different size")
     compiler_dev_t
   else:
-    compiler_dev_t_1073743309)
-  wlr_primary_selection_source_1073742968 = (when declared(
+    compiler_dev_t_1073743304)
+  wlr_primary_selection_source_1073742959 = (when declared(
       wlr_primary_selection_source):
     when ownSizeof(wlr_primary_selection_source) !=
-        ownSizeof(wlr_primary_selection_source_1073742967):
+        ownSizeof(wlr_primary_selection_source_1073742958):
       static :
         warning("Declaration of " & "wlr_primary_selection_source" &
             " exists but with different size")
     wlr_primary_selection_source
   else:
-    wlr_primary_selection_source_1073742967)
-  wl_output_transform_1073742799 = (when declared(wl_output_transform):
-    when ownSizeof(wl_output_transform) != ownSizeof(wl_output_transform_1073742798):
+    wlr_primary_selection_source_1073742958)
+  wl_output_transform_1073742788 = (when declared(wl_output_transform):
+    when ownSizeof(wl_output_transform) != ownSizeof(wl_output_transform_1073742787):
       static :
         warning("Declaration of " & "wl_output_transform" &
             " exists but with different size")
     wl_output_transform
   else:
-    wl_output_transform_1073742798)
-  wlr_scene_output_1073743114 = (when declared(wlr_scene_output):
-    when ownSizeof(wlr_scene_output) != ownSizeof(wlr_scene_output_1073743113):
+    wl_output_transform_1073742787)
+  wlr_scene_output_1073743105 = (when declared(wlr_scene_output):
+    when ownSizeof(wlr_scene_output) != ownSizeof(wlr_scene_output_1073743104):
       static :
         warning("Declaration of " & "wlr_scene_output" &
             " exists but with different size")
     wlr_scene_output
   else:
-    wlr_scene_output_1073743113)
-  wlr_xdg_decoration_manager_v1_1073743226 = (when declared(
+    wlr_scene_output_1073743104)
+  wlr_xdg_decoration_manager_v1_1073743217 = (when declared(
       wlr_xdg_decoration_manager_v1):
     when ownSizeof(wlr_xdg_decoration_manager_v1) !=
-        ownSizeof(wlr_xdg_decoration_manager_v1_1073743225):
+        ownSizeof(wlr_xdg_decoration_manager_v1_1073743216):
       static :
         warning("Declaration of " & "wlr_xdg_decoration_manager_v1" &
             " exists but with different size")
     wlr_xdg_decoration_manager_v1
   else:
-    wlr_xdg_decoration_manager_v1_1073743225)
-  wlr_xwayland_1073743240 = (when declared(wlr_xwayland):
-    when ownSizeof(wlr_xwayland) != ownSizeof(wlr_xwayland_1073743239):
+    wlr_xdg_decoration_manager_v1_1073743216)
+  wlr_xwayland_1073743231 = (when declared(wlr_xwayland):
+    when ownSizeof(wlr_xwayland) != ownSizeof(wlr_xwayland_1073743230):
       static :
         warning("Declaration of " & "wlr_xwayland" &
             " exists but with different size")
     wlr_xwayland
   else:
-    wlr_xwayland_1073743239)
-  wl_resource_destroy_func_t_1073743282 = (when declared(
-      wl_resource_destroy_func_t):
-    when ownSizeof(wl_resource_destroy_func_t) !=
-        ownSizeof(wl_resource_destroy_func_t_1073743281):
+    wlr_xwayland_1073743230)
+  compiler_ssize_t_1073743271 = (when declared(compiler_ssize_t):
+    when ownSizeof(compiler_ssize_t) != ownSizeof(compiler_ssize_t_1073743270):
       static :
-        warning("Declaration of " & "wl_resource_destroy_func_t" &
+        warning("Declaration of " & "compiler_ssize_t" &
             " exists but with different size")
-    wl_resource_destroy_func_t
+    compiler_ssize_t
   else:
-    wl_resource_destroy_func_t_1073743281)
-  wlr_pointer_button_event_1073742956 = (when declared(wlr_pointer_button_event):
+    compiler_ssize_t_1073743270)
+  wlr_pointer_button_event_1073742947 = (when declared(wlr_pointer_button_event):
     when ownSizeof(wlr_pointer_button_event) !=
-        ownSizeof(wlr_pointer_button_event_1073742955):
+        ownSizeof(wlr_pointer_button_event_1073742946):
       static :
         warning("Declaration of " & "wlr_pointer_button_event" &
             " exists but with different size")
     wlr_pointer_button_event
   else:
-    wlr_pointer_button_event_1073742955)
-  sigaction_1073742751 = (when declared(sigaction):
-    when ownSizeof(sigaction) != ownSizeof(sigaction_1073742750):
+    wlr_pointer_button_event_1073742946)
+  wl_resource_destroy_func_t_1073743277 = (when declared(
+      wl_resource_destroy_func_t):
+    when ownSizeof(wl_resource_destroy_func_t) !=
+        ownSizeof(wl_resource_destroy_func_t_1073743276):
+      static :
+        warning("Declaration of " & "wl_resource_destroy_func_t" &
+            " exists but with different size")
+    wl_resource_destroy_func_t
+  else:
+    wl_resource_destroy_func_t_1073743276)
+  sigaction_1073742736 = (when declared(sigaction):
+    when ownSizeof(sigaction) != ownSizeof(sigaction_1073742735):
       static :
         warning("Declaration of " & "sigaction" &
             " exists but with different size")
     sigaction
   else:
-    sigaction_1073742750)
-  wlr_linux_dmabuf_v1_1073743060 = (when declared(wlr_linux_dmabuf_v1):
-    when ownSizeof(wlr_linux_dmabuf_v1) != ownSizeof(wlr_linux_dmabuf_v1_1073743059):
+    sigaction_1073742735)
+  wlr_linux_dmabuf_v1_1073743051 = (when declared(wlr_linux_dmabuf_v1):
+    when ownSizeof(wlr_linux_dmabuf_v1) != ownSizeof(wlr_linux_dmabuf_v1_1073743050):
       static :
         warning("Declaration of " & "wlr_linux_dmabuf_v1" &
             " exists but with different size")
     wlr_linux_dmabuf_v1
   else:
-    wlr_linux_dmabuf_v1_1073743059)
-  wlr_output_power_manager_v1_1073743074 = (when declared(
+    wlr_linux_dmabuf_v1_1073743050)
+  wlr_output_power_manager_v1_1073743065 = (when declared(
       wlr_output_power_manager_v1):
     when ownSizeof(wlr_output_power_manager_v1) !=
-        ownSizeof(wlr_output_power_manager_v1_1073743073):
+        ownSizeof(wlr_output_power_manager_v1_1073743064):
       static :
         warning("Declaration of " & "wlr_output_power_manager_v1" &
             " exists but with different size")
     wlr_output_power_manager_v1
   else:
-    wlr_output_power_manager_v1_1073743073)
-  wlr_output_adaptive_sync_status_1073742866 = (when declared(
+    wlr_output_power_manager_v1_1073743064)
+  wlr_output_adaptive_sync_status_1073742855 = (when declared(
       wlr_output_adaptive_sync_status):
     when ownSizeof(wlr_output_adaptive_sync_status) !=
-        ownSizeof(wlr_output_adaptive_sync_status_1073742865):
+        ownSizeof(wlr_output_adaptive_sync_status_1073742854):
       static :
         warning("Declaration of " & "wlr_output_adaptive_sync_status" &
             " exists but with different size")
     wlr_output_adaptive_sync_status
   else:
-    wlr_output_adaptive_sync_status_1073742865)
-  wlr_pointer_motion_event_1073742952 = (when declared(wlr_pointer_motion_event):
+    wlr_output_adaptive_sync_status_1073742854)
+  wlr_pointer_motion_event_1073742943 = (when declared(wlr_pointer_motion_event):
     when ownSizeof(wlr_pointer_motion_event) !=
-        ownSizeof(wlr_pointer_motion_event_1073742951):
+        ownSizeof(wlr_pointer_motion_event_1073742942):
       static :
         warning("Declaration of " & "wlr_pointer_motion_event" &
             " exists but with different size")
     wlr_pointer_motion_event
   else:
-    wlr_pointer_motion_event_1073742951)
-  wlr_addon_set_1073742842 = (when declared(wlr_addon_set):
-    when ownSizeof(wlr_addon_set) != ownSizeof(wlr_addon_set_1073742841):
+    wlr_pointer_motion_event_1073742942)
+  wlr_addon_set_1073742831 = (when declared(wlr_addon_set):
+    when ownSizeof(wlr_addon_set) != ownSizeof(wlr_addon_set_1073742830):
       static :
         warning("Declaration of " & "wlr_addon_set" &
             " exists but with different size")
     wlr_addon_set
   else:
-    wlr_addon_set_1073742841)
-  libinput_config_send_events_mode_1073742818 = (when declared(
+    wlr_addon_set_1073742830)
+  libinput_config_send_events_mode_1073742807 = (when declared(
       libinput_config_send_events_mode):
     when ownSizeof(libinput_config_send_events_mode) !=
-        ownSizeof(libinput_config_send_events_mode_1073742817):
+        ownSizeof(libinput_config_send_events_mode_1073742806):
       static :
         warning("Declaration of " & "libinput_config_send_events_mode" &
             " exists but with different size")
     libinput_config_send_events_mode
   else:
-    libinput_config_send_events_mode_1073742817)
-  xkb_context_flags_1073742930 = (when declared(xkb_context_flags):
-    when ownSizeof(xkb_context_flags) != ownSizeof(xkb_context_flags_1073742929):
+    libinput_config_send_events_mode_1073742806)
+  xkb_context_flags_1073742921 = (when declared(xkb_context_flags):
+    when ownSizeof(xkb_context_flags) != ownSizeof(xkb_context_flags_1073742920):
       static :
         warning("Declaration of " & "xkb_context_flags" &
             " exists but with different size")
     xkb_context_flags
   else:
-    xkb_context_flags_1073742929)
-  wlr_scene_layer_surface_v1_1073743134 = (when declared(
+    xkb_context_flags_1073742920)
+  wlr_scene_layer_surface_v1_1073743125 = (when declared(
       wlr_scene_layer_surface_v1):
     when ownSizeof(wlr_scene_layer_surface_v1) !=
-        ownSizeof(wlr_scene_layer_surface_v1_1073743133):
+        ownSizeof(wlr_scene_layer_surface_v1_1073743124):
       static :
         warning("Declaration of " & "wlr_scene_layer_surface_v1" &
             " exists but with different size")
     wlr_scene_layer_surface_v1
   else:
-    wlr_scene_layer_surface_v1_1073743133)
-  wlr_output_layout_output_1073742900 = (when declared(wlr_output_layout_output):
+    wlr_scene_layer_surface_v1_1073743124)
+  wlr_output_layout_output_1073742891 = (when declared(wlr_output_layout_output):
     when ownSizeof(wlr_output_layout_output) !=
-        ownSizeof(wlr_output_layout_output_1073742899):
+        ownSizeof(wlr_output_layout_output_1073742890):
       static :
         warning("Declaration of " & "wlr_output_layout_output" &
             " exists but with different size")
     wlr_output_layout_output
   else:
-    wlr_output_layout_output_1073742899)
-  wlr_edges_1073743046 = (when declared(wlr_edges):
-    when ownSizeof(wlr_edges) != ownSizeof(wlr_edges_1073743045):
+    wlr_output_layout_output_1073742890)
+  wlr_edges_1073743037 = (when declared(wlr_edges):
+    when ownSizeof(wlr_edges) != ownSizeof(wlr_edges_1073743036):
       static :
         warning("Declaration of " & "wlr_edges" &
             " exists but with different size")
     wlr_edges
   else:
-    wlr_edges_1073743045)
-  wlr_seat_pointer_request_set_cursor_event_1073742978 = (when declared(
+    wlr_edges_1073743036)
+  wlr_seat_pointer_request_set_cursor_event_1073742969 = (when declared(
       wlr_seat_pointer_request_set_cursor_event):
     when ownSizeof(wlr_seat_pointer_request_set_cursor_event) !=
-        ownSizeof(wlr_seat_pointer_request_set_cursor_event_1073742977):
+        ownSizeof(wlr_seat_pointer_request_set_cursor_event_1073742968):
       static :
         warning("Declaration of " & "wlr_seat_pointer_request_set_cursor_event" &
             " exists but with different size")
     wlr_seat_pointer_request_set_cursor_event
   else:
-    wlr_seat_pointer_request_set_cursor_event_1073742977)
-  libinput_config_tap_state_1073742801 = (when declared(
+    wlr_seat_pointer_request_set_cursor_event_1073742968)
+  libinput_config_tap_state_1073742790 = (when declared(
       libinput_config_tap_state):
     when ownSizeof(libinput_config_tap_state) !=
-        ownSizeof(libinput_config_tap_state_1073742800):
+        ownSizeof(libinput_config_tap_state_1073742789):
       static :
         warning("Declaration of " & "libinput_config_tap_state" &
             " exists but with different size")
     libinput_config_tap_state
   else:
-    libinput_config_tap_state_1073742800)
-  libinput_config_middle_emulation_state_1073742824 = (when declared(
+    libinput_config_tap_state_1073742789)
+  libinput_config_middle_emulation_state_1073742813 = (when declared(
       libinput_config_middle_emulation_state):
     when ownSizeof(libinput_config_middle_emulation_state) !=
-        ownSizeof(libinput_config_middle_emulation_state_1073742823):
+        ownSizeof(libinput_config_middle_emulation_state_1073742812):
       static :
         warning("Declaration of " & "libinput_config_middle_emulation_state" &
             " exists but with different size")
     libinput_config_middle_emulation_state
   else:
-    libinput_config_middle_emulation_state_1073742823)
-  wlr_ext_image_capture_source_v1_1073743006 = (when declared(
+    libinput_config_middle_emulation_state_1073742812)
+  wlr_ext_image_capture_source_v1_1073742997 = (when declared(
       wlr_ext_image_capture_source_v1):
     when ownSizeof(wlr_ext_image_capture_source_v1) !=
-        ownSizeof(wlr_ext_image_capture_source_v1_1073743005):
+        ownSizeof(wlr_ext_image_capture_source_v1_1073742996):
       static :
         warning("Declaration of " & "wlr_ext_image_capture_source_v1" &
             " exists but with different size")
     wlr_ext_image_capture_source_v1
   else:
-    wlr_ext_image_capture_source_v1_1073743005)
-  wlr_fractional_scale_manager_v1_1073743026 = (when declared(
+    wlr_ext_image_capture_source_v1_1073742996)
+  ssize_t_1073742756 = (when declared(ssize_t):
+    when ownSizeof(ssize_t) != ownSizeof(ssize_t_1073742755):
+      static :
+        warning("Declaration of " & "ssize_t" &
+            " exists but with different size")
+    ssize_t
+  else:
+    ssize_t_1073742755)
+  wlr_fractional_scale_manager_v1_1073743017 = (when declared(
       wlr_fractional_scale_manager_v1):
     when ownSizeof(wlr_fractional_scale_manager_v1) !=
-        ownSizeof(wlr_fractional_scale_manager_v1_1073743025):
+        ownSizeof(wlr_fractional_scale_manager_v1_1073743016):
       static :
         warning("Declaration of " & "wlr_fractional_scale_manager_v1" &
             " exists but with different size")
     wlr_fractional_scale_manager_v1
   else:
-    wlr_fractional_scale_manager_v1_1073743025)
-  wlr_log_importance_1073743234 = (when declared(wlr_log_importance):
-    when ownSizeof(wlr_log_importance) != ownSizeof(wlr_log_importance_1073743233):
+    wlr_fractional_scale_manager_v1_1073743016)
+  wlr_log_importance_1073743225 = (when declared(wlr_log_importance):
+    when ownSizeof(wlr_log_importance) != ownSizeof(wlr_log_importance_1073743224):
       static :
         warning("Declaration of " & "wlr_log_importance" &
             " exists but with different size")
     wlr_log_importance
   else:
-    wlr_log_importance_1073743233)
-  pixman_region32_data_t_1073743342 = (when declared(pixman_region32_data_t):
-    when ownSizeof(pixman_region32_data_t) != ownSizeof(pixman_region32_data_t_1073743341):
+    wlr_log_importance_1073743224)
+  pixman_region32_data_t_1073743335 = (when declared(pixman_region32_data_t):
+    when ownSizeof(pixman_region32_data_t) != ownSizeof(pixman_region32_data_t_1073743334):
       static :
         warning("Declaration of " & "pixman_region32_data_t" &
             " exists but with different size")
     pixman_region32_data_t
   else:
-    pixman_region32_data_t_1073743341)
-  wlr_drm_format_set_1073742836 = (when declared(wlr_drm_format_set):
-    when ownSizeof(wlr_drm_format_set) != ownSizeof(wlr_drm_format_set_1073742835):
+    pixman_region32_data_t_1073743334)
+  wlr_drm_format_set_1073742825 = (when declared(wlr_drm_format_set):
+    when ownSizeof(wlr_drm_format_set) != ownSizeof(wlr_drm_format_set_1073742824):
       static :
         warning("Declaration of " & "wlr_drm_format_set" &
             " exists but with different size")
     wlr_drm_format_set
   else:
-    wlr_drm_format_set_1073742835)
-  wlr_virtual_pointer_v1_new_pointer_event_1073743180 = (when declared(
+    wlr_drm_format_set_1073742824)
+  wlr_virtual_pointer_v1_new_pointer_event_1073743171 = (when declared(
       wlr_virtual_pointer_v1_new_pointer_event):
     when ownSizeof(wlr_virtual_pointer_v1_new_pointer_event) !=
-        ownSizeof(wlr_virtual_pointer_v1_new_pointer_event_1073743179):
+        ownSizeof(wlr_virtual_pointer_v1_new_pointer_event_1073743170):
       static :
         warning("Declaration of " & "wlr_virtual_pointer_v1_new_pointer_event" &
             " exists but with different size")
     wlr_virtual_pointer_v1_new_pointer_event
   else:
-    wlr_virtual_pointer_v1_new_pointer_event_1073743179)
-  wl_seat_capability_1073742791 = (when declared(wl_seat_capability):
-    when ownSizeof(wl_seat_capability) != ownSizeof(wl_seat_capability_1073742790):
+    wlr_virtual_pointer_v1_new_pointer_event_1073743170)
+  wl_seat_capability_1073742780 = (when declared(wl_seat_capability):
+    when ownSizeof(wl_seat_capability) != ownSizeof(wl_seat_capability_1073742779):
       static :
         warning("Declaration of " & "wl_seat_capability" &
             " exists but with different size")
     wl_seat_capability
   else:
-    wl_seat_capability_1073742790)
-  wlr_input_device_1073742880 = (when declared(wlr_input_device):
-    when ownSizeof(wlr_input_device) != ownSizeof(wlr_input_device_1073742879):
+    wl_seat_capability_1073742779)
+  wlr_input_device_1073742869 = (when declared(wlr_input_device):
+    when ownSizeof(wlr_input_device) != ownSizeof(wlr_input_device_1073742868):
       static :
         warning("Declaration of " & "wlr_input_device" &
             " exists but with different size")
     wlr_input_device
   else:
-    wlr_input_device_1073742879)
-  wp_cursor_shape_device_v1_shape_1073742916 = (when declared(
+    wlr_input_device_1073742868)
+  wp_cursor_shape_device_v1_shape_1073742907 = (when declared(
       wp_cursor_shape_device_v1_shape):
     when ownSizeof(wp_cursor_shape_device_v1_shape) !=
-        ownSizeof(wp_cursor_shape_device_v1_shape_1073742915):
+        ownSizeof(wp_cursor_shape_device_v1_shape_1073742906):
       static :
         warning("Declaration of " & "wp_cursor_shape_device_v1_shape" &
             " exists but with different size")
     wp_cursor_shape_device_v1_shape
   else:
-    wp_cursor_shape_device_v1_shape_1073742915)
-  wlr_xdg_surface_role_1073743208 = (when declared(wlr_xdg_surface_role):
-    when ownSizeof(wlr_xdg_surface_role) != ownSizeof(wlr_xdg_surface_role_1073743207):
+    wp_cursor_shape_device_v1_shape_1073742906)
+  wlr_xdg_surface_role_1073743199 = (when declared(wlr_xdg_surface_role):
+    when ownSizeof(wlr_xdg_surface_role) != ownSizeof(wlr_xdg_surface_role_1073743198):
       static :
         warning("Declaration of " & "wlr_xdg_surface_role" &
             " exists but with different size")
     wlr_xdg_surface_role
   else:
-    wlr_xdg_surface_role_1073743207)
-  xcb_size_hints_t_struct_1073743328 = (when declared(xcb_size_hints_t_struct):
+    wlr_xdg_surface_role_1073743198)
+  xcb_size_hints_t_struct_1073743323 = (when declared(xcb_size_hints_t_struct):
     when ownSizeof(xcb_size_hints_t_struct) !=
-        ownSizeof(xcb_size_hints_t_struct_1073743327):
+        ownSizeof(xcb_size_hints_t_struct_1073743322):
       static :
         warning("Declaration of " & "xcb_size_hints_t_struct" &
             " exists but with different size")
     xcb_size_hints_t_struct
   else:
-    xcb_size_hints_t_struct_1073743327)
-  wlr_text_input_v3_features_1073743162 = (when declared(
+    xcb_size_hints_t_struct_1073743322)
+  wlr_text_input_v3_features_1073743153 = (when declared(
       wlr_text_input_v3_features):
     when ownSizeof(wlr_text_input_v3_features) !=
-        ownSizeof(wlr_text_input_v3_features_1073743161):
+        ownSizeof(wlr_text_input_v3_features_1073743152):
       static :
         warning("Declaration of " & "wlr_text_input_v3_features" &
             " exists but with different size")
     wlr_text_input_v3_features
   else:
-    wlr_text_input_v3_features_1073743161)
-  wlr_session_lock_v1_1073743150 = (when declared(wlr_session_lock_v1):
-    when ownSizeof(wlr_session_lock_v1) != ownSizeof(wlr_session_lock_v1_1073743149):
+    wlr_text_input_v3_features_1073743152)
+  wlr_session_lock_v1_1073743141 = (when declared(wlr_session_lock_v1):
+    when ownSizeof(wlr_session_lock_v1) != ownSizeof(wlr_session_lock_v1_1073743140):
       static :
         warning("Declaration of " & "wlr_session_lock_v1" &
             " exists but with different size")
     wlr_session_lock_v1
   else:
-    wlr_session_lock_v1_1073743149)
-  zwp_pointer_constraints_v1_lifetime_1073743086 = (when declared(
+    wlr_session_lock_v1_1073743140)
+  zwp_pointer_constraints_v1_lifetime_1073743077 = (when declared(
       zwp_pointer_constraints_v1_lifetime):
     when ownSizeof(zwp_pointer_constraints_v1_lifetime) !=
-        ownSizeof(zwp_pointer_constraints_v1_lifetime_1073743085):
+        ownSizeof(zwp_pointer_constraints_v1_lifetime_1073743076):
       static :
         warning("Declaration of " & "zwp_pointer_constraints_v1_lifetime" &
             " exists but with different size")
     zwp_pointer_constraints_v1_lifetime
   else:
-    zwp_pointer_constraints_v1_lifetime_1073743085)
-  wlr_xdg_popup_configure_1073743204 = (when declared(wlr_xdg_popup_configure):
+    zwp_pointer_constraints_v1_lifetime_1073743076)
+  wlr_xdg_popup_configure_1073743195 = (when declared(wlr_xdg_popup_configure):
     when ownSizeof(wlr_xdg_popup_configure) !=
-        ownSizeof(wlr_xdg_popup_configure_1073743203):
+        ownSizeof(wlr_xdg_popup_configure_1073743194):
       static :
         warning("Declaration of " & "wlr_xdg_popup_configure" &
             " exists but with different size")
     wlr_xdg_popup_configure
   else:
-    wlr_xdg_popup_configure_1073743203)
-  wl_interface_1073742781 = (when declared(wl_interface):
-    when ownSizeof(wl_interface) != ownSizeof(wl_interface_1073742780):
+    wlr_xdg_popup_configure_1073743194)
+  wl_interface_1073742770 = (when declared(wl_interface):
+    when ownSizeof(wl_interface) != ownSizeof(wl_interface_1073742769):
       static :
         warning("Declaration of " & "wl_interface" &
             " exists but with different size")
     wl_interface
   else:
-    wl_interface_1073742780)
-  wlr_color_primaries_1073742864 = (when declared(wlr_color_primaries):
-    when ownSizeof(wlr_color_primaries) != ownSizeof(wlr_color_primaries_1073742863):
+    wl_interface_1073742769)
+  wlr_color_primaries_1073742853 = (when declared(wlr_color_primaries):
+    when ownSizeof(wlr_color_primaries) != ownSizeof(wlr_color_primaries_1073742852):
       static :
         warning("Declaration of " & "wlr_color_primaries" &
             " exists but with different size")
     wlr_color_primaries
   else:
-    wlr_color_primaries_1073742863)
-  wlr_scene_node_type_1073743096 = (when declared(wlr_scene_node_type):
-    when ownSizeof(wlr_scene_node_type) != ownSizeof(wlr_scene_node_type_1073743095):
+    wlr_color_primaries_1073742852)
+  wlr_scene_node_type_1073743087 = (when declared(wlr_scene_node_type):
+    when ownSizeof(wlr_scene_node_type) != ownSizeof(wlr_scene_node_type_1073743086):
       static :
         warning("Declaration of " & "wlr_scene_node_type" &
             " exists but with different size")
     wlr_scene_node_type
   else:
-    wlr_scene_node_type_1073743095)
-  wlr_keyboard_1073742936 = (when declared(wlr_keyboard):
-    when ownSizeof(wlr_keyboard) != ownSizeof(wlr_keyboard_1073742935):
+    wlr_scene_node_type_1073743086)
+  wlr_keyboard_1073742927 = (when declared(wlr_keyboard):
+    when ownSizeof(wlr_keyboard) != ownSizeof(wlr_keyboard_1073742926):
       static :
         warning("Declaration of " & "wlr_keyboard" &
             " exists but with different size")
     wlr_keyboard
   else:
-    wlr_keyboard_1073742935)
-  div_t_1073742763 = (when declared(div_t):
-    when ownSizeof(div_t) != ownSizeof(div_t_1073742762):
+    wlr_keyboard_1073742926)
+  div_t_1073742748 = (when declared(div_t):
+    when ownSizeof(div_t) != ownSizeof(div_t_1073742747):
       static :
         warning("Declaration of " & "div_t" & " exists but with different size")
     div_t
   else:
-    div_t_1073742762)
-  wlr_serial_range_1073743344 = (when declared(wlr_serial_range):
-    when ownSizeof(wlr_serial_range) != ownSizeof(wlr_serial_range_1073743343):
+    div_t_1073742747)
+  wlr_serial_range_1073743337 = (when declared(wlr_serial_range):
+    when ownSizeof(wlr_serial_range) != ownSizeof(wlr_serial_range_1073743336):
       static :
         warning("Declaration of " & "wlr_serial_range" &
             " exists but with different size")
     wlr_serial_range
   else:
-    wlr_serial_range_1073743343)
-  wlr_log_func_t_1073743236 = (when declared(wlr_log_func_t):
-    when ownSizeof(wlr_log_func_t) != ownSizeof(wlr_log_func_t_1073743235):
+    wlr_serial_range_1073743336)
+  wlr_log_func_t_1073743227 = (when declared(wlr_log_func_t):
+    when ownSizeof(wlr_log_func_t) != ownSizeof(wlr_log_func_t_1073743226):
       static :
         warning("Declaration of " & "wlr_log_func_t" &
             " exists but with different size")
     wlr_log_func_t
   else:
-    wlr_log_func_t_1073743235)
-  libinput_config_accel_profile_1073742820 = (when declared(
+    wlr_log_func_t_1073743226)
+  libinput_config_accel_profile_1073742809 = (when declared(
       libinput_config_accel_profile):
     when ownSizeof(libinput_config_accel_profile) !=
-        ownSizeof(libinput_config_accel_profile_1073742819):
+        ownSizeof(libinput_config_accel_profile_1073742808):
       static :
         warning("Declaration of " & "libinput_config_accel_profile" &
             " exists but with different size")
     libinput_config_accel_profile
   else:
-    libinput_config_accel_profile_1073742819)
-  wlr_xdg_toplevel_decoration_v1_state_1073743230 = (when declared(
+    libinput_config_accel_profile_1073742808)
+  wlr_xdg_toplevel_decoration_v1_state_1073743221 = (when declared(
       wlr_xdg_toplevel_decoration_v1_state):
     when ownSizeof(wlr_xdg_toplevel_decoration_v1_state) !=
-        ownSizeof(wlr_xdg_toplevel_decoration_v1_state_1073743229):
+        ownSizeof(wlr_xdg_toplevel_decoration_v1_state_1073743220):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_decoration_v1_state" &
             " exists but with different size")
     wlr_xdg_toplevel_decoration_v1_state
   else:
-    wlr_xdg_toplevel_decoration_v1_state_1073743229)
-  FILE_1073742757 = (when declared(FILE):
-    when ownSizeof(FILE) != ownSizeof(FILE_1073742756):
+    wlr_xdg_toplevel_decoration_v1_state_1073743220)
+  FILE_1073742742 = (when declared(FILE):
+    when ownSizeof(FILE) != ownSizeof(FILE_1073742741):
       static :
         warning("Declaration of " & "FILE" & " exists but with different size")
     FILE
   else:
-    FILE_1073742756)
-  wlr_box_1073742830 = (when declared(wlr_box):
-    when ownSizeof(wlr_box) != ownSizeof(wlr_box_1073742829):
+    FILE_1073742741)
+  wlr_box_1073742819 = (when declared(wlr_box):
+    when ownSizeof(wlr_box) != ownSizeof(wlr_box_1073742818):
       static :
         warning("Declaration of " & "wlr_box" &
             " exists but with different size")
     wlr_box
   else:
-    wlr_box_1073742829)
-  wlr_xdg_positioner_rules_1073743200 = (when declared(wlr_xdg_positioner_rules):
+    wlr_box_1073742818)
+  wlr_xdg_positioner_rules_1073743191 = (when declared(wlr_xdg_positioner_rules):
     when ownSizeof(wlr_xdg_positioner_rules) !=
-        ownSizeof(wlr_xdg_positioner_rules_1073743199):
+        ownSizeof(wlr_xdg_positioner_rules_1073743190):
       static :
         warning("Declaration of " & "wlr_xdg_positioner_rules" &
             " exists but with different size")
     wlr_xdg_positioner_rules
   else:
-    wlr_xdg_positioner_rules_1073743199)
-  wl_message_1073743278 = (when declared(wl_message):
-    when ownSizeof(wl_message) != ownSizeof(wl_message_1073743277):
+    wlr_xdg_positioner_rules_1073743190)
+  wl_message_1073743273 = (when declared(wl_message):
+    when ownSizeof(wl_message) != ownSizeof(wl_message_1073743272):
       static :
         warning("Declaration of " & "wl_message" &
             " exists but with different size")
     wl_message
   else:
-    wl_message_1073743277)
-  wlr_output_event_present_1073742872 = (when declared(wlr_output_event_present):
+    wl_message_1073743272)
+  wlr_output_event_present_1073742861 = (when declared(wlr_output_event_present):
     when ownSizeof(wlr_output_event_present) !=
-        ownSizeof(wlr_output_event_present_1073742871):
+        ownSizeof(wlr_output_event_present_1073742860):
       static :
         warning("Declaration of " & "wlr_output_event_present" &
             " exists but with different size")
     wlr_output_event_present
   else:
-    wlr_output_event_present_1073742871)
-  wlr_seat_pointer_button_1073743302 = (when declared(wlr_seat_pointer_button):
+    wlr_output_event_present_1073742860)
+  wlr_seat_pointer_button_1073743297 = (when declared(wlr_seat_pointer_button):
     when ownSizeof(wlr_seat_pointer_button) !=
-        ownSizeof(wlr_seat_pointer_button_1073743301):
+        ownSizeof(wlr_seat_pointer_button_1073743296):
       static :
         warning("Declaration of " & "wlr_seat_pointer_button" &
             " exists but with different size")
     wlr_seat_pointer_button
   else:
-    wlr_seat_pointer_button_1073743301)
-  wlr_virtual_keyboard_manager_v1_1073743172 = (when declared(
+    wlr_seat_pointer_button_1073743296)
+  wlr_virtual_keyboard_manager_v1_1073743163 = (when declared(
       wlr_virtual_keyboard_manager_v1):
     when ownSizeof(wlr_virtual_keyboard_manager_v1) !=
-        ownSizeof(wlr_virtual_keyboard_manager_v1_1073743171):
+        ownSizeof(wlr_virtual_keyboard_manager_v1_1073743162):
       static :
         warning("Declaration of " & "wlr_virtual_keyboard_manager_v1" &
             " exists but with different size")
     wlr_virtual_keyboard_manager_v1
   else:
-    wlr_virtual_keyboard_manager_v1_1073743171)
-  wlr_keyboard_grab_interface_1073743304 = (when declared(
+    wlr_virtual_keyboard_manager_v1_1073743162)
+  wlr_keyboard_grab_interface_1073743299 = (when declared(
       wlr_keyboard_grab_interface):
     when ownSizeof(wlr_keyboard_grab_interface) !=
-        ownSizeof(wlr_keyboard_grab_interface_1073743303):
+        ownSizeof(wlr_keyboard_grab_interface_1073743298):
       static :
         warning("Declaration of " & "wlr_keyboard_grab_interface" &
             " exists but with different size")
     wlr_keyboard_grab_interface
   else:
-    wlr_keyboard_grab_interface_1073743303)
-  wlr_ext_data_control_manager_v1_1073743004 = (when declared(
+    wlr_keyboard_grab_interface_1073743298)
+  wlr_ext_data_control_manager_v1_1073742995 = (when declared(
       wlr_ext_data_control_manager_v1):
     when ownSizeof(wlr_ext_data_control_manager_v1) !=
-        ownSizeof(wlr_ext_data_control_manager_v1_1073743003):
+        ownSizeof(wlr_ext_data_control_manager_v1_1073742994):
       static :
         warning("Declaration of " & "wlr_ext_data_control_manager_v1" &
             " exists but with different size")
     wlr_ext_data_control_manager_v1
   else:
-    wlr_ext_data_control_manager_v1_1073743003)
-  wlr_surface_synced_impl_1073743316 = (when declared(wlr_surface_synced_impl):
+    wlr_ext_data_control_manager_v1_1073742994)
+  wlr_surface_synced_impl_1073743311 = (when declared(wlr_surface_synced_impl):
     when ownSizeof(wlr_surface_synced_impl) !=
-        ownSizeof(wlr_surface_synced_impl_1073743315):
+        ownSizeof(wlr_surface_synced_impl_1073743310):
       static :
         warning("Declaration of " & "wlr_surface_synced_impl" &
             " exists but with different size")
     wlr_surface_synced_impl
   else:
-    wlr_surface_synced_impl_1073743315)
-  wlr_input_method_v2_state_1073743038 = (when declared(
+    wlr_surface_synced_impl_1073743310)
+  wlr_input_method_v2_state_1073743029 = (when declared(
       wlr_input_method_v2_state):
     when ownSizeof(wlr_input_method_v2_state) !=
-        ownSizeof(wlr_input_method_v2_state_1073743037):
+        ownSizeof(wlr_input_method_v2_state_1073743028):
       static :
         warning("Declaration of " & "wlr_input_method_v2_state" &
             " exists but with different size")
     wlr_input_method_v2_state
   else:
-    wlr_input_method_v2_state_1073743037)
-  wlr_xdg_activation_v1_1073743186 = (when declared(wlr_xdg_activation_v1):
-    when ownSizeof(wlr_xdg_activation_v1) != ownSizeof(wlr_xdg_activation_v1_1073743185):
+    wlr_input_method_v2_state_1073743028)
+  wlr_xdg_activation_v1_1073743177 = (when declared(wlr_xdg_activation_v1):
+    when ownSizeof(wlr_xdg_activation_v1) != ownSizeof(wlr_xdg_activation_v1_1073743176):
       static :
         warning("Declaration of " & "wlr_xdg_activation_v1" &
             " exists but with different size")
     wlr_xdg_activation_v1
   else:
-    wlr_xdg_activation_v1_1073743185)
-  libinput_config_status_1073742803 = (when declared(libinput_config_status):
-    when ownSizeof(libinput_config_status) != ownSizeof(libinput_config_status_1073742802):
+    wlr_xdg_activation_v1_1073743176)
+  libinput_config_status_1073742792 = (when declared(libinput_config_status):
+    when ownSizeof(libinput_config_status) != ownSizeof(libinput_config_status_1073742791):
       static :
         warning("Declaration of " & "libinput_config_status" &
             " exists but with different size")
     libinput_config_status
   else:
-    libinput_config_status_1073742802)
-  wlr_addon_1073743108 = (when declared(wlr_addon):
-    when ownSizeof(wlr_addon) != ownSizeof(wlr_addon_1073743107):
+    libinput_config_status_1073742791)
+  wlr_addon_1073743099 = (when declared(wlr_addon):
+    when ownSizeof(wlr_addon) != ownSizeof(wlr_addon_1073743098):
       static :
         warning("Declaration of " & "wlr_addon" &
             " exists but with different size")
     wlr_addon
   else:
-    wlr_addon_1073743107)
-  wlr_text_input_v3_state_1073743166 = (when declared(wlr_text_input_v3_state):
+    wlr_addon_1073743098)
+  wlr_text_input_v3_state_1073743157 = (when declared(wlr_text_input_v3_state):
     when ownSizeof(wlr_text_input_v3_state) !=
-        ownSizeof(wlr_text_input_v3_state_1073743165):
+        ownSizeof(wlr_text_input_v3_state_1073743156):
       static :
         warning("Declaration of " & "wlr_text_input_v3_state" &
             " exists but with different size")
     wlr_text_input_v3_state
   else:
-    wlr_text_input_v3_state_1073743165)
-  wlr_dmabuf_attributes_1073743318 = (when declared(wlr_dmabuf_attributes):
-    when ownSizeof(wlr_dmabuf_attributes) != ownSizeof(wlr_dmabuf_attributes_1073743317):
+    wlr_text_input_v3_state_1073743156)
+  wlr_dmabuf_attributes_1073743313 = (when declared(wlr_dmabuf_attributes):
+    when ownSizeof(wlr_dmabuf_attributes) != ownSizeof(wlr_dmabuf_attributes_1073743312):
       static :
         warning("Declaration of " & "wlr_dmabuf_attributes" &
             " exists but with different size")
     wlr_dmabuf_attributes
   else:
-    wlr_dmabuf_attributes_1073743317)
-  wlr_pointer_grab_interface_1073743306 = (when declared(
+    wlr_dmabuf_attributes_1073743312)
+  wlr_pointer_grab_interface_1073743301 = (when declared(
       wlr_pointer_grab_interface):
     when ownSizeof(wlr_pointer_grab_interface) !=
-        ownSizeof(wlr_pointer_grab_interface_1073743305):
+        ownSizeof(wlr_pointer_grab_interface_1073743300):
       static :
         warning("Declaration of " & "wlr_pointer_grab_interface" &
             " exists but with different size")
     wlr_pointer_grab_interface
   else:
-    wlr_pointer_grab_interface_1073743305)
-  wlr_server_decoration_manager_1073743146 = (when declared(
+    wlr_pointer_grab_interface_1073743300)
+  wlr_server_decoration_manager_1073743137 = (when declared(
       wlr_server_decoration_manager):
     when ownSizeof(wlr_server_decoration_manager) !=
-        ownSizeof(wlr_server_decoration_manager_1073743145):
+        ownSizeof(wlr_server_decoration_manager_1073743136):
       static :
         warning("Declaration of " & "wlr_server_decoration_manager" &
             " exists but with different size")
     wlr_server_decoration_manager
   else:
-    wlr_server_decoration_manager_1073743145)
-  wlr_output_swapchain_manager_1073743078 = (when declared(
+    wlr_server_decoration_manager_1073743136)
+  wlr_output_swapchain_manager_1073743069 = (when declared(
       wlr_output_swapchain_manager):
     when ownSizeof(wlr_output_swapchain_manager) !=
-        ownSizeof(wlr_output_swapchain_manager_1073743077):
+        ownSizeof(wlr_output_swapchain_manager_1073743068):
       static :
         warning("Declaration of " & "wlr_output_swapchain_manager" &
             " exists but with different size")
     wlr_output_swapchain_manager
   else:
-    wlr_output_swapchain_manager_1073743077)
-  wlr_virtual_keyboard_v1_1073743174 = (when declared(wlr_virtual_keyboard_v1):
+    wlr_output_swapchain_manager_1073743068)
+  wlr_virtual_keyboard_v1_1073743165 = (when declared(wlr_virtual_keyboard_v1):
     when ownSizeof(wlr_virtual_keyboard_v1) !=
-        ownSizeof(wlr_virtual_keyboard_v1_1073743173):
+        ownSizeof(wlr_virtual_keyboard_v1_1073743164):
       static :
         warning("Declaration of " & "wlr_virtual_keyboard_v1" &
             " exists but with different size")
     wlr_virtual_keyboard_v1
   else:
-    wlr_virtual_keyboard_v1_1073743173)
-  wlr_xdg_toplevel_requested_1073743218 = (when declared(
+    wlr_virtual_keyboard_v1_1073743164)
+  wlr_xdg_toplevel_requested_1073743209 = (when declared(
       wlr_xdg_toplevel_requested):
     when ownSizeof(wlr_xdg_toplevel_requested) !=
-        ownSizeof(wlr_xdg_toplevel_requested_1073743217):
+        ownSizeof(wlr_xdg_toplevel_requested_1073743208):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel_requested" &
             " exists but with different size")
     wlr_xdg_toplevel_requested
   else:
-    wlr_xdg_toplevel_requested_1073743217)
-  compiler_uid_t_1073743332 = (when declared(compiler_uid_t):
-    when ownSizeof(compiler_uid_t) != ownSizeof(compiler_uid_t_1073743331):
+    wlr_xdg_toplevel_requested_1073743208)
+  compiler_uid_t_1073743327 = (when declared(compiler_uid_t):
+    when ownSizeof(compiler_uid_t) != ownSizeof(compiler_uid_t_1073743326):
       static :
         warning("Declaration of " & "compiler_uid_t" &
             " exists but with different size")
     compiler_uid_t
   else:
-    compiler_uid_t_1073743331)
-  wlr_seat_touch_state_1073742976 = (when declared(wlr_seat_touch_state):
-    when ownSizeof(wlr_seat_touch_state) != ownSizeof(wlr_seat_touch_state_1073742975):
+    compiler_uid_t_1073743326)
+  wlr_seat_touch_state_1073742967 = (when declared(wlr_seat_touch_state):
+    when ownSizeof(wlr_seat_touch_state) != ownSizeof(wlr_seat_touch_state_1073742966):
       static :
         warning("Declaration of " & "wlr_seat_touch_state" &
             " exists but with different size")
     wlr_seat_touch_state
   else:
-    wlr_seat_touch_state_1073742975)
-  wlr_primary_selection_source_impl_1073743300 = (when declared(
+    wlr_seat_touch_state_1073742966)
+  wlr_primary_selection_source_impl_1073743295 = (when declared(
       wlr_primary_selection_source_impl):
     when ownSizeof(wlr_primary_selection_source_impl) !=
-        ownSizeof(wlr_primary_selection_source_impl_1073743299):
+        ownSizeof(wlr_primary_selection_source_impl_1073743294):
       static :
         warning("Declaration of " & "wlr_primary_selection_source_impl" &
             " exists but with different size")
     wlr_primary_selection_source_impl
   else:
-    wlr_primary_selection_source_impl_1073743299)
-  wlr_drm_1073743000 = (when declared(wlr_drm):
-    when ownSizeof(wlr_drm) != ownSizeof(wlr_drm_1073742999):
+    wlr_primary_selection_source_impl_1073743294)
+  wlr_drm_1073742991 = (when declared(wlr_drm):
+    when ownSizeof(wlr_drm) != ownSizeof(wlr_drm_1073742990):
       static :
         warning("Declaration of " & "wlr_drm" &
             " exists but with different size")
     wlr_drm
   else:
-    wlr_drm_1073742999)
-  wlr_layer_shell_v1_1073743052 = (when declared(wlr_layer_shell_v1):
-    when ownSizeof(wlr_layer_shell_v1) != ownSizeof(wlr_layer_shell_v1_1073743051):
+    wlr_drm_1073742990)
+  wlr_layer_shell_v1_1073743043 = (when declared(wlr_layer_shell_v1):
+    when ownSizeof(wlr_layer_shell_v1) != ownSizeof(wlr_layer_shell_v1_1073743042):
       static :
         warning("Declaration of " & "wlr_layer_shell_v1" &
             " exists but with different size")
     wlr_layer_shell_v1
   else:
-    wlr_layer_shell_v1_1073743051)
-  wlr_xdg_popup_1073743202 = (when declared(wlr_xdg_popup):
-    when ownSizeof(wlr_xdg_popup) != ownSizeof(wlr_xdg_popup_1073743201):
+    wlr_layer_shell_v1_1073743042)
+  wlr_xdg_popup_1073743193 = (when declared(wlr_xdg_popup):
+    when ownSizeof(wlr_xdg_popup) != ownSizeof(wlr_xdg_popup_1073743192):
       static :
         warning("Declaration of " & "wlr_xdg_popup" &
             " exists but with different size")
     wlr_xdg_popup
   else:
-    wlr_xdg_popup_1073743201)
-  wlr_input_popup_surface_v2_1073743042 = (when declared(
+    wlr_xdg_popup_1073743192)
+  wlr_input_popup_surface_v2_1073743033 = (when declared(
       wlr_input_popup_surface_v2):
     when ownSizeof(wlr_input_popup_surface_v2) !=
-        ownSizeof(wlr_input_popup_surface_v2_1073743041):
+        ownSizeof(wlr_input_popup_surface_v2_1073743032):
       static :
         warning("Declaration of " & "wlr_input_popup_surface_v2" &
             " exists but with different size")
     wlr_input_popup_surface_v2
   else:
-    wlr_input_popup_surface_v2_1073743041)
-  wlr_cursor_1073742904 = (when declared(wlr_cursor):
-    when ownSizeof(wlr_cursor) != ownSizeof(wlr_cursor_1073742903):
+    wlr_input_popup_surface_v2_1073743032)
+  wlr_cursor_1073742895 = (when declared(wlr_cursor):
+    when ownSizeof(wlr_cursor) != ownSizeof(wlr_cursor_1073742894):
       static :
         warning("Declaration of " & "wlr_cursor" &
             " exists but with different size")
     wlr_cursor
   else:
-    wlr_cursor_1073742903)
-  wlr_virtual_pointer_v1_1073743178 = (when declared(wlr_virtual_pointer_v1):
-    when ownSizeof(wlr_virtual_pointer_v1) != ownSizeof(wlr_virtual_pointer_v1_1073743177):
+    wlr_cursor_1073742894)
+  wlr_virtual_pointer_v1_1073743169 = (when declared(wlr_virtual_pointer_v1):
+    when ownSizeof(wlr_virtual_pointer_v1) != ownSizeof(wlr_virtual_pointer_v1_1073743168):
       static :
         warning("Declaration of " & "wlr_virtual_pointer_v1" &
             " exists but with different size")
     wlr_virtual_pointer_v1
   else:
-    wlr_virtual_pointer_v1_1073743177)
-  wlr_output_cursor_size_1073743288 = (when declared(wlr_output_cursor_size):
-    when ownSizeof(wlr_output_cursor_size) != ownSizeof(wlr_output_cursor_size_1073743287):
+    wlr_virtual_pointer_v1_1073743168)
+  wlr_output_cursor_size_1073743283 = (when declared(wlr_output_cursor_size):
+    when ownSizeof(wlr_output_cursor_size) != ownSizeof(wlr_output_cursor_size_1073743282):
       static :
         warning("Declaration of " & "wlr_output_cursor_size" &
             " exists but with different size")
     wlr_output_cursor_size
   else:
-    wlr_output_cursor_size_1073743287)
-  wl_resource_1073742789 = (when declared(wl_resource):
-    when ownSizeof(wl_resource) != ownSizeof(wl_resource_1073742788):
+    wlr_output_cursor_size_1073743282)
+  wl_resource_1073742778 = (when declared(wl_resource):
+    when ownSizeof(wl_resource) != ownSizeof(wl_resource_1073742777):
       static :
         warning("Declaration of " & "wl_resource" &
             " exists but with different size")
     wl_resource
   else:
-    wl_resource_1073742788)
-  wlr_seat_client_1073742912 = (when declared(wlr_seat_client):
-    when ownSizeof(wlr_seat_client) != ownSizeof(wlr_seat_client_1073742911):
+    wl_resource_1073742777)
+  wlr_seat_client_1073742903 = (when declared(wlr_seat_client):
+    when ownSizeof(wlr_seat_client) != ownSizeof(wlr_seat_client_1073742902):
       static :
         warning("Declaration of " & "wlr_seat_client" &
             " exists but with different size")
     wlr_seat_client
   else:
-    wlr_seat_client_1073742911)
-  wlr_xdg_activation_token_v1_1073743190 = (when declared(
+    wlr_seat_client_1073742902)
+  wlr_xdg_activation_token_v1_1073743181 = (when declared(
       wlr_xdg_activation_token_v1):
     when ownSizeof(wlr_xdg_activation_token_v1) !=
-        ownSizeof(wlr_xdg_activation_token_v1_1073743189):
+        ownSizeof(wlr_xdg_activation_token_v1_1073743180):
       static :
         warning("Declaration of " & "wlr_xdg_activation_token_v1" &
             " exists but with different size")
     wlr_xdg_activation_token_v1
   else:
-    wlr_xdg_activation_token_v1_1073743189)
-  wlr_xdg_toplevel_1073743212 = (when declared(wlr_xdg_toplevel):
-    when ownSizeof(wlr_xdg_toplevel) != ownSizeof(wlr_xdg_toplevel_1073743211):
+    wlr_xdg_activation_token_v1_1073743180)
+  wlr_xdg_toplevel_1073743203 = (when declared(wlr_xdg_toplevel):
+    when ownSizeof(wlr_xdg_toplevel) != ownSizeof(wlr_xdg_toplevel_1073743202):
       static :
         warning("Declaration of " & "wlr_xdg_toplevel" &
             " exists but with different size")
     wlr_xdg_toplevel
   else:
-    wlr_xdg_toplevel_1073743211)
-  wlr_serial_ringset_1073743292 = (when declared(wlr_serial_ringset):
-    when ownSizeof(wlr_serial_ringset) != ownSizeof(wlr_serial_ringset_1073743291):
+    wlr_xdg_toplevel_1073743202)
+  wlr_serial_ringset_1073743287 = (when declared(wlr_serial_ringset):
+    when ownSizeof(wlr_serial_ringset) != ownSizeof(wlr_serial_ringset_1073743286):
       static :
         warning("Declaration of " & "wlr_serial_ringset" &
             " exists but with different size")
     wlr_serial_ringset
   else:
-    wlr_serial_ringset_1073743291)
-  wlr_color_transfer_function_1073743118 = (when declared(
+    wlr_serial_ringset_1073743286)
+  wlr_color_transfer_function_1073743109 = (when declared(
       wlr_color_transfer_function):
     when ownSizeof(wlr_color_transfer_function) !=
-        ownSizeof(wlr_color_transfer_function_1073743117):
+        ownSizeof(wlr_color_transfer_function_1073743108):
       static :
         warning("Declaration of " & "wlr_color_transfer_function" &
             " exists but with different size")
     wlr_color_transfer_function
   else:
-    wlr_color_transfer_function_1073743117)
-  wlr_output_cursor_1073742868 = (when declared(wlr_output_cursor):
-    when ownSizeof(wlr_output_cursor) != ownSizeof(wlr_output_cursor_1073742867):
+    wlr_color_transfer_function_1073743108)
+  wlr_output_cursor_1073742857 = (when declared(wlr_output_cursor):
+    when ownSizeof(wlr_output_cursor) != ownSizeof(wlr_output_cursor_1073742856):
       static :
         warning("Declaration of " & "wlr_output_cursor" &
             " exists but with different size")
     wlr_output_cursor
   else:
-    wlr_output_cursor_1073742867)
-  wlr_scene_node_1073743018 = (when declared(wlr_scene_node):
-    when ownSizeof(wlr_scene_node) != ownSizeof(wlr_scene_node_1073743017):
+    wlr_output_cursor_1073742856)
+  wlr_scene_node_1073743009 = (when declared(wlr_scene_node):
+    when ownSizeof(wlr_scene_node) != ownSizeof(wlr_scene_node_1073743008):
       static :
         warning("Declaration of " & "wlr_scene_node" &
             " exists but with different size")
     wlr_scene_node
   else:
-    wlr_scene_node_1073743017)
-  wlr_output_mode_1073742844 = (when declared(wlr_output_mode):
-    when ownSizeof(wlr_output_mode) != ownSizeof(wlr_output_mode_1073742843):
+    wlr_scene_node_1073743008)
+  wlr_output_mode_1073742833 = (when declared(wlr_output_mode):
+    when ownSizeof(wlr_output_mode) != ownSizeof(wlr_output_mode_1073742832):
       static :
         warning("Declaration of " & "wlr_output_mode" &
             " exists but with different size")
     wlr_output_mode
   else:
-    wlr_output_mode_1073742843)
-  siginfo_t_1073742753 = (when declared(siginfo_t):
-    when ownSizeof(siginfo_t) != ownSizeof(siginfo_t_1073742752):
+    wlr_output_mode_1073742832)
+  siginfo_t_1073742738 = (when declared(siginfo_t):
+    when ownSizeof(siginfo_t) != ownSizeof(siginfo_t_1073742737):
       static :
         warning("Declaration of " & "siginfo_t" &
             " exists but with different size")
     siginfo_t
   else:
-    siginfo_t_1073742752)
-  wlr_pointer_constraints_v1_1073743084 = (when declared(
+    siginfo_t_1073742737)
+  wlr_pointer_constraints_v1_1073743075 = (when declared(
       wlr_pointer_constraints_v1):
     when ownSizeof(wlr_pointer_constraints_v1) !=
-        ownSizeof(wlr_pointer_constraints_v1_1073743083):
+        ownSizeof(wlr_pointer_constraints_v1_1073743074):
       static :
         warning("Declaration of " & "wlr_pointer_constraints_v1" &
             " exists but with different size")
     wlr_pointer_constraints_v1
   else:
-    wlr_pointer_constraints_v1_1073743083)
-  wlr_xwayland_surface_1073743250 = (when declared(wlr_xwayland_surface):
-    when ownSizeof(wlr_xwayland_surface) != ownSizeof(wlr_xwayland_surface_1073743249):
+    wlr_pointer_constraints_v1_1073743074)
+  wlr_xwayland_surface_1073743241 = (when declared(wlr_xwayland_surface):
+    when ownSizeof(wlr_xwayland_surface) != ownSizeof(wlr_xwayland_surface_1073743240):
       static :
         warning("Declaration of " & "wlr_xwayland_surface" &
             " exists but with different size")
     wlr_xwayland_surface
   else:
-    wlr_xwayland_surface_1073743249)
-  libinput_config_scroll_method_1073742826 = (when declared(
+    wlr_xwayland_surface_1073743240)
+  libinput_config_scroll_method_1073742815 = (when declared(
       libinput_config_scroll_method):
     when ownSizeof(libinput_config_scroll_method) !=
-        ownSizeof(libinput_config_scroll_method_1073742825):
+        ownSizeof(libinput_config_scroll_method_1073742814):
       static :
         warning("Declaration of " & "libinput_config_scroll_method" &
             " exists but with different size")
     libinput_config_scroll_method
   else:
-    libinput_config_scroll_method_1073742825)
-  wlr_input_method_v2_1073743036 = (when declared(wlr_input_method_v2):
-    when ownSizeof(wlr_input_method_v2) != ownSizeof(wlr_input_method_v2_1073743035):
+    libinput_config_scroll_method_1073742814)
+  wlr_input_method_v2_1073743027 = (when declared(wlr_input_method_v2):
+    when ownSizeof(wlr_input_method_v2) != ownSizeof(wlr_input_method_v2_1073743026):
       static :
         warning("Declaration of " & "wlr_input_method_v2" &
             " exists but with different size")
     wlr_input_method_v2
   else:
-    wlr_input_method_v2_1073743035)
-  wlr_idle_inhibitor_v1_1073743032 = (when declared(wlr_idle_inhibitor_v1):
-    when ownSizeof(wlr_idle_inhibitor_v1) != ownSizeof(wlr_idle_inhibitor_v1_1073743031):
+    wlr_input_method_v2_1073743026)
+  wlr_idle_inhibitor_v1_1073743023 = (when declared(wlr_idle_inhibitor_v1):
+    when ownSizeof(wlr_idle_inhibitor_v1) != ownSizeof(wlr_idle_inhibitor_v1_1073743022):
       static :
         warning("Declaration of " & "wlr_idle_inhibitor_v1" &
             " exists but with different size")
     wlr_idle_inhibitor_v1
   else:
-    wlr_idle_inhibitor_v1_1073743031)
-  wlr_output_manager_v1_1073743064 = (when declared(wlr_output_manager_v1):
-    when ownSizeof(wlr_output_manager_v1) != ownSizeof(wlr_output_manager_v1_1073743063):
+    wlr_idle_inhibitor_v1_1073743022)
+  wlr_output_manager_v1_1073743055 = (when declared(wlr_output_manager_v1):
+    when ownSizeof(wlr_output_manager_v1) != ownSizeof(wlr_output_manager_v1_1073743054):
       static :
         warning("Declaration of " & "wlr_output_manager_v1" &
             " exists but with different size")
     wlr_output_manager_v1
   else:
-    wlr_output_manager_v1_1073743063)
-  xkb_rule_names_1073742928 = (when declared(xkb_rule_names):
-    when ownSizeof(xkb_rule_names) != ownSizeof(xkb_rule_names_1073742927):
+    wlr_output_manager_v1_1073743054)
+  xkb_rule_names_1073742919 = (when declared(xkb_rule_names):
+    when ownSizeof(xkb_rule_names) != ownSizeof(xkb_rule_names_1073742918):
       static :
         warning("Declaration of " & "xkb_rule_names" &
             " exists but with different size")
     xkb_rule_names
   else:
-    xkb_rule_names_1073742927)
-  wlr_xwayland_server_options_1073743324 = (when declared(
+    xkb_rule_names_1073742918)
+  wlr_xwayland_server_options_1073743319 = (when declared(
       wlr_xwayland_server_options):
     when ownSizeof(wlr_xwayland_server_options) !=
-        ownSizeof(wlr_xwayland_server_options_1073743323):
+        ownSizeof(wlr_xwayland_server_options_1073743318):
       static :
         warning("Declaration of " & "wlr_xwayland_server_options" &
             " exists but with different size")
     wlr_xwayland_server_options
   else:
-    wlr_xwayland_server_options_1073743323)
-  wlr_buffer_cap_1073742838 = (when declared(wlr_buffer_cap):
-    when ownSizeof(wlr_buffer_cap) != ownSizeof(wlr_buffer_cap_1073742837):
+    wlr_xwayland_server_options_1073743318)
+  wlr_buffer_cap_1073742827 = (when declared(wlr_buffer_cap):
+    when ownSizeof(wlr_buffer_cap) != ownSizeof(wlr_buffer_cap_1073742826):
       static :
         warning("Declaration of " & "wlr_buffer_cap" &
             " exists but with different size")
     wlr_buffer_cap
   else:
-    wlr_buffer_cap_1073742837)
-  wlr_surface_role_1073742894 = (when declared(wlr_surface_role):
-    when ownSizeof(wlr_surface_role) != ownSizeof(wlr_surface_role_1073742893):
+    wlr_buffer_cap_1073742826)
+  wlr_surface_role_1073742885 = (when declared(wlr_surface_role):
+    when ownSizeof(wlr_surface_role) != ownSizeof(wlr_surface_role_1073742884):
       static :
         warning("Declaration of " & "wlr_surface_role" &
             " exists but with different size")
     wlr_surface_role
   else:
-    wlr_surface_role_1073742893)
-  zwlr_output_power_v1_mode_1073743072 = (when declared(
+    wlr_surface_role_1073742884)
+  zwlr_output_power_v1_mode_1073743063 = (when declared(
       zwlr_output_power_v1_mode):
     when ownSizeof(zwlr_output_power_v1_mode) !=
-        ownSizeof(zwlr_output_power_v1_mode_1073743071):
+        ownSizeof(zwlr_output_power_v1_mode_1073743062):
       static :
         warning("Declaration of " & "zwlr_output_power_v1_mode" &
             " exists but with different size")
     zwlr_output_power_v1_mode
   else:
-    zwlr_output_power_v1_mode_1073743071)
-  wlr_viewporter_1073743170 = (when declared(wlr_viewporter):
-    when ownSizeof(wlr_viewporter) != ownSizeof(wlr_viewporter_1073743169):
+    zwlr_output_power_v1_mode_1073743062)
+  wlr_viewporter_1073743161 = (when declared(wlr_viewporter):
+    when ownSizeof(wlr_viewporter) != ownSizeof(wlr_viewporter_1073743160):
       static :
         warning("Declaration of " & "wlr_viewporter" &
             " exists but with different size")
     wlr_viewporter
   else:
-    wlr_viewporter_1073743169)
-  wlr_server_decoration_manager_mode_1073743144 = (when declared(
+    wlr_viewporter_1073743160)
+  wlr_server_decoration_manager_mode_1073743135 = (when declared(
       wlr_server_decoration_manager_mode):
     when ownSizeof(wlr_server_decoration_manager_mode) !=
-        ownSizeof(wlr_server_decoration_manager_mode_1073743143):
+        ownSizeof(wlr_server_decoration_manager_mode_1073743134):
       static :
         warning("Declaration of " & "wlr_server_decoration_manager_mode" &
             " exists but with different size")
     wlr_server_decoration_manager_mode
   else:
-    wlr_server_decoration_manager_mode_1073743143)
-  compiler_clockid_t_1073743276 = (when declared(compiler_clockid_t):
-    when ownSizeof(compiler_clockid_t) != ownSizeof(compiler_clockid_t_1073743275):
+    wlr_server_decoration_manager_mode_1073743134)
+  compiler_clockid_t_1073743269 = (when declared(compiler_clockid_t):
+    when ownSizeof(compiler_clockid_t) != ownSizeof(compiler_clockid_t_1073743268):
       static :
         warning("Declaration of " & "compiler_clockid_t" &
             " exists but with different size")
     compiler_clockid_t
   else:
-    compiler_clockid_t_1073743275)
-  wlr_xwayland_net_wm_window_type_1073743248 = (when declared(
+    compiler_clockid_t_1073743268)
+  wlr_xwayland_net_wm_window_type_1073743239 = (when declared(
       wlr_xwayland_net_wm_window_type):
     when ownSizeof(wlr_xwayland_net_wm_window_type) !=
-        ownSizeof(wlr_xwayland_net_wm_window_type_1073743247):
+        ownSizeof(wlr_xwayland_net_wm_window_type_1073743238):
       static :
         warning("Declaration of " & "wlr_xwayland_net_wm_window_type" &
             " exists but with different size")
     wlr_xwayland_net_wm_window_type
   else:
-    wlr_xwayland_net_wm_window_type_1073743247)
-  wlr_output_layout_1073742898 = (when declared(wlr_output_layout):
-    when ownSizeof(wlr_output_layout) != ownSizeof(wlr_output_layout_1073742897):
+    wlr_xwayland_net_wm_window_type_1073743238)
+  wlr_output_layout_1073742889 = (when declared(wlr_output_layout):
+    when ownSizeof(wlr_output_layout) != ownSizeof(wlr_output_layout_1073742888):
       static :
         warning("Declaration of " & "wlr_output_layout" &
             " exists but with different size")
     wlr_output_layout
   else:
-    wlr_output_layout_1073742897)
-  pixman_region32_t_1073742850 = (when declared(pixman_region32_t):
-    when ownSizeof(pixman_region32_t) != ownSizeof(pixman_region32_t_1073742849):
+    wlr_output_layout_1073742888)
+  pixman_region32_t_1073742839 = (when declared(pixman_region32_t):
+    when ownSizeof(pixman_region32_t) != ownSizeof(pixman_region32_t_1073742838):
       static :
         warning("Declaration of " & "pixman_region32_t" &
             " exists but with different size")
     pixman_region32_t
   else:
-    pixman_region32_t_1073742849)
-  wlr_output_configuration_head_v1_1073743068 = (when declared(
+    pixman_region32_t_1073742838)
+  wlr_output_configuration_head_v1_1073743059 = (when declared(
       wlr_output_configuration_head_v1):
     when ownSizeof(wlr_output_configuration_head_v1) !=
-        ownSizeof(wlr_output_configuration_head_v1_1073743067):
+        ownSizeof(wlr_output_configuration_head_v1_1073743058):
       static :
         warning("Declaration of " & "wlr_output_configuration_head_v1" &
             " exists but with different size")
     wlr_output_configuration_head_v1
   else:
-    wlr_output_configuration_head_v1_1073743067)
-  time_t_1073742765 = (when declared(time_t):
-    when ownSizeof(time_t) != ownSizeof(time_t_1073742764):
+    wlr_output_configuration_head_v1_1073743058)
+  time_t_1073742752 = (when declared(time_t):
+    when ownSizeof(time_t) != ownSizeof(time_t_1073742751):
       static :
         warning("Declaration of " & "time_t" & " exists but with different size")
     time_t
   else:
-    time_t_1073742764)
-  wlr_scene_rect_1073743110 = (when declared(wlr_scene_rect):
-    when ownSizeof(wlr_scene_rect) != ownSizeof(wlr_scene_rect_1073743109):
+    time_t_1073742751)
+  wlr_scene_rect_1073743101 = (when declared(wlr_scene_rect):
+    when ownSizeof(wlr_scene_rect) != ownSizeof(wlr_scene_rect_1073743100):
       static :
         warning("Declaration of " & "wlr_scene_rect" &
             " exists but with different size")
     wlr_scene_rect
   else:
-    wlr_scene_rect_1073743109)
-  compiler_sigval_t_1073743334 = (when declared(compiler_sigval_t):
-    when ownSizeof(compiler_sigval_t) != ownSizeof(compiler_sigval_t_1073743333):
+    wlr_scene_rect_1073743100)
+  compiler_sigval_t_1073743329 = (when declared(compiler_sigval_t):
+    when ownSizeof(compiler_sigval_t) != ownSizeof(compiler_sigval_t_1073743328):
       static :
         warning("Declaration of " & "compiler_sigval_t" &
             " exists but with different size")
     compiler_sigval_t
   else:
-    compiler_sigval_t_1073743333)
-  wlr_drag_1073742970 = (when declared(wlr_drag):
-    when ownSizeof(wlr_drag) != ownSizeof(wlr_drag_1073742969):
+    compiler_sigval_t_1073743328)
+  wlr_drag_1073742961 = (when declared(wlr_drag):
+    when ownSizeof(wlr_drag) != ownSizeof(wlr_drag_1073742960):
       static :
         warning("Declaration of " & "wlr_drag" &
             " exists but with different size")
     wlr_drag
   else:
-    wlr_drag_1073742969)
-  wlr_seat_request_set_primary_selection_event_1073742982 = (when declared(
+    wlr_drag_1073742960)
+  wlr_seat_request_set_primary_selection_event_1073742973 = (when declared(
       wlr_seat_request_set_primary_selection_event):
     when ownSizeof(wlr_seat_request_set_primary_selection_event) !=
-        ownSizeof(wlr_seat_request_set_primary_selection_event_1073742981):
+        ownSizeof(wlr_seat_request_set_primary_selection_event_1073742972):
       static :
         warning("Declaration of " &
             "wlr_seat_request_set_primary_selection_event" &
             " exists but with different size")
     wlr_seat_request_set_primary_selection_event
   else:
-    wlr_seat_request_set_primary_selection_event_1073742981)
-  wlr_damage_ring_1073743130 = (when declared(wlr_damage_ring):
-    when ownSizeof(wlr_damage_ring) != ownSizeof(wlr_damage_ring_1073743129):
+    wlr_seat_request_set_primary_selection_event_1073742972)
+  wlr_damage_ring_1073743121 = (when declared(wlr_damage_ring):
+    when ownSizeof(wlr_damage_ring) != ownSizeof(wlr_damage_ring_1073743120):
       static :
         warning("Declaration of " & "wlr_damage_ring" &
             " exists but with different size")
     wlr_damage_ring
   else:
-    wlr_damage_ring_1073743129)
-  clockid_t_1073742767 = (when declared(clockid_t):
-    when ownSizeof(clockid_t) != ownSizeof(clockid_t_1073742766):
+    wlr_damage_ring_1073743120)
+  clockid_t_1073742754 = (when declared(clockid_t):
+    when ownSizeof(clockid_t) != ownSizeof(clockid_t_1073742753):
       static :
         warning("Declaration of " & "clockid_t" &
             " exists but with different size")
     clockid_t
   else:
-    clockid_t_1073742766)
-  wl_pointer_axis_1073742795 = (when declared(wl_pointer_axis):
-    when ownSizeof(wl_pointer_axis) != ownSizeof(wl_pointer_axis_1073742794):
+    clockid_t_1073742753)
+  wl_pointer_axis_1073742784 = (when declared(wl_pointer_axis):
+    when ownSizeof(wl_pointer_axis) != ownSizeof(wl_pointer_axis_1073742783):
       static :
         warning("Declaration of " & "wl_pointer_axis" &
             " exists but with different size")
     wl_pointer_axis
   else:
-    wl_pointer_axis_1073742794)
-  wlr_export_dmabuf_manager_v1_1073743002 = (when declared(
+    wl_pointer_axis_1073742783)
+  wlr_export_dmabuf_manager_v1_1073742993 = (when declared(
       wlr_export_dmabuf_manager_v1):
     when ownSizeof(wlr_export_dmabuf_manager_v1) !=
-        ownSizeof(wlr_export_dmabuf_manager_v1_1073743001):
+        ownSizeof(wlr_export_dmabuf_manager_v1_1073742992):
       static :
         warning("Declaration of " & "wlr_export_dmabuf_manager_v1" &
             " exists but with different size")
     wlr_export_dmabuf_manager_v1
   else:
-    wlr_export_dmabuf_manager_v1_1073743001)
-  wlr_xdg_client_1073743220 = (when declared(wlr_xdg_client):
-    when ownSizeof(wlr_xdg_client) != ownSizeof(wlr_xdg_client_1073743219):
+    wlr_export_dmabuf_manager_v1_1073742992)
+  wlr_xdg_client_1073743211 = (when declared(wlr_xdg_client):
+    when ownSizeof(wlr_xdg_client) != ownSizeof(wlr_xdg_client_1073743210):
       static :
         warning("Declaration of " & "wlr_xdg_client" &
             " exists but with different size")
     wlr_xdg_client
   else:
-    wlr_xdg_client_1073743219)
-  wlr_output_state_mode_type_1073742856 = (when declared(
+    wlr_xdg_client_1073743210)
+  wlr_output_state_mode_type_1073742845 = (when declared(
       wlr_output_state_mode_type):
     when ownSizeof(wlr_output_state_mode_type) !=
-        ownSizeof(wlr_output_state_mode_type_1073742855):
+        ownSizeof(wlr_output_state_mode_type_1073742844):
       static :
         warning("Declaration of " & "wlr_output_state_mode_type" &
             " exists but with different size")
     wlr_output_state_mode_type
   else:
-    wlr_output_state_mode_type_1073742855)
-  pixman_region32_1073743286 = (when declared(pixman_region32):
-    when ownSizeof(pixman_region32) != ownSizeof(pixman_region32_1073743285):
+    wlr_output_state_mode_type_1073742844)
+  pixman_region32_1073743281 = (when declared(pixman_region32):
+    when ownSizeof(pixman_region32) != ownSizeof(pixman_region32_1073743280):
       static :
         warning("Declaration of " & "pixman_region32" &
             " exists but with different size")
     pixman_region32
   else:
-    pixman_region32_1073743285)
-  wlr_seat_request_start_drag_event_1073742984 = (when declared(
+    pixman_region32_1073743280)
+  wlr_seat_request_start_drag_event_1073742975 = (when declared(
       wlr_seat_request_start_drag_event):
     when ownSizeof(wlr_seat_request_start_drag_event) !=
-        ownSizeof(wlr_seat_request_start_drag_event_1073742983):
+        ownSizeof(wlr_seat_request_start_drag_event_1073742974):
       static :
         warning("Declaration of " & "wlr_seat_request_start_drag_event" &
             " exists but with different size")
     wlr_seat_request_start_drag_event
   else:
-    wlr_seat_request_start_drag_event_1073742983)
-  div_t_struct_1073743274 = (when declared(div_t_struct):
-    when ownSizeof(div_t_struct) != ownSizeof(div_t_struct_1073743273):
+    wlr_seat_request_start_drag_event_1073742974)
+  div_t_struct_1073743265 = (when declared(div_t_struct):
+    when ownSizeof(div_t_struct) != ownSizeof(div_t_struct_1073743264):
       static :
         warning("Declaration of " & "div_t_struct" &
             " exists but with different size")
     div_t_struct
   else:
-    div_t_struct_1073743273)
-  wlr_keyboard_group_1073742938 = (when declared(wlr_keyboard_group):
-    when ownSizeof(wlr_keyboard_group) != ownSizeof(wlr_keyboard_group_1073742937):
+    div_t_struct_1073743264)
+  wlr_keyboard_group_1073742929 = (when declared(wlr_keyboard_group):
+    when ownSizeof(wlr_keyboard_group) != ownSizeof(wlr_keyboard_group_1073742928):
       static :
         warning("Declaration of " & "wlr_keyboard_group" &
             " exists but with different size")
     wlr_keyboard_group
   else:
-    wlr_keyboard_group_1073742937)
-  compiler_off_t_1073743266 = (when declared(compiler_off_t):
-    when ownSizeof(compiler_off_t) != ownSizeof(compiler_off_t_1073743265):
+    wlr_keyboard_group_1073742928)
+  compiler_off_t_1073743257 = (when declared(compiler_off_t):
+    when ownSizeof(compiler_off_t) != ownSizeof(compiler_off_t_1073743256):
       static :
         warning("Declaration of " & "compiler_off_t" &
             " exists but with different size")
     compiler_off_t
   else:
-    compiler_off_t_1073743265)
-  wlr_pointer_1073742948 = (when declared(wlr_pointer):
-    when ownSizeof(wlr_pointer) != ownSizeof(wlr_pointer_1073742947):
+    compiler_off_t_1073743256)
+  wlr_pointer_1073742939 = (when declared(wlr_pointer):
+    when ownSizeof(wlr_pointer) != ownSizeof(wlr_pointer_1073742938):
       static :
         warning("Declaration of " & "wlr_pointer" &
             " exists but with different size")
     wlr_pointer
   else:
-    wlr_pointer_1073742947)
-  wlr_scene_buffer_1073743106 = (when declared(wlr_scene_buffer):
-    when ownSizeof(wlr_scene_buffer) != ownSizeof(wlr_scene_buffer_1073743105):
+    wlr_pointer_1073742938)
+  wlr_scene_buffer_1073743097 = (when declared(wlr_scene_buffer):
+    when ownSizeof(wlr_scene_buffer) != ownSizeof(wlr_scene_buffer_1073743096):
       static :
         warning("Declaration of " & "wlr_scene_buffer" &
             " exists but with different size")
     wlr_scene_buffer
   else:
-    wlr_scene_buffer_1073743105)
-  wlr_color_range_1073743124 = (when declared(wlr_color_range):
-    when ownSizeof(wlr_color_range) != ownSizeof(wlr_color_range_1073743123):
+    wlr_scene_buffer_1073743096)
+  wlr_color_range_1073743115 = (when declared(wlr_color_range):
+    when ownSizeof(wlr_color_range) != ownSizeof(wlr_color_range_1073743114):
       static :
         warning("Declaration of " & "wlr_color_range" &
             " exists but with different size")
     wlr_color_range
   else:
-    wlr_color_range_1073743123)
-  wlr_relative_pointer_manager_v1_1073743094 = (when declared(
+    wlr_color_range_1073743114)
+  wlr_relative_pointer_manager_v1_1073743085 = (when declared(
       wlr_relative_pointer_manager_v1):
     when ownSizeof(wlr_relative_pointer_manager_v1) !=
-        ownSizeof(wlr_relative_pointer_manager_v1_1073743093):
+        ownSizeof(wlr_relative_pointer_manager_v1_1073743084):
       static :
         warning("Declaration of " & "wlr_relative_pointer_manager_v1" &
             " exists but with different size")
     wlr_relative_pointer_manager_v1
   else:
-    wlr_relative_pointer_manager_v1_1073743093)
-  wlr_direction_1073742902 = (when declared(wlr_direction):
-    when ownSizeof(wlr_direction) != ownSizeof(wlr_direction_1073742901):
+    wlr_relative_pointer_manager_v1_1073743084)
+  wlr_direction_1073742893 = (when declared(wlr_direction):
+    when ownSizeof(wlr_direction) != ownSizeof(wlr_direction_1073742892):
       static :
         warning("Declaration of " & "wlr_direction" &
             " exists but with different size")
     wlr_direction
   else:
-    wlr_direction_1073742901)
-  xkb_layout_index_t_1073742924 = (when declared(xkb_layout_index_t):
-    when ownSizeof(xkb_layout_index_t) != ownSizeof(xkb_layout_index_t_1073742923):
+    wlr_direction_1073742892)
+  xkb_layout_index_t_1073742915 = (when declared(xkb_layout_index_t):
+    when ownSizeof(xkb_layout_index_t) != ownSizeof(xkb_layout_index_t_1073742914):
       static :
         warning("Declaration of " & "xkb_layout_index_t" &
             " exists but with different size")
     xkb_layout_index_t
   else:
-    xkb_layout_index_t_1073742923)
-  wlr_xcursor_manager_1073742906 = (when declared(wlr_xcursor_manager):
-    when ownSizeof(wlr_xcursor_manager) != ownSizeof(wlr_xcursor_manager_1073742905):
+    xkb_layout_index_t_1073742914)
+  wlr_xcursor_manager_1073742897 = (when declared(wlr_xcursor_manager):
+    when ownSizeof(wlr_xcursor_manager) != ownSizeof(wlr_xcursor_manager_1073742896):
       static :
         warning("Declaration of " & "wlr_xcursor_manager" &
             " exists but with different size")
     wlr_xcursor_manager
   else:
-    wlr_xcursor_manager_1073742905)
-  wlr_keyboard_key_event_1073742946 = (when declared(wlr_keyboard_key_event):
-    when ownSizeof(wlr_keyboard_key_event) != ownSizeof(wlr_keyboard_key_event_1073742945):
+    wlr_xcursor_manager_1073742896)
+  wlr_keyboard_key_event_1073742937 = (when declared(wlr_keyboard_key_event):
+    when ownSizeof(wlr_keyboard_key_event) != ownSizeof(wlr_keyboard_key_event_1073742936):
       static :
         warning("Declaration of " & "wlr_keyboard_key_event" &
             " exists but with different size")
     wlr_keyboard_key_event
   else:
-    wlr_keyboard_key_event_1073742945)
-  libinput_config_dwt_state_1073742828 = (when declared(
+    wlr_keyboard_key_event_1073742936)
+  libinput_config_dwt_state_1073742817 = (when declared(
       libinput_config_dwt_state):
     when ownSizeof(libinput_config_dwt_state) !=
-        ownSizeof(libinput_config_dwt_state_1073742827):
+        ownSizeof(libinput_config_dwt_state_1073742816):
       static :
         warning("Declaration of " & "libinput_config_dwt_state" &
             " exists but with different size")
     libinput_config_dwt_state
   else:
-    libinput_config_dwt_state_1073742827)
-  zwlr_layer_surface_v1_keyboard_interactivity_1073743050 = (when declared(
+    libinput_config_dwt_state_1073742816)
+  zwlr_layer_surface_v1_keyboard_interactivity_1073743041 = (when declared(
       zwlr_layer_surface_v1_keyboard_interactivity):
     when ownSizeof(zwlr_layer_surface_v1_keyboard_interactivity) !=
-        ownSizeof(zwlr_layer_surface_v1_keyboard_interactivity_1073743049):
+        ownSizeof(zwlr_layer_surface_v1_keyboard_interactivity_1073743040):
       static :
         warning("Declaration of " &
             "zwlr_layer_surface_v1_keyboard_interactivity" &
             " exists but with different size")
     zwlr_layer_surface_v1_keyboard_interactivity
   else:
-    zwlr_layer_surface_v1_keyboard_interactivity_1073743049)
-  wlr_buffer_1073742840 = (when declared(wlr_buffer):
-    when ownSizeof(wlr_buffer) != ownSizeof(wlr_buffer_1073742839):
+    zwlr_layer_surface_v1_keyboard_interactivity_1073743040)
+  wlr_buffer_1073742829 = (when declared(wlr_buffer):
+    when ownSizeof(wlr_buffer) != ownSizeof(wlr_buffer_1073742828):
       static :
         warning("Declaration of " & "wlr_buffer" &
             " exists but with different size")
     wlr_buffer
   else:
-    wlr_buffer_1073742839)
-  wl_pointer_button_state_1073742793 = (when declared(wl_pointer_button_state):
+    wlr_buffer_1073742828)
+  wl_pointer_button_state_1073742782 = (when declared(wl_pointer_button_state):
     when ownSizeof(wl_pointer_button_state) !=
-        ownSizeof(wl_pointer_button_state_1073742792):
+        ownSizeof(wl_pointer_button_state_1073742781):
       static :
         warning("Declaration of " & "wl_pointer_button_state" &
             " exists but with different size")
     wl_pointer_button_state
   else:
-    wl_pointer_button_state_1073742792)
-  wlr_seat_keyboard_grab_1073742990 = (when declared(wlr_seat_keyboard_grab):
-    when ownSizeof(wlr_seat_keyboard_grab) != ownSizeof(wlr_seat_keyboard_grab_1073742989):
+    wl_pointer_button_state_1073742781)
+  wlr_seat_keyboard_grab_1073742981 = (when declared(wlr_seat_keyboard_grab):
+    when ownSizeof(wlr_seat_keyboard_grab) != ownSizeof(wlr_seat_keyboard_grab_1073742980):
       static :
         warning("Declaration of " & "wlr_seat_keyboard_grab" &
             " exists but with different size")
     wlr_seat_keyboard_grab
   else:
-    wlr_seat_keyboard_grab_1073742989)
-  wlr_ext_output_image_capture_source_manager_v1_1073743016 = (when declared(
+    wlr_seat_keyboard_grab_1073742980)
+  wlr_ext_output_image_capture_source_manager_v1_1073743007 = (when declared(
       wlr_ext_output_image_capture_source_manager_v1):
     when ownSizeof(wlr_ext_output_image_capture_source_manager_v1) !=
-        ownSizeof(wlr_ext_output_image_capture_source_manager_v1_1073743015):
+        ownSizeof(wlr_ext_output_image_capture_source_manager_v1_1073743006):
       static :
         warning("Declaration of " &
             "wlr_ext_output_image_capture_source_manager_v1" &
             " exists but with different size")
     wlr_ext_output_image_capture_source_manager_v1
   else:
-    wlr_ext_output_image_capture_source_manager_v1_1073743015)
-  compiler_sigset_t_1073742755 = (when declared(compiler_sigset_t):
-    when ownSizeof(compiler_sigset_t) != ownSizeof(compiler_sigset_t_1073742754):
+    wlr_ext_output_image_capture_source_manager_v1_1073743006)
+  compiler_sigset_t_1073742740 = (when declared(compiler_sigset_t):
+    when ownSizeof(compiler_sigset_t) != ownSizeof(compiler_sigset_t_1073742739):
       static :
         warning("Declaration of " & "compiler_sigset_t" &
             " exists but with different size")
     compiler_sigset_t
   else:
-    compiler_sigset_t_1073742754)
-  wlr_single_pixel_buffer_manager_v1_1073743158 = (when declared(
+    compiler_sigset_t_1073742739)
+  wlr_single_pixel_buffer_manager_v1_1073743149 = (when declared(
       wlr_single_pixel_buffer_manager_v1):
     when ownSizeof(wlr_single_pixel_buffer_manager_v1) !=
-        ownSizeof(wlr_single_pixel_buffer_manager_v1_1073743157):
+        ownSizeof(wlr_single_pixel_buffer_manager_v1_1073743148):
       static :
         warning("Declaration of " & "wlr_single_pixel_buffer_manager_v1" &
             " exists but with different size")
     wlr_single_pixel_buffer_manager_v1
   else:
-    wlr_single_pixel_buffer_manager_v1_1073743157)
-  wlr_keyboard_modifier_1073742934 = (when declared(wlr_keyboard_modifier):
-    when ownSizeof(wlr_keyboard_modifier) != ownSizeof(wlr_keyboard_modifier_1073742933):
+    wlr_single_pixel_buffer_manager_v1_1073743148)
+  wlr_keyboard_modifier_1073742925 = (when declared(wlr_keyboard_modifier):
+    when ownSizeof(wlr_keyboard_modifier) != ownSizeof(wlr_keyboard_modifier_1073742924):
       static :
         warning("Declaration of " & "wlr_keyboard_modifier" &
             " exists but with different size")
     wlr_keyboard_modifier
   else:
-    wlr_keyboard_modifier_1073742933)
-  wlr_data_control_manager_v1_1073742986 = (when declared(
+    wlr_keyboard_modifier_1073742924)
+  wlr_data_control_manager_v1_1073742977 = (when declared(
       wlr_data_control_manager_v1):
     when ownSizeof(wlr_data_control_manager_v1) !=
-        ownSizeof(wlr_data_control_manager_v1_1073742985):
+        ownSizeof(wlr_data_control_manager_v1_1073742976):
       static :
         warning("Declaration of " & "wlr_data_control_manager_v1" &
             " exists but with different size")
     wlr_data_control_manager_v1
   else:
-    wlr_data_control_manager_v1_1073742985)
-  wlr_touch_grab_interface_1073743308 = (when declared(wlr_touch_grab_interface):
+    wlr_data_control_manager_v1_1073742976)
+  wlr_touch_grab_interface_1073743303 = (when declared(wlr_touch_grab_interface):
     when ownSizeof(wlr_touch_grab_interface) !=
-        ownSizeof(wlr_touch_grab_interface_1073743307):
+        ownSizeof(wlr_touch_grab_interface_1073743302):
       static :
         warning("Declaration of " & "wlr_touch_grab_interface" &
             " exists but with different size")
     wlr_touch_grab_interface
   else:
-    wlr_touch_grab_interface_1073743307)
-  wl_array_1073742771 = (when declared(wl_array):
-    when ownSizeof(wl_array) != ownSizeof(wl_array_1073742770):
+    wlr_touch_grab_interface_1073743302)
+  wl_array_1073742760 = (when declared(wl_array):
+    when ownSizeof(wl_array) != ownSizeof(wl_array_1073742759):
       static :
         warning("Declaration of " & "wl_array" &
             " exists but with different size")
     wl_array
   else:
-    wl_array_1073742770)
-  dev_t_1073743008 = (when declared(dev_t):
-    when ownSizeof(dev_t) != ownSizeof(dev_t_1073743007):
+    wl_array_1073742759)
+  dev_t_1073742999 = (when declared(dev_t):
+    when ownSizeof(dev_t) != ownSizeof(dev_t_1073742998):
       static :
         warning("Declaration of " & "dev_t" & " exists but with different size")
     dev_t
   else:
-    dev_t_1073743007)
-  wlr_xdg_activation_v1_request_activate_event_1073743188 = (when declared(
+    dev_t_1073742998)
+  wlr_xdg_activation_v1_request_activate_event_1073743179 = (when declared(
       wlr_xdg_activation_v1_request_activate_event):
     when ownSizeof(wlr_xdg_activation_v1_request_activate_event) !=
-        ownSizeof(wlr_xdg_activation_v1_request_activate_event_1073743187):
+        ownSizeof(wlr_xdg_activation_v1_request_activate_event_1073743178):
       static :
         warning("Declaration of " &
             "wlr_xdg_activation_v1_request_activate_event" &
             " exists but with different size")
     wlr_xdg_activation_v1_request_activate_event
   else:
-    wlr_xdg_activation_v1_request_activate_event_1073743187)
-  wl_event_loop_idle_func_t_1073742777 = (when declared(
+    wlr_xdg_activation_v1_request_activate_event_1073743178)
+  wl_event_loop_idle_func_t_1073742766 = (when declared(
       wl_event_loop_idle_func_t):
     when ownSizeof(wl_event_loop_idle_func_t) !=
-        ownSizeof(wl_event_loop_idle_func_t_1073742776):
+        ownSizeof(wl_event_loop_idle_func_t_1073742765):
       static :
         warning("Declaration of " & "wl_event_loop_idle_func_t" &
             " exists but with different size")
     wl_event_loop_idle_func_t
   else:
-    wl_event_loop_idle_func_t_1073742776)
-  xdg_positioner_anchor_1073743192 = (when declared(xdg_positioner_anchor):
-    when ownSizeof(xdg_positioner_anchor) != ownSizeof(xdg_positioner_anchor_1073743191):
+    wl_event_loop_idle_func_t_1073742765)
+  xdg_positioner_anchor_1073743183 = (when declared(xdg_positioner_anchor):
+    when ownSizeof(xdg_positioner_anchor) != ownSizeof(xdg_positioner_anchor_1073743182):
       static :
         warning("Declaration of " & "xdg_positioner_anchor" &
             " exists but with different size")
     xdg_positioner_anchor
   else:
-    xdg_positioner_anchor_1073743191)
-  xcb_generic_event_t_1073743244 = (when declared(xcb_generic_event_t):
-    when ownSizeof(xcb_generic_event_t) != ownSizeof(xcb_generic_event_t_1073743243):
+    xdg_positioner_anchor_1073743182)
+  xcb_generic_event_t_1073743235 = (when declared(xcb_generic_event_t):
+    when ownSizeof(xcb_generic_event_t) != ownSizeof(xcb_generic_event_t_1073743234):
       static :
         warning("Declaration of " & "xcb_generic_event_t" &
             " exists but with different size")
     xcb_generic_event_t
   else:
-    xcb_generic_event_t_1073743243)
-  wlr_allocator_interface_1073742882 = (when declared(wlr_allocator_interface):
+    xcb_generic_event_t_1073743234)
+  wlr_allocator_interface_1073742871 = (when declared(wlr_allocator_interface):
     when ownSizeof(wlr_allocator_interface) !=
-        ownSizeof(wlr_allocator_interface_1073742881):
+        ownSizeof(wlr_allocator_interface_1073742870):
       static :
         warning("Declaration of " & "wlr_allocator_interface" &
             " exists but with different size")
     wlr_allocator_interface
   else:
-    wlr_allocator_interface_1073742881)
-  wlr_idle_notifier_v1_1073743034 = (when declared(wlr_idle_notifier_v1):
-    when ownSizeof(wlr_idle_notifier_v1) != ownSizeof(wlr_idle_notifier_v1_1073743033):
+    wlr_allocator_interface_1073742870)
+  wlr_idle_notifier_v1_1073743025 = (when declared(wlr_idle_notifier_v1):
+    when ownSizeof(wlr_idle_notifier_v1) != ownSizeof(wlr_idle_notifier_v1_1073743024):
       static :
         warning("Declaration of " & "wlr_idle_notifier_v1" &
             " exists but with different size")
     wlr_idle_notifier_v1
   else:
-    wlr_idle_notifier_v1_1073743033)
-  wlr_scene_buffer_point_accepts_input_func_t_1073743112 = (when declared(
+    wlr_idle_notifier_v1_1073743024)
+  wlr_scene_buffer_point_accepts_input_func_t_1073743103 = (when declared(
       wlr_scene_buffer_point_accepts_input_func_t):
     when ownSizeof(wlr_scene_buffer_point_accepts_input_func_t) !=
-        ownSizeof(wlr_scene_buffer_point_accepts_input_func_t_1073743111):
+        ownSizeof(wlr_scene_buffer_point_accepts_input_func_t_1073743102):
       static :
         warning("Declaration of " &
             "wlr_scene_buffer_point_accepts_input_func_t" &
             " exists but with different size")
     wlr_scene_buffer_point_accepts_input_func_t
   else:
-    wlr_scene_buffer_point_accepts_input_func_t_1073743111)
-  wlr_text_input_v3_1073743164 = (when declared(wlr_text_input_v3):
-    when ownSizeof(wlr_text_input_v3) != ownSizeof(wlr_text_input_v3_1073743163):
+    wlr_scene_buffer_point_accepts_input_func_t_1073743102)
+  wlr_text_input_v3_1073743155 = (when declared(wlr_text_input_v3):
+    when ownSizeof(wlr_text_input_v3) != ownSizeof(wlr_text_input_v3_1073743154):
       static :
         warning("Declaration of " & "wlr_text_input_v3" &
             " exists but with different size")
     wlr_text_input_v3
   else:
-    wlr_text_input_v3_1073743163)
-  wlr_renderer_1073742832 = (when declared(wlr_renderer):
-    when ownSizeof(wlr_renderer) != ownSizeof(wlr_renderer_1073742831):
+    wlr_text_input_v3_1073743154)
+  wlr_renderer_1073742821 = (when declared(wlr_renderer):
+    when ownSizeof(wlr_renderer) != ownSizeof(wlr_renderer_1073742820):
       static :
         warning("Declaration of " & "wlr_renderer" &
             " exists but with different size")
     wlr_renderer
   else:
-    wlr_renderer_1073742831)
-  wlr_surface_synced_1073743058 = (when declared(wlr_surface_synced):
-    when ownSizeof(wlr_surface_synced) != ownSizeof(wlr_surface_synced_1073743057):
+    wlr_renderer_1073742820)
+  wlr_surface_synced_1073743049 = (when declared(wlr_surface_synced):
+    when ownSizeof(wlr_surface_synced) != ownSizeof(wlr_surface_synced_1073743048):
       static :
         warning("Declaration of " & "wlr_surface_synced" &
             " exists but with different size")
     wlr_surface_synced
   else:
-    wlr_surface_synced_1073743057)
-  wlr_ext_foreign_toplevel_list_v1_1073743022 = (when declared(
+    wlr_surface_synced_1073743048)
+  wlr_ext_foreign_toplevel_list_v1_1073743013 = (when declared(
       wlr_ext_foreign_toplevel_list_v1):
     when ownSizeof(wlr_ext_foreign_toplevel_list_v1) !=
-        ownSizeof(wlr_ext_foreign_toplevel_list_v1_1073743021):
+        ownSizeof(wlr_ext_foreign_toplevel_list_v1_1073743012):
       static :
         warning("Declaration of " & "wlr_ext_foreign_toplevel_list_v1" &
             " exists but with different size")
     wlr_ext_foreign_toplevel_list_v1
   else:
-    wlr_ext_foreign_toplevel_list_v1_1073743021)
-  wlr_client_buffer_1073742890 = (when declared(wlr_client_buffer):
-    when ownSizeof(wlr_client_buffer) != ownSizeof(wlr_client_buffer_1073742889):
+    wlr_ext_foreign_toplevel_list_v1_1073743012)
+  wlr_client_buffer_1073742881 = (when declared(wlr_client_buffer):
+    when ownSizeof(wlr_client_buffer) != ownSizeof(wlr_client_buffer_1073742880):
       static :
         warning("Declaration of " & "wlr_client_buffer" &
             " exists but with different size")
     wlr_client_buffer
   else:
-    wlr_client_buffer_1073742889)
-  wlr_output_event_request_state_1073742874 = (when declared(
+    wlr_client_buffer_1073742880)
+  wlr_output_event_request_state_1073742863 = (when declared(
       wlr_output_event_request_state):
     when ownSizeof(wlr_output_event_request_state) !=
-        ownSizeof(wlr_output_event_request_state_1073742873):
+        ownSizeof(wlr_output_event_request_state_1073742862):
       static :
         warning("Declaration of " & "wlr_output_event_request_state" &
             " exists but with different size")
     wlr_output_event_request_state
   else:
-    wlr_output_event_request_state_1073742873)
-  wlr_scene_surface_1073743104 = (when declared(wlr_scene_surface):
-    when ownSizeof(wlr_scene_surface) != ownSizeof(wlr_scene_surface_1073743103):
+    wlr_output_event_request_state_1073742862)
+  wlr_scene_surface_1073743095 = (when declared(wlr_scene_surface):
+    when ownSizeof(wlr_scene_surface) != ownSizeof(wlr_scene_surface_1073743094):
       static :
         warning("Declaration of " & "wlr_scene_surface" &
             " exists but with different size")
     wlr_scene_surface
   else:
-    wlr_scene_surface_1073743103)
-  wlr_touch_point_1073743346 = (when declared(wlr_touch_point):
-    when ownSizeof(wlr_touch_point) != ownSizeof(wlr_touch_point_1073743345):
+    wlr_scene_surface_1073743094)
+  wlr_touch_point_1073743339 = (when declared(wlr_touch_point):
+    when ownSizeof(wlr_touch_point) != ownSizeof(wlr_touch_point_1073743338):
       static :
         warning("Declaration of " & "wlr_touch_point" &
             " exists but with different size")
     wlr_touch_point
   else:
-    wlr_touch_point_1073743345)
-  wlr_backend_1073742834 = (when declared(wlr_backend):
-    when ownSizeof(wlr_backend) != ownSizeof(wlr_backend_1073742833):
+    wlr_touch_point_1073743338)
+  wlr_backend_1073742823 = (when declared(wlr_backend):
+    when ownSizeof(wlr_backend) != ownSizeof(wlr_backend_1073742822):
       static :
         warning("Declaration of " & "wlr_backend" &
             " exists but with different size")
     wlr_backend
   else:
-    wlr_backend_1073742833)
-  wl_event_loop_timer_func_t_1073742775 = (when declared(
+    wlr_backend_1073742822)
+  wl_event_loop_timer_func_t_1073742764 = (when declared(
       wl_event_loop_timer_func_t):
     when ownSizeof(wl_event_loop_timer_func_t) !=
-        ownSizeof(wl_event_loop_timer_func_t_1073742774):
+        ownSizeof(wl_event_loop_timer_func_t_1073742763):
       static :
         warning("Declaration of " & "wl_event_loop_timer_func_t" &
             " exists but with different size")
     wl_event_loop_timer_func_t
   else:
-    wl_event_loop_timer_func_t_1073742774)
-  wl_event_loop_fd_func_t_1073742773 = (when declared(wl_event_loop_fd_func_t):
+    wl_event_loop_timer_func_t_1073742763)
+  wl_event_loop_fd_func_t_1073742762 = (when declared(wl_event_loop_fd_func_t):
     when ownSizeof(wl_event_loop_fd_func_t) !=
-        ownSizeof(wl_event_loop_fd_func_t_1073742772):
+        ownSizeof(wl_event_loop_fd_func_t_1073742761):
       static :
         warning("Declaration of " & "wl_event_loop_fd_func_t" &
             " exists but with different size")
     wl_event_loop_fd_func_t
   else:
-    wl_event_loop_fd_func_t_1073742772)
-  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743010 = (when declared(
+    wl_event_loop_fd_func_t_1073742761)
+  wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743001 = (when declared(
       wlr_ext_foreign_toplevel_image_capture_source_manager_v1):
     when ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1) !=
-        ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743009):
+        ownSizeof(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743000):
       static :
         warning("Declaration of " &
             "wlr_ext_foreign_toplevel_image_capture_source_manager_v1" &
             " exists but with different size")
     wlr_ext_foreign_toplevel_image_capture_source_manager_v1
   else:
-    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743009)
-  wlr_ext_image_copy_capture_manager_v1_1073743020 = (when declared(
+    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743000)
+  wlr_ext_image_copy_capture_manager_v1_1073743011 = (when declared(
       wlr_ext_image_copy_capture_manager_v1):
     when ownSizeof(wlr_ext_image_copy_capture_manager_v1) !=
-        ownSizeof(wlr_ext_image_copy_capture_manager_v1_1073743019):
+        ownSizeof(wlr_ext_image_copy_capture_manager_v1_1073743010):
       static :
         warning("Declaration of " & "wlr_ext_image_copy_capture_manager_v1" &
             " exists but with different size")
     wlr_ext_image_copy_capture_manager_v1
   else:
-    wlr_ext_image_copy_capture_manager_v1_1073743019)
-  wlr_xdg_popup_state_1073743206 = (when declared(wlr_xdg_popup_state):
-    when ownSizeof(wlr_xdg_popup_state) != ownSizeof(wlr_xdg_popup_state_1073743205):
+    wlr_ext_image_copy_capture_manager_v1_1073743010)
+  wlr_xdg_popup_state_1073743197 = (when declared(wlr_xdg_popup_state):
+    when ownSizeof(wlr_xdg_popup_state) != ownSizeof(wlr_xdg_popup_state_1073743196):
       static :
         warning("Declaration of " & "wlr_xdg_popup_state" &
             " exists but with different size")
     wlr_xdg_popup_state
   else:
-    wlr_xdg_popup_state_1073743205)
-  pixman_box32_1073743352 = (when declared(pixman_box32):
-    when ownSizeof(pixman_box32) != ownSizeof(pixman_box32_1073743351):
+    wlr_xdg_popup_state_1073743196)
+  pixman_box32_1073743345 = (when declared(pixman_box32):
+    when ownSizeof(pixman_box32) != ownSizeof(pixman_box32_1073743344):
       static :
         warning("Declaration of " & "pixman_box32" &
             " exists but with different size")
     pixman_box32
   else:
-    pixman_box32_1073743351)
-  wlr_compositor_1073742888 = (when declared(wlr_compositor):
-    when ownSizeof(wlr_compositor) != ownSizeof(wlr_compositor_1073742887):
+    pixman_box32_1073743344)
+  wlr_compositor_1073742879 = (when declared(wlr_compositor):
+    when ownSizeof(wlr_compositor) != ownSizeof(wlr_compositor_1073742878):
       static :
         warning("Declaration of " & "wlr_compositor" &
             " exists but with different size")
     wlr_compositor
   else:
-    wlr_compositor_1073742887)
-  xkb_mod_index_t_1073742942 = (when declared(xkb_mod_index_t):
-    when ownSizeof(xkb_mod_index_t) != ownSizeof(xkb_mod_index_t_1073742941):
+    wlr_compositor_1073742878)
+  xkb_mod_index_t_1073742933 = (when declared(xkb_mod_index_t):
+    when ownSizeof(xkb_mod_index_t) != ownSizeof(xkb_mod_index_t_1073742932):
       static :
         warning("Declaration of " & "xkb_mod_index_t" &
             " exists but with different size")
     xkb_mod_index_t
   else:
-    xkb_mod_index_t_1073742941)
-  wlr_xwayland_server_1073743242 = (when declared(wlr_xwayland_server):
-    when ownSizeof(wlr_xwayland_server) != ownSizeof(wlr_xwayland_server_1073743241):
+    xkb_mod_index_t_1073742932)
+  wlr_xwayland_server_1073743233 = (when declared(wlr_xwayland_server):
+    when ownSizeof(wlr_xwayland_server) != ownSizeof(wlr_xwayland_server_1073743232):
       static :
         warning("Declaration of " & "wlr_xwayland_server" &
             " exists but with different size")
     wlr_xwayland_server
   else:
-    wlr_xwayland_server_1073743241)
-  wlr_output_impl_1073742862 = (when declared(wlr_output_impl):
-    when ownSizeof(wlr_output_impl) != ownSizeof(wlr_output_impl_1073742861):
+    wlr_xwayland_server_1073743232)
+  wlr_output_impl_1073742851 = (when declared(wlr_output_impl):
+    when ownSizeof(wlr_output_impl) != ownSizeof(wlr_output_impl_1073742850):
       static :
         warning("Declaration of " & "wlr_output_impl" &
             " exists but with different size")
     wlr_output_impl
   else:
-    wlr_output_impl_1073742861)
-  wlr_virtual_pointer_manager_v1_1073743176 = (when declared(
+    wlr_output_impl_1073742850)
+  wlr_virtual_pointer_manager_v1_1073743167 = (when declared(
       wlr_virtual_pointer_manager_v1):
     when ownSizeof(wlr_virtual_pointer_manager_v1) !=
-        ownSizeof(wlr_virtual_pointer_manager_v1_1073743175):
+        ownSizeof(wlr_virtual_pointer_manager_v1_1073743166):
       static :
         warning("Declaration of " & "wlr_virtual_pointer_manager_v1" &
             " exists but with different size")
     wlr_virtual_pointer_manager_v1
   else:
-    wlr_virtual_pointer_manager_v1_1073743175)
-  wlr_color_encoding_1073743122 = (when declared(wlr_color_encoding):
-    when ownSizeof(wlr_color_encoding) != ownSizeof(wlr_color_encoding_1073743121):
+    wlr_virtual_pointer_manager_v1_1073743166)
+  wlr_color_encoding_1073743113 = (when declared(wlr_color_encoding):
+    when ownSizeof(wlr_color_encoding) != ownSizeof(wlr_color_encoding_1073743112):
       static :
         warning("Declaration of " & "wlr_color_encoding" &
             " exists but with different size")
     wlr_color_encoding
   else:
-    wlr_color_encoding_1073743121)
-  wlr_cursor_shape_manager_v1_1073742908 = (when declared(
+    wlr_color_encoding_1073743112)
+  wlr_cursor_shape_manager_v1_1073742899 = (when declared(
       wlr_cursor_shape_manager_v1):
     when ownSizeof(wlr_cursor_shape_manager_v1) !=
-        ownSizeof(wlr_cursor_shape_manager_v1_1073742907):
+        ownSizeof(wlr_cursor_shape_manager_v1_1073742898):
       static :
         warning("Declaration of " & "wlr_cursor_shape_manager_v1" &
             " exists but with different size")
     wlr_cursor_shape_manager_v1
   else:
-    wlr_cursor_shape_manager_v1_1073742907)
-  compiler_uint32_t_1073743338 = (when declared(compiler_uint32_t):
-    when ownSizeof(compiler_uint32_t) != ownSizeof(compiler_uint32_t_1073743337):
+    wlr_cursor_shape_manager_v1_1073742898)
+  compiler_uint32_t_1073743331 = (when declared(compiler_uint32_t):
+    when ownSizeof(compiler_uint32_t) != ownSizeof(compiler_uint32_t_1073743330):
       static :
         warning("Declaration of " & "compiler_uint32_t" &
             " exists but with different size")
     compiler_uint32_t
   else:
-    compiler_uint32_t_1073743337)
-  wlr_layer_surface_v1_1073743056 = (when declared(wlr_layer_surface_v1):
-    when ownSizeof(wlr_layer_surface_v1) != ownSizeof(wlr_layer_surface_v1_1073743055):
+    compiler_uint32_t_1073743330)
+  wlr_layer_surface_v1_1073743047 = (when declared(wlr_layer_surface_v1):
+    when ownSizeof(wlr_layer_surface_v1) != ownSizeof(wlr_layer_surface_v1_1073743046):
       static :
         warning("Declaration of " & "wlr_layer_surface_v1" &
             " exists but with different size")
     wlr_layer_surface_v1
   else:
-    wlr_layer_surface_v1_1073743055)
-  wlr_input_method_v2_delete_surrounding_text_1073743314 = (when declared(
+    wlr_layer_surface_v1_1073743046)
+  wlr_input_method_v2_delete_surrounding_text_1073743309 = (when declared(
       wlr_input_method_v2_delete_surrounding_text):
     when ownSizeof(wlr_input_method_v2_delete_surrounding_text) !=
-        ownSizeof(wlr_input_method_v2_delete_surrounding_text_1073743313):
+        ownSizeof(wlr_input_method_v2_delete_surrounding_text_1073743308):
       static :
         warning("Declaration of " &
             "wlr_input_method_v2_delete_surrounding_text" &
             " exists but with different size")
     wlr_input_method_v2_delete_surrounding_text
   else:
-    wlr_input_method_v2_delete_surrounding_text_1073743313)
-  wlr_seat_1073742964 = (when declared(wlr_seat):
-    when ownSizeof(wlr_seat) != ownSizeof(wlr_seat_1073742963):
+    wlr_input_method_v2_delete_surrounding_text_1073743308)
+  wlr_seat_1073742955 = (when declared(wlr_seat):
+    when ownSizeof(wlr_seat) != ownSizeof(wlr_seat_1073742954):
       static :
         warning("Declaration of " & "wlr_seat" &
             " exists but with different size")
     wlr_seat
   else:
-    wlr_seat_1073742963)
-  wlr_layer_surface_v1_state_1073743054 = (when declared(
+    wlr_seat_1073742954)
+  wlr_layer_surface_v1_state_1073743045 = (when declared(
       wlr_layer_surface_v1_state):
     when ownSizeof(wlr_layer_surface_v1_state) !=
-        ownSizeof(wlr_layer_surface_v1_state_1073743053):
+        ownSizeof(wlr_layer_surface_v1_state_1073743044):
       static :
         warning("Declaration of " & "wlr_layer_surface_v1_state" &
             " exists but with different size")
     wlr_layer_surface_v1_state
   else:
-    wlr_layer_surface_v1_state_1073743053)
-  compiler_pid_t_1073742739 = (when declared(compiler_pid_t):
-    when ownSizeof(compiler_pid_t) != ownSizeof(compiler_pid_t_1073742738):
+    wlr_layer_surface_v1_state_1073743044)
+  compiler_pid_t_1073742724 = (when declared(compiler_pid_t):
+    when ownSizeof(compiler_pid_t) != ownSizeof(compiler_pid_t_1073742723):
       static :
         warning("Declaration of " & "compiler_pid_t" &
             " exists but with different size")
     compiler_pid_t
   else:
-    compiler_pid_t_1073742738)
-  compiler_time_t_1073742743 = (when declared(compiler_time_t):
-    when ownSizeof(compiler_time_t) != ownSizeof(compiler_time_t_1073742742):
+    compiler_pid_t_1073742723)
+  compiler_time_t_1073742728 = (when declared(compiler_time_t):
+    when ownSizeof(compiler_time_t) != ownSizeof(compiler_time_t_1073742727):
       static :
         warning("Declaration of " & "compiler_time_t" &
             " exists but with different size")
     compiler_time_t
   else:
-    compiler_time_t_1073742742)
-  wlr_screencopy_manager_v1_1073743142 = (when declared(
+    compiler_time_t_1073742727)
+  wlr_screencopy_manager_v1_1073743133 = (when declared(
       wlr_screencopy_manager_v1):
     when ownSizeof(wlr_screencopy_manager_v1) !=
-        ownSizeof(wlr_screencopy_manager_v1_1073743141):
+        ownSizeof(wlr_screencopy_manager_v1_1073743132):
       static :
         warning("Declaration of " & "wlr_screencopy_manager_v1" &
             " exists but with different size")
     wlr_screencopy_manager_v1
   else:
-    wlr_screencopy_manager_v1_1073743141)
-  wlr_surface_1073742886 = (when declared(wlr_surface):
-    when ownSizeof(wlr_surface) != ownSizeof(wlr_surface_1073742885):
+    wlr_screencopy_manager_v1_1073743132)
+  wlr_surface_1073742877 = (when declared(wlr_surface):
+    when ownSizeof(wlr_surface) != ownSizeof(wlr_surface_1073742876):
       static :
         warning("Declaration of " & "wlr_surface" &
             " exists but with different size")
     wlr_surface
   else:
-    wlr_surface_1073742885)
-  wl_output_subpixel_1073742852 = (when declared(wl_output_subpixel):
-    when ownSizeof(wl_output_subpixel) != ownSizeof(wl_output_subpixel_1073742851):
+    wlr_surface_1073742876)
+  wl_output_subpixel_1073742841 = (when declared(wl_output_subpixel):
+    when ownSizeof(wl_output_subpixel) != ownSizeof(wl_output_subpixel_1073742840):
       static :
         warning("Declaration of " & "wl_output_subpixel" &
             " exists but with different size")
     wl_output_subpixel
   else:
-    wl_output_subpixel_1073742851)
-  sigset_t_1073742749 = (when declared(sigset_t):
-    when ownSizeof(sigset_t) != ownSizeof(sigset_t_1073742748):
+    wl_output_subpixel_1073742840)
+  sigset_t_1073742734 = (when declared(sigset_t):
+    when ownSizeof(sigset_t) != ownSizeof(sigset_t_1073742733):
       static :
         warning("Declaration of " & "sigset_t" &
             " exists but with different size")
     sigset_t
   else:
-    sigset_t_1073742748)
-  wlr_input_method_keyboard_grab_v2_1073743040 = (when declared(
+    sigset_t_1073742733)
+  wlr_input_method_keyboard_grab_v2_1073743031 = (when declared(
       wlr_input_method_keyboard_grab_v2):
     when ownSizeof(wlr_input_method_keyboard_grab_v2) !=
-        ownSizeof(wlr_input_method_keyboard_grab_v2_1073743039):
+        ownSizeof(wlr_input_method_keyboard_grab_v2_1073743030):
       static :
         warning("Declaration of " & "wlr_input_method_keyboard_grab_v2" &
             " exists but with different size")
     wlr_input_method_keyboard_grab_v2
   else:
-    wlr_input_method_keyboard_grab_v2_1073743039)
-  wl_data_device_manager_dnd_action_1073743298 = (when declared(
+    wlr_input_method_keyboard_grab_v2_1073743030)
+  wl_data_device_manager_dnd_action_1073743293 = (when declared(
       wl_data_device_manager_dnd_action):
     when ownSizeof(wl_data_device_manager_dnd_action) !=
-        ownSizeof(wl_data_device_manager_dnd_action_1073743297):
+        ownSizeof(wl_data_device_manager_dnd_action_1073743292):
       static :
         warning("Declaration of " & "wl_data_device_manager_dnd_action" &
             " exists but with different size")
     wl_data_device_manager_dnd_action
   else:
-    wl_data_device_manager_dnd_action_1073743297)
-  wl_signal_1073742787 = (when declared(wl_signal):
-    when ownSizeof(wl_signal) != ownSizeof(wl_signal_1073742786):
+    wl_data_device_manager_dnd_action_1073743292)
+  wl_signal_1073742776 = (when declared(wl_signal):
+    when ownSizeof(wl_signal) != ownSizeof(wl_signal_1073742775):
       static :
         warning("Declaration of " & "wl_signal" &
             " exists but with different size")
     wl_signal
   else:
-    wl_signal_1073742786)
-  wlr_scene_1073743100 = (when declared(wlr_scene):
-    when ownSizeof(wlr_scene) != ownSizeof(wlr_scene_1073743099):
+    wl_signal_1073742775)
+  wlr_scene_1073743091 = (when declared(wlr_scene):
+    when ownSizeof(wlr_scene) != ownSizeof(wlr_scene_1073743090):
       static :
         warning("Declaration of " & "wlr_scene" &
             " exists but with different size")
     wlr_scene
   else:
-    wlr_scene_1073743099)
-  wlr_gamma_control_v1_1073743132 = (when declared(wlr_gamma_control_v1):
-    when ownSizeof(wlr_gamma_control_v1) != ownSizeof(wlr_gamma_control_v1_1073743131):
+    wlr_scene_1073743090)
+  wlr_gamma_control_v1_1073743123 = (when declared(wlr_gamma_control_v1):
+    when ownSizeof(wlr_gamma_control_v1) != ownSizeof(wlr_gamma_control_v1_1073743122):
       static :
         warning("Declaration of " & "wlr_gamma_control_v1" &
             " exists but with different size")
     wlr_gamma_control_v1
   else:
-    wlr_gamma_control_v1_1073743131)
-  wlr_color_cie1931_xy_1073743290 = (when declared(wlr_color_cie1931_xy):
-    when ownSizeof(wlr_color_cie1931_xy) != ownSizeof(wlr_color_cie1931_xy_1073743289):
+    wlr_gamma_control_v1_1073743122)
+  wlr_color_cie1931_xy_1073743285 = (when declared(wlr_color_cie1931_xy):
+    when ownSizeof(wlr_color_cie1931_xy) != ownSizeof(wlr_color_cie1931_xy_1073743284):
       static :
         warning("Declaration of " & "wlr_color_cie1931_xy" &
             " exists but with different size")
     wlr_color_cie1931_xy
   else:
-    wlr_color_cie1931_xy_1073743289)
+    wlr_color_cie1931_xy_1073743284)
 when not declared(wlr_input_device_type):
   type
-    wlr_input_device_type* = wlr_input_device_type_1073742917
+    wlr_input_device_type* = wlr_input_device_type_1073742908
 else:
   static :
     hint("Declaration of " & "wlr_input_device_type" &
         " already exists, not redeclaring")
 when not declared(libinput_config_drag_lock_state):
   type
-    libinput_config_drag_lock_state* = libinput_config_drag_lock_state_1073742808
+    libinput_config_drag_lock_state* = libinput_config_drag_lock_state_1073742804
 else:
   static :
     hint("Declaration of " & "libinput_config_drag_lock_state" &
         " already exists, not redeclaring")
 when not declared(wlr_fbox):
   type
-    wlr_fbox* = wlr_fbox_1073742853
+    wlr_fbox* = wlr_fbox_1073742842
 else:
   static :
     hint("Declaration of " & "wlr_fbox" & " already exists, not redeclaring")
 when not declared(xcb_window_t):
   type
-    xcb_window_t* = xcb_window_t_1073743251
+    xcb_window_t* = xcb_window_t_1073743242
 else:
   static :
     hint("Declaration of " & "xcb_window_t" & " already exists, not redeclaring")
 when not declared(wlr_data_source):
   type
-    wlr_data_source* = wlr_data_source_1073742965
+    wlr_data_source* = wlr_data_source_1073742956
 else:
   static :
     hint("Declaration of " & "wlr_data_source" &
         " already exists, not redeclaring")
 when not declared(wl_object):
   type
-    wl_object* = wl_object_1073743279
+    wl_object* = wl_object_1073743274
 else:
   static :
     hint("Declaration of " & "wl_object" & " already exists, not redeclaring")
 when not declared(wlr_cursor_shape_manager_v1_device_type):
   type
-    wlr_cursor_shape_manager_v1_device_type* = wlr_cursor_shape_manager_v1_device_type_1073742913
+    wlr_cursor_shape_manager_v1_device_type* = wlr_cursor_shape_manager_v1_device_type_1073742904
 else:
   static :
     hint("Declaration of " & "wlr_cursor_shape_manager_v1_device_type" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_debug_damage_option):
   type
-    wlr_scene_debug_damage_option* = wlr_scene_debug_damage_option_1073743101
+    wlr_scene_debug_damage_option* = wlr_scene_debug_damage_option_1073743092
 else:
   static :
     hint("Declaration of " & "wlr_scene_debug_damage_option" &
         " already exists, not redeclaring")
 when not declared(libinput_config_click_method):
   type
-    libinput_config_click_method* = libinput_config_click_method_1073742821
+    libinput_config_click_method* = libinput_config_click_method_1073742810
 else:
   static :
     hint("Declaration of " & "libinput_config_click_method" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_preedit_string):
   type
-    wlr_input_method_v2_preedit_string* = wlr_input_method_v2_preedit_string_1073743311
+    wlr_input_method_v2_preedit_string* = wlr_input_method_v2_preedit_string_1073743306
 else:
   static :
     hint("Declaration of " & "wlr_input_method_v2_preedit_string" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_surface_v1_state):
   type
-    wlr_session_lock_surface_v1_state* = wlr_session_lock_surface_v1_state_1073743155
+    wlr_session_lock_surface_v1_state* = wlr_session_lock_surface_v1_state_1073743146
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_surface_v1_state" &
         " already exists, not redeclaring")
 when not declared(xkb_keymap_compile_flags):
   type
-    xkb_keymap_compile_flags* = xkb_keymap_compile_flags_1073742931
+    xkb_keymap_compile_flags* = xkb_keymap_compile_flags_1073742922
 else:
   static :
     hint("Declaration of " & "xkb_keymap_compile_flags" &
         " already exists, not redeclaring")
 when not declared(wlr_drag_icon):
   type
-    wlr_drag_icon* = wlr_drag_icon_1073742995
+    wlr_drag_icon* = wlr_drag_icon_1073742986
 else:
   static :
     hint("Declaration of " & "wlr_drag_icon" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_shape_manager_v1_request_set_shape_event):
   type
-    wlr_cursor_shape_manager_v1_request_set_shape_event* = wlr_cursor_shape_manager_v1_request_set_shape_event_1073742909
+    wlr_cursor_shape_manager_v1_request_set_shape_event* = wlr_cursor_shape_manager_v1_request_set_shape_event_1073742900
 else:
   static :
     hint("Declaration of " &
@@ -5679,508 +5722,515 @@ else:
         " already exists, not redeclaring")
 when not declared(compiler_sighandler_t):
   type
-    compiler_sighandler_t* = compiler_sighandler_t_1073742746
+    compiler_sighandler_t* = compiler_sighandler_t_1073742731
 else:
   static :
     hint("Declaration of " & "compiler_sighandler_t" &
         " already exists, not redeclaring")
 when not declared(wlr_output_power_v1_set_mode_event):
   type
-    wlr_output_power_v1_set_mode_event* = wlr_output_power_v1_set_mode_event_1073743075
+    wlr_output_power_v1_set_mode_event* = wlr_output_power_v1_set_mode_event_1073743066
 else:
   static :
     hint("Declaration of " & "wlr_output_power_v1_set_mode_event" &
         " already exists, not redeclaring")
 when not declared(xcb_ewmh_wm_strut_partial_t_struct):
   type
-    xcb_ewmh_wm_strut_partial_t_struct* = xcb_ewmh_wm_strut_partial_t_struct_1073743329
+    xcb_ewmh_wm_strut_partial_t_struct* = xcb_ewmh_wm_strut_partial_t_struct_1073743324
 else:
   static :
     hint("Declaration of " & "xcb_ewmh_wm_strut_partial_t_struct" &
         " already exists, not redeclaring")
 when not declared(libinput_config_drag_state):
   type
-    libinput_config_drag_state* = libinput_config_drag_state_1073742806
+    libinput_config_drag_state* = libinput_config_drag_state_1073742802
 else:
   static :
     hint("Declaration of " & "libinput_config_drag_state" &
         " already exists, not redeclaring")
 when not declared(compiler_uint64_t):
   type
-    compiler_uint64_t* = compiler_uint64_t_1073743271
+    compiler_uint64_t* = compiler_uint64_t_1073743262
 else:
   static :
     hint("Declaration of " & "compiler_uint64_t" &
         " already exists, not redeclaring")
 when not declared(wlr_session):
   type
-    wlr_session* = wlr_session_1073742877
+    wlr_session* = wlr_session_1073742866
 else:
   static :
     hint("Declaration of " & "wlr_session" & " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_state):
   type
-    wlr_xdg_toplevel_state* = wlr_xdg_toplevel_state_1073743213
+    wlr_xdg_toplevel_state* = wlr_xdg_toplevel_state_1073743204
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_state" &
         " already exists, not redeclaring")
 when not declared(xkb_led_index_t):
   type
-    xkb_led_index_t* = xkb_led_index_t_1073742939
+    xkb_led_index_t* = xkb_led_index_t_1073742930
 else:
   static :
     hint("Declaration of " & "xkb_led_index_t" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_motion_absolute_event):
   type
-    wlr_pointer_motion_absolute_event* = wlr_pointer_motion_absolute_event_1073742953
+    wlr_pointer_motion_absolute_event* = wlr_pointer_motion_absolute_event_1073742944
 else:
   static :
     hint("Declaration of " & "wlr_pointer_motion_absolute_event" &
         " already exists, not redeclaring")
 when not declared(wlr_output_mode_aspect_ratio):
   type
-    wlr_output_mode_aspect_ratio* = wlr_output_mode_aspect_ratio_1073742845
+    wlr_output_mode_aspect_ratio* = wlr_output_mode_aspect_ratio_1073742834
 else:
   static :
     hint("Declaration of " & "wlr_output_mode_aspect_ratio" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state):
   type
-    wlr_output_state* = wlr_output_state_1073742847
+    wlr_output_state* = wlr_output_state_1073742836
 else:
   static :
     hint("Declaration of " & "wlr_output_state" &
         " already exists, not redeclaring")
 when not declared(compiler_sigset_t_struct):
   type
-    compiler_sigset_t_struct* = compiler_sigset_t_struct_1073743263
+    compiler_sigset_t_struct* = compiler_sigset_t_struct_1073743254
 else:
   static :
     hint("Declaration of " & "compiler_sigset_t_struct" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_axis_event):
   type
-    wlr_pointer_axis_event* = wlr_pointer_axis_event_1073742957
+    wlr_pointer_axis_event* = wlr_pointer_axis_event_1073742948
 else:
   static :
     hint("Declaration of " & "wlr_pointer_axis_event" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_surface_v1):
   type
-    wlr_session_lock_surface_v1* = wlr_session_lock_surface_v1_1073743153
+    wlr_session_lock_surface_v1* = wlr_session_lock_surface_v1_1073743144
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_surface_v1" &
         " already exists, not redeclaring")
 when not declared(xcb_size_hints_t):
   type
-    xcb_size_hints_t* = xcb_size_hints_t_1073743255
+    xcb_size_hints_t* = xcb_size_hints_t_1073743246
 else:
   static :
     hint("Declaration of " & "xcb_size_hints_t" &
         " already exists, not redeclaring")
-when not declared(wlr_xdg_surface_state):
+when not declared(wlr_surface_state_field):
   type
-    wlr_xdg_surface_state* = wlr_xdg_surface_state_1073743221
+    wlr_surface_state_field* = wlr_surface_state_field_1073742874
 else:
   static :
-    hint("Declaration of " & "wlr_xdg_surface_state" &
+    hint("Declaration of " & "wlr_surface_state_field" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_tree):
   type
-    wlr_scene_tree* = wlr_scene_tree_1073743097
+    wlr_scene_tree* = wlr_scene_tree_1073743088
 else:
   static :
     hint("Declaration of " & "wlr_scene_tree" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_wm_capabilities):
   type
-    wlr_xdg_toplevel_wm_capabilities* = wlr_xdg_toplevel_wm_capabilities_1073743209
+    wlr_xdg_toplevel_wm_capabilities* = wlr_xdg_toplevel_wm_capabilities_1073743200
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_wm_capabilities" &
         " already exists, not redeclaring")
+when not declared(wlr_xdg_surface_state):
+  type
+    wlr_xdg_surface_state* = wlr_xdg_surface_state_1073743212
+else:
+  static :
+    hint("Declaration of " & "wlr_xdg_surface_state" &
+        " already exists, not redeclaring")
 when not declared(wl_listener):
   type
-    wl_listener* = wl_listener_1073742782
+    wl_listener* = wl_listener_1073742771
 else:
   static :
     hint("Declaration of " & "wl_listener" & " already exists, not redeclaring")
 when not declared(compiler_off64_t):
   type
-    compiler_off64_t* = compiler_off64_t_1073743269
+    compiler_off64_t* = compiler_off64_t_1073743260
 else:
   static :
     hint("Declaration of " & "compiler_off64_t" &
         " already exists, not redeclaring")
 when not declared(wlr_scale_filter_mode):
   type
-    wlr_scale_filter_mode* = wlr_scale_filter_mode_1073743115
+    wlr_scale_filter_mode* = wlr_scale_filter_mode_1073743106
 else:
   static :
     hint("Declaration of " & "wlr_scale_filter_mode" &
         " already exists, not redeclaring")
 when not declared(sigval):
   type
-    sigval* = sigval_1073743349
+    sigval* = sigval_1073743342
 else:
   static :
     hint("Declaration of " & "sigval" & " already exists, not redeclaring")
 when not declared(xdg_positioner_constraint_adjustment):
   type
-    xdg_positioner_constraint_adjustment* = xdg_positioner_constraint_adjustment_1073743195
+    xdg_positioner_constraint_adjustment* = xdg_positioner_constraint_adjustment_1073743186
 else:
   static :
     hint("Declaration of " & "xdg_positioner_constraint_adjustment" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_grab):
   type
-    wlr_seat_pointer_grab* = wlr_seat_pointer_grab_1073742991
+    wlr_seat_pointer_grab* = wlr_seat_pointer_grab_1073742982
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_grab" &
         " already exists, not redeclaring")
 when not declared(wl_pointer_axis_relative_direction):
   type
-    wl_pointer_axis_relative_direction* = wl_pointer_axis_relative_direction_1073742961
+    wl_pointer_axis_relative_direction* = wl_pointer_axis_relative_direction_1073742952
 else:
   static :
     hint("Declaration of " & "wl_pointer_axis_relative_direction" &
         " already exists, not redeclaring")
 when not declared(wl_pointer_axis_source):
   type
-    wl_pointer_axis_source* = wl_pointer_axis_source_1073742959
+    wl_pointer_axis_source* = wl_pointer_axis_source_1073742950
 else:
   static :
     hint("Declaration of " & "wl_pointer_axis_source" &
         " already exists, not redeclaring")
 when not declared(wlr_output):
   type
-    wlr_output* = wlr_output_1073742859
+    wlr_output* = wlr_output_1073742848
 else:
   static :
     hint("Declaration of " & "wlr_output" & " already exists, not redeclaring")
 when not declared(compiler_clock_t):
   type
-    compiler_clock_t* = compiler_clock_t_1073743335
+    compiler_clock_t* = compiler_clock_t_1073743266
 else:
   static :
     hint("Declaration of " & "compiler_clock_t" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_decoration_v1):
   type
-    wlr_xdg_toplevel_decoration_v1* = wlr_xdg_toplevel_decoration_v1_1073743227
+    wlr_xdg_toplevel_decoration_v1* = wlr_xdg_toplevel_decoration_v1_1073743218
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_decoration_v1" &
         " already exists, not redeclaring")
 when not declared(xcb_atom_t):
   type
-    xcb_atom_t* = xcb_atom_t_1073743253
+    xcb_atom_t* = xcb_atom_t_1073743244
 else:
   static :
     hint("Declaration of " & "xcb_atom_t" & " already exists, not redeclaring")
 when not declared(pixman_box32_t):
   type
-    pixman_box32_t* = pixman_box32_t_1073743339
+    pixman_box32_t* = pixman_box32_t_1073743332
 else:
   static :
     hint("Declaration of " & "pixman_box32_t" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_modifiers):
   type
-    wlr_keyboard_modifiers* = wlr_keyboard_modifiers_1073742943
+    wlr_keyboard_modifiers* = wlr_keyboard_modifiers_1073742934
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_modifiers" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_timer):
   type
-    wlr_scene_timer* = wlr_scene_timer_1073743137
+    wlr_scene_timer* = wlr_scene_timer_1073743128
 else:
   static :
     hint("Declaration of " & "wlr_scene_timer" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_handle_v1):
   type
-    wlr_ext_foreign_toplevel_handle_v1* = wlr_ext_foreign_toplevel_handle_v1_1073743013
+    wlr_ext_foreign_toplevel_handle_v1* = wlr_ext_foreign_toplevel_handle_v1_1073743004
 else:
   static :
     hint("Declaration of " & "wlr_ext_foreign_toplevel_handle_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_handle_v1_state):
   type
-    wlr_ext_foreign_toplevel_handle_v1_state* = wlr_ext_foreign_toplevel_handle_v1_state_1073743023
+    wlr_ext_foreign_toplevel_handle_v1_state* = wlr_ext_foreign_toplevel_handle_v1_state_1073743014
 else:
   static :
     hint("Declaration of " & "wlr_ext_foreign_toplevel_handle_v1_state" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_image):
   type
-    wlr_xcursor_image* = wlr_xcursor_image_1073743183
+    wlr_xcursor_image* = wlr_xcursor_image_1073743174
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_image" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_configure):
   type
-    wlr_xdg_toplevel_configure* = wlr_xdg_toplevel_configure_1073743215
+    wlr_xdg_toplevel_configure* = wlr_xdg_toplevel_configure_1073743206
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_configure" &
         " already exists, not redeclaring")
 when not declared(wlr_output_image_description):
   type
-    wlr_output_image_description* = wlr_output_image_description_1073742857
+    wlr_output_image_description* = wlr_output_image_description_1073742846
 else:
   static :
     hint("Declaration of " & "wlr_output_image_description" &
         " already exists, not redeclaring")
 when not declared(xkb_keysym_t):
   type
-    xkb_keysym_t* = xkb_keysym_t_1073742921
+    xkb_keysym_t* = xkb_keysym_t_1073742912
 else:
   static :
     hint("Declaration of " & "xkb_keysym_t" & " already exists, not redeclaring")
 when not declared(zwlr_layer_shell_v1_layer):
   type
-    zwlr_layer_shell_v1_layer* = zwlr_layer_shell_v1_layer_1073743047
+    zwlr_layer_shell_v1_layer* = zwlr_layer_shell_v1_layer_1073743038
 else:
   static :
     hint("Declaration of " & "zwlr_layer_shell_v1_layer" &
         " already exists, not redeclaring")
 when not declared(libinput_config_tap_button_map):
   type
-    libinput_config_tap_button_map* = libinput_config_tap_button_map_1073742804
+    libinput_config_tap_button_map* = libinput_config_tap_button_map_1073742793
 else:
   static :
     hint("Declaration of " & "libinput_config_tap_button_map" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_state):
   type
-    wlr_seat_pointer_state* = wlr_seat_pointer_state_1073742971
+    wlr_seat_pointer_state* = wlr_seat_pointer_state_1073742962
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_state" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_inhibit_manager_v1):
   type
-    wlr_idle_inhibit_manager_v1* = wlr_idle_inhibit_manager_v1_1073743029
+    wlr_idle_inhibit_manager_v1* = wlr_idle_inhibit_manager_v1_1073743020
 else:
   static :
     hint("Declaration of " & "wlr_idle_inhibit_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_state):
   type
-    wlr_surface_state* = wlr_surface_state_1073742891
+    wlr_surface_state* = wlr_surface_state_1073742882
 else:
   static :
     hint("Declaration of " & "wlr_surface_state" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_output_manager_v1):
   type
-    wlr_xdg_output_manager_v1* = wlr_xdg_output_manager_v1_1073743231
+    wlr_xdg_output_manager_v1* = wlr_xdg_output_manager_v1_1073743222
 else:
   static :
     hint("Declaration of " & "wlr_xdg_output_manager_v1" &
         " already exists, not redeclaring")
 when not declared(xcb_icccm_wm_hints_t_struct):
   type
-    xcb_icccm_wm_hints_t_struct* = xcb_icccm_wm_hints_t_struct_1073743321
+    xcb_icccm_wm_hints_t_struct* = xcb_icccm_wm_hints_t_struct_1073743316
 else:
   static :
     hint("Declaration of " & "xcb_icccm_wm_hints_t_struct" &
         " already exists, not redeclaring")
 when not declared(wlr_allocator):
   type
-    wlr_allocator* = wlr_allocator_1073742869
+    wlr_allocator* = wlr_allocator_1073742858
 else:
   static :
     hint("Declaration of " & "wlr_allocator" &
         " already exists, not redeclaring")
 when not declared(wl_notify_func_t):
   type
-    wl_notify_func_t* = wl_notify_func_t_1073742784
+    wl_notify_func_t* = wl_notify_func_t_1073742773
 else:
   static :
     hint("Declaration of " & "wl_notify_func_t" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraint_v1_type):
   type
-    wlr_pointer_constraint_v1_type* = wlr_pointer_constraint_v1_type_1073743079
+    wlr_pointer_constraint_v1_type* = wlr_pointer_constraint_v1_type_1073743070
 else:
   static :
     hint("Declaration of " & "wlr_pointer_constraint_v1_type" &
         " already exists, not redeclaring")
 when not declared(timespec):
   type
-    timespec* = timespec_1073742740
+    timespec* = timespec_1073742725
 else:
   static :
     hint("Declaration of " & "timespec" & " already exists, not redeclaring")
 when not declared(wl_display_global_filter_func_t):
   type
-    wl_display_global_filter_func_t* = wl_display_global_filter_func_t_1073742778
+    wl_display_global_filter_func_t* = wl_display_global_filter_func_t_1073742767
 else:
   static :
     hint("Declaration of " & "wl_display_global_filter_func_t" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_icccm_input_model):
   type
-    wlr_xwayland_icccm_input_model* = wlr_xwayland_icccm_input_model_1073743245
+    wlr_xwayland_icccm_input_model* = wlr_xwayland_icccm_input_model_1073743236
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_icccm_input_model" &
         " already exists, not redeclaring")
 when not declared(pid_t):
   type
-    pid_t* = pid_t_1073742736
+    pid_t* = pid_t_1073742721
 else:
   static :
     hint("Declaration of " & "pid_t" & " already exists, not redeclaring")
 when not declared(wlr_addon_interface):
   type
-    wlr_addon_interface* = wlr_addon_interface_1073743319
+    wlr_addon_interface* = wlr_addon_interface_1073743314
 else:
   static :
     hint("Declaration of " & "wlr_addon_interface" &
         " already exists, not redeclaring")
 when not declared(wlr_linux_dmabuf_feedback_v1_init_options):
   type
-    wlr_linux_dmabuf_feedback_v1_init_options* = wlr_linux_dmabuf_feedback_v1_init_options_1073743127
+    wlr_linux_dmabuf_feedback_v1_init_options* = wlr_linux_dmabuf_feedback_v1_init_options_1073743118
 else:
   static :
     hint("Declaration of " & "wlr_linux_dmabuf_feedback_v1_init_options" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor):
   type
-    wlr_xcursor* = wlr_xcursor_1073743181
+    wlr_xcursor* = wlr_xcursor_1073743172
 else:
   static :
     hint("Declaration of " & "wlr_xcursor" & " already exists, not redeclaring")
 when not declared(wlr_data_source_impl):
   type
-    wlr_data_source_impl* = wlr_data_source_impl_1073743295
+    wlr_data_source_impl* = wlr_data_source_impl_1073743290
 else:
   static :
     hint("Declaration of " & "wlr_data_source_impl" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_configure_event):
   type
-    wlr_xwayland_surface_configure_event* = wlr_xwayland_surface_configure_event_1073743259
+    wlr_xwayland_surface_configure_event* = wlr_xwayland_surface_configure_event_1073743250
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_surface_configure_event" &
         " already exists, not redeclaring")
 when not declared(xcb_pixmap_t):
   type
-    xcb_pixmap_t* = xcb_pixmap_t_1073743347
+    xcb_pixmap_t* = xcb_pixmap_t_1073743340
 else:
   static :
     hint("Declaration of " & "xcb_pixmap_t" & " already exists, not redeclaring")
 when not declared(wlr_seat_request_set_selection_event):
   type
-    wlr_seat_request_set_selection_event* = wlr_seat_request_set_selection_event_1073742979
+    wlr_seat_request_set_selection_event* = wlr_seat_request_set_selection_event_1073742970
 else:
   static :
     hint("Declaration of " & "wlr_seat_request_set_selection_event" &
         " already exists, not redeclaring")
 when not declared(xkb_level_index_t):
   type
-    xkb_level_index_t* = xkb_level_index_t_1073742925
+    xkb_level_index_t* = xkb_level_index_t_1073742916
 else:
   static :
     hint("Declaration of " & "xkb_level_index_t" &
         " already exists, not redeclaring")
 when not declared(pixman_region32_data):
   type
-    pixman_region32_data* = pixman_region32_data_1073743353
+    pixman_region32_data* = pixman_region32_data_1073743346
 else:
   static :
     hint("Declaration of " & "pixman_region32_data" &
         " already exists, not redeclaring")
 when not declared(wlr_gamma_control_manager_v1):
   type
-    wlr_gamma_control_manager_v1* = wlr_gamma_control_manager_v1_1073743027
+    wlr_gamma_control_manager_v1* = wlr_gamma_control_manager_v1_1073743018
 else:
   static :
     hint("Declaration of " & "wlr_gamma_control_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraint_v1_state):
   type
-    wlr_pointer_constraint_v1_state* = wlr_pointer_constraint_v1_state_1073743087
+    wlr_pointer_constraint_v1_state* = wlr_pointer_constraint_v1_state_1073743078
 else:
   static :
     hint("Declaration of " & "wlr_pointer_constraint_v1_state" &
         " already exists, not redeclaring")
 when not declared(wlr_output_head_v1_state):
   type
-    wlr_output_head_v1_state* = wlr_output_head_v1_state_1073743069
+    wlr_output_head_v1_state* = wlr_output_head_v1_state_1073743060
 else:
   static :
     hint("Declaration of " & "wlr_output_head_v1_state" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_manager_v2):
   type
-    wlr_input_method_manager_v2* = wlr_input_method_manager_v2_1073743043
+    wlr_input_method_manager_v2* = wlr_input_method_manager_v2_1073743034
 else:
   static :
     hint("Declaration of " & "wlr_input_method_manager_v2" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_manager_v3):
   type
-    wlr_text_input_manager_v3* = wlr_text_input_manager_v3_1073743167
+    wlr_text_input_manager_v3* = wlr_text_input_manager_v3_1073743158
 else:
   static :
     hint("Declaration of " & "wlr_text_input_manager_v3" &
         " already exists, not redeclaring")
 when not declared(xcb_icccm_wm_hints_t):
   type
-    xcb_icccm_wm_hints_t* = xcb_icccm_wm_hints_t_1073743237
+    xcb_icccm_wm_hints_t* = xcb_icccm_wm_hints_t_1073743228
 else:
   static :
     hint("Declaration of " & "xcb_icccm_wm_hints_t" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_manager_v1):
   type
-    wlr_session_lock_manager_v1* = wlr_session_lock_manager_v1_1073743147
+    wlr_session_lock_manager_v1* = wlr_session_lock_manager_v1_1073743138
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1):
   type
-    wlr_output_configuration_v1* = wlr_output_configuration_v1_1073743065
+    wlr_output_configuration_v1* = wlr_output_configuration_v1_1073743056
 else:
   static :
     hint("Declaration of " & "wlr_output_configuration_v1" &
         " already exists, not redeclaring")
 when not declared(internal_IO_FILE):
   type
-    internal_IO_FILE* = internal_IO_FILE_1073742758
+    internal_IO_FILE* = internal_IO_FILE_1073742743
 else:
   static :
     hint("Declaration of " & "internal_IO_FILE" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_surface_v1_configure):
   type
-    wlr_session_lock_surface_v1_configure* = wlr_session_lock_surface_v1_configure_1073743151
+    wlr_session_lock_surface_v1_configure* = wlr_session_lock_surface_v1_configure_1073743142
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_surface_v1_configure" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_decoration_v1_mode):
   type
-    wlr_xdg_toplevel_decoration_v1_mode* = wlr_xdg_toplevel_decoration_v1_mode_1073743223
+    wlr_xdg_toplevel_decoration_v1_mode* = wlr_xdg_toplevel_decoration_v1_mode_1073743214
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_decoration_v1_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request):
   type
-    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request* = wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743011
+    wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request* = wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743002
 else:
   static :
     hint("Declaration of " &
@@ -6188,1303 +6238,1322 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_linux_drm_syncobj_manager_v1):
   type
-    wlr_linux_drm_syncobj_manager_v1* = wlr_linux_drm_syncobj_manager_v1_1073743061
+    wlr_linux_drm_syncobj_manager_v1* = wlr_linux_drm_syncobj_manager_v1_1073743052
 else:
   static :
     hint("Declaration of " & "wlr_linux_drm_syncobj_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_iterator_func_t):
   type
-    wlr_surface_iterator_func_t* = wlr_surface_iterator_func_t_1073742895
+    wlr_surface_iterator_func_t* = wlr_surface_iterator_func_t_1073742886
 else:
   static :
     hint("Declaration of " & "wlr_surface_iterator_func_t" &
         " already exists, not redeclaring")
 when not declared(uint_typedef):
   type
-    uint_typedef* = uint_typedef_1073742760
+    uint_typedef* = uint_typedef_1073742745
 else:
   static :
     hint("Declaration of " & "uint_typedef" & " already exists, not redeclaring")
 when not declared(compiler_syscall_slong_t):
   type
-    compiler_syscall_slong_t* = compiler_syscall_slong_t_1073742744
+    compiler_syscall_slong_t* = compiler_syscall_slong_t_1073742729
 else:
   static :
     hint("Declaration of " & "compiler_syscall_slong_t" &
         " already exists, not redeclaring")
 when not declared(wlr_primary_selection_v1_device_manager):
   type
-    wlr_primary_selection_v1_device_manager* = wlr_primary_selection_v1_device_manager_1073743091
+    wlr_primary_selection_v1_device_manager* = wlr_primary_selection_v1_device_manager_1073743082
 else:
   static :
     hint("Declaration of " & "wlr_primary_selection_v1_device_manager" &
         " already exists, not redeclaring")
 when not declared(wlr_data_device_manager):
   type
-    wlr_data_device_manager* = wlr_data_device_manager_1073742997
+    wlr_data_device_manager* = wlr_data_device_manager_1073742988
 else:
   static :
     hint("Declaration of " & "wlr_data_device_manager" &
         " already exists, not redeclaring")
 when not declared(wlr_backend_output_state):
   type
-    wlr_backend_output_state* = wlr_backend_output_state_1073742875
+    wlr_backend_output_state* = wlr_backend_output_state_1073742864
 else:
   static :
     hint("Declaration of " & "wlr_backend_output_state" &
         " already exists, not redeclaring")
 when not declared(xcb_generic_event_t_struct):
   type
-    xcb_generic_event_t_struct* = xcb_generic_event_t_struct_1073743325
+    xcb_generic_event_t_struct* = xcb_generic_event_t_struct_1073743320
 else:
   static :
     hint("Declaration of " & "xcb_generic_event_t_struct" &
         " already exists, not redeclaring")
 when not declared(wlr_texture):
   type
-    wlr_texture* = wlr_texture_1073743125
+    wlr_texture* = wlr_texture_1073743116
 else:
   static :
     hint("Declaration of " & "wlr_texture" & " already exists, not redeclaring")
+when not declared(clock_t):
+  type
+    clock_t* = clock_t_1073742749
+else:
+  static :
+    hint("Declaration of " & "clock_t" & " already exists, not redeclaring")
 when not declared(xdg_positioner_gravity):
   type
-    xdg_positioner_gravity* = xdg_positioner_gravity_1073743193
+    xdg_positioner_gravity* = xdg_positioner_gravity_1073743184
 else:
   static :
     hint("Declaration of " & "xdg_positioner_gravity" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_surface):
   type
-    wlr_xdg_surface* = wlr_xdg_surface_1073743139
+    wlr_xdg_surface* = wlr_xdg_surface_1073743130
 else:
   static :
     hint("Declaration of " & "wlr_xdg_surface" &
         " already exists, not redeclaring")
 when not declared(xkb_keycode_t):
   type
-    xkb_keycode_t* = xkb_keycode_t_1073742919
+    xkb_keycode_t* = xkb_keycode_t_1073742910
 else:
   static :
     hint("Declaration of " & "xkb_keycode_t" &
         " already exists, not redeclaring")
 when not declared(wlr_color_named_primaries):
   type
-    wlr_color_named_primaries* = wlr_color_named_primaries_1073743119
+    wlr_color_named_primaries* = wlr_color_named_primaries_1073743110
 else:
   static :
     hint("Declaration of " & "wlr_color_named_primaries" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_state_options):
   type
-    wlr_scene_output_state_options* = wlr_scene_output_state_options_1073743135
+    wlr_scene_output_state_options* = wlr_scene_output_state_options_1073743126
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_state_options" &
         " already exists, not redeclaring")
 when not declared(xcb_ewmh_wm_strut_partial_t):
   type
-    xcb_ewmh_wm_strut_partial_t* = xcb_ewmh_wm_strut_partial_t_1073743257
+    xcb_ewmh_wm_strut_partial_t* = xcb_ewmh_wm_strut_partial_t_1073743248
 else:
   static :
     hint("Declaration of " & "xcb_ewmh_wm_strut_partial_t" &
         " already exists, not redeclaring")
 when not declared(wl_list):
   type
-    wl_list* = wl_list_1073742768
+    wl_list* = wl_list_1073742757
 else:
   static :
     hint("Declaration of " & "wl_list" & " already exists, not redeclaring")
 when not declared(wlr_seat_touch_grab):
   type
-    wlr_seat_touch_grab* = wlr_seat_touch_grab_1073742993
+    wlr_seat_touch_grab* = wlr_seat_touch_grab_1073742984
 else:
   static :
     hint("Declaration of " & "wlr_seat_touch_grab" &
         " already exists, not redeclaring")
 when not declared(wlr_subcompositor):
   type
-    wlr_subcompositor* = wlr_subcompositor_1073743159
+    wlr_subcompositor* = wlr_subcompositor_1073743150
 else:
   static :
     hint("Declaration of " & "wlr_subcompositor" &
         " already exists, not redeclaring")
 when not declared(siginfo_t_struct):
   type
-    siginfo_t_struct* = siginfo_t_struct_1073743261
+    siginfo_t_struct* = siginfo_t_struct_1073743252
 else:
   static :
     hint("Declaration of " & "siginfo_t_struct" &
         " already exists, not redeclaring")
 when not declared(xkb_mod_mask_t):
   type
-    xkb_mod_mask_t* = xkb_mod_mask_t_1073743293
+    xkb_mod_mask_t* = xkb_mod_mask_t_1073743288
 else:
   static :
     hint("Declaration of " & "xkb_mod_mask_t" &
         " already exists, not redeclaring")
 when not declared(wl_keyboard_key_state):
   type
-    wl_keyboard_key_state* = wl_keyboard_key_state_1073742796
+    wl_keyboard_key_state* = wl_keyboard_key_state_1073742785
 else:
   static :
     hint("Declaration of " & "wl_keyboard_key_state" &
         " already exists, not redeclaring")
 when not declared(wlr_presentation):
   type
-    wlr_presentation* = wlr_presentation_1073743089
+    wlr_presentation* = wlr_presentation_1073743080
 else:
   static :
     hint("Declaration of " & "wlr_presentation" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_impl):
   type
-    wlr_pointer_impl* = wlr_pointer_impl_1073742949
+    wlr_pointer_impl* = wlr_pointer_impl_1073742940
 else:
   static :
     hint("Declaration of " & "wlr_pointer_impl" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_state):
   type
-    wlr_seat_keyboard_state* = wlr_seat_keyboard_state_1073742973
+    wlr_seat_keyboard_state* = wlr_seat_keyboard_state_1073742964
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_state" &
         " already exists, not redeclaring")
 when not declared(wlr_alpha_modifier_v1):
   type
-    wlr_alpha_modifier_v1* = wlr_alpha_modifier_v1_1073742883
+    wlr_alpha_modifier_v1* = wlr_alpha_modifier_v1_1073742872
 else:
   static :
     hint("Declaration of " & "wlr_alpha_modifier_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_shell):
   type
-    wlr_xdg_shell* = wlr_xdg_shell_1073743197
+    wlr_xdg_shell* = wlr_xdg_shell_1073743188
 else:
   static :
     hint("Declaration of " & "wlr_xdg_shell" &
         " already exists, not redeclaring")
 when not declared(wlr_drag_grab_type):
   type
-    wlr_drag_grab_type* = wlr_drag_grab_type_1073742987
+    wlr_drag_grab_type* = wlr_drag_grab_type_1073742978
 else:
   static :
     hint("Declaration of " & "wlr_drag_grab_type" &
         " already exists, not redeclaring")
 when not declared(wlr_drm_format):
   type
-    wlr_drm_format* = wlr_drm_format_1073743283
+    wlr_drm_format* = wlr_drm_format_1073743278
 else:
   static :
     hint("Declaration of " & "wlr_drm_format" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraint_v1):
   type
-    wlr_pointer_constraint_v1* = wlr_pointer_constraint_v1_1073743081
+    wlr_pointer_constraint_v1* = wlr_pointer_constraint_v1_1073743072
 else:
   static :
     hint("Declaration of " & "wlr_pointer_constraint_v1" &
         " already exists, not redeclaring")
 when not declared(compiler_dev_t):
   type
-    compiler_dev_t* = compiler_dev_t_1073743309
+    compiler_dev_t* = compiler_dev_t_1073743304
 else:
   static :
     hint("Declaration of " & "compiler_dev_t" &
         " already exists, not redeclaring")
 when not declared(wlr_primary_selection_source):
   type
-    wlr_primary_selection_source* = wlr_primary_selection_source_1073742967
+    wlr_primary_selection_source* = wlr_primary_selection_source_1073742958
 else:
   static :
     hint("Declaration of " & "wlr_primary_selection_source" &
         " already exists, not redeclaring")
 when not declared(wl_output_transform):
   type
-    wl_output_transform* = wl_output_transform_1073742798
+    wl_output_transform* = wl_output_transform_1073742787
 else:
   static :
     hint("Declaration of " & "wl_output_transform" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output):
   type
-    wlr_scene_output* = wlr_scene_output_1073743113
+    wlr_scene_output* = wlr_scene_output_1073743104
 else:
   static :
     hint("Declaration of " & "wlr_scene_output" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_decoration_manager_v1):
   type
-    wlr_xdg_decoration_manager_v1* = wlr_xdg_decoration_manager_v1_1073743225
+    wlr_xdg_decoration_manager_v1* = wlr_xdg_decoration_manager_v1_1073743216
 else:
   static :
     hint("Declaration of " & "wlr_xdg_decoration_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland):
   type
-    wlr_xwayland* = wlr_xwayland_1073743239
+    wlr_xwayland* = wlr_xwayland_1073743230
 else:
   static :
     hint("Declaration of " & "wlr_xwayland" & " already exists, not redeclaring")
-when not declared(wl_resource_destroy_func_t):
+when not declared(compiler_ssize_t):
   type
-    wl_resource_destroy_func_t* = wl_resource_destroy_func_t_1073743281
+    compiler_ssize_t* = compiler_ssize_t_1073743270
 else:
   static :
-    hint("Declaration of " & "wl_resource_destroy_func_t" &
+    hint("Declaration of " & "compiler_ssize_t" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_button_event):
   type
-    wlr_pointer_button_event* = wlr_pointer_button_event_1073742955
+    wlr_pointer_button_event* = wlr_pointer_button_event_1073742946
 else:
   static :
     hint("Declaration of " & "wlr_pointer_button_event" &
         " already exists, not redeclaring")
+when not declared(wl_resource_destroy_func_t):
+  type
+    wl_resource_destroy_func_t* = wl_resource_destroy_func_t_1073743276
+else:
+  static :
+    hint("Declaration of " & "wl_resource_destroy_func_t" &
+        " already exists, not redeclaring")
 when not declared(sigaction):
   type
-    sigaction* = sigaction_1073742750
+    sigaction* = sigaction_1073742735
 else:
   static :
     hint("Declaration of " & "sigaction" & " already exists, not redeclaring")
 when not declared(wlr_linux_dmabuf_v1):
   type
-    wlr_linux_dmabuf_v1* = wlr_linux_dmabuf_v1_1073743059
+    wlr_linux_dmabuf_v1* = wlr_linux_dmabuf_v1_1073743050
 else:
   static :
     hint("Declaration of " & "wlr_linux_dmabuf_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_power_manager_v1):
   type
-    wlr_output_power_manager_v1* = wlr_output_power_manager_v1_1073743073
+    wlr_output_power_manager_v1* = wlr_output_power_manager_v1_1073743064
 else:
   static :
     hint("Declaration of " & "wlr_output_power_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_adaptive_sync_status):
   type
-    wlr_output_adaptive_sync_status* = wlr_output_adaptive_sync_status_1073742865
+    wlr_output_adaptive_sync_status* = wlr_output_adaptive_sync_status_1073742854
 else:
   static :
     hint("Declaration of " & "wlr_output_adaptive_sync_status" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_motion_event):
   type
-    wlr_pointer_motion_event* = wlr_pointer_motion_event_1073742951
+    wlr_pointer_motion_event* = wlr_pointer_motion_event_1073742942
 else:
   static :
     hint("Declaration of " & "wlr_pointer_motion_event" &
         " already exists, not redeclaring")
 when not declared(wlr_addon_set):
   type
-    wlr_addon_set* = wlr_addon_set_1073742841
+    wlr_addon_set* = wlr_addon_set_1073742830
 else:
   static :
     hint("Declaration of " & "wlr_addon_set" &
         " already exists, not redeclaring")
 when not declared(libinput_config_send_events_mode):
   type
-    libinput_config_send_events_mode* = libinput_config_send_events_mode_1073742817
+    libinput_config_send_events_mode* = libinput_config_send_events_mode_1073742806
 else:
   static :
     hint("Declaration of " & "libinput_config_send_events_mode" &
         " already exists, not redeclaring")
 when not declared(xkb_context_flags):
   type
-    xkb_context_flags* = xkb_context_flags_1073742929
+    xkb_context_flags* = xkb_context_flags_1073742920
 else:
   static :
     hint("Declaration of " & "xkb_context_flags" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_layer_surface_v1):
   type
-    wlr_scene_layer_surface_v1* = wlr_scene_layer_surface_v1_1073743133
+    wlr_scene_layer_surface_v1* = wlr_scene_layer_surface_v1_1073743124
 else:
   static :
     hint("Declaration of " & "wlr_scene_layer_surface_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_output):
   type
-    wlr_output_layout_output* = wlr_output_layout_output_1073742899
+    wlr_output_layout_output* = wlr_output_layout_output_1073742890
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_output" &
         " already exists, not redeclaring")
 when not declared(wlr_edges):
   type
-    wlr_edges* = wlr_edges_1073743045
+    wlr_edges* = wlr_edges_1073743036
 else:
   static :
     hint("Declaration of " & "wlr_edges" & " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_request_set_cursor_event):
   type
-    wlr_seat_pointer_request_set_cursor_event* = wlr_seat_pointer_request_set_cursor_event_1073742977
+    wlr_seat_pointer_request_set_cursor_event* = wlr_seat_pointer_request_set_cursor_event_1073742968
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_request_set_cursor_event" &
         " already exists, not redeclaring")
 when not declared(libinput_config_tap_state):
   type
-    libinput_config_tap_state* = libinput_config_tap_state_1073742800
+    libinput_config_tap_state* = libinput_config_tap_state_1073742789
 else:
   static :
     hint("Declaration of " & "libinput_config_tap_state" &
         " already exists, not redeclaring")
 when not declared(libinput_config_middle_emulation_state):
   type
-    libinput_config_middle_emulation_state* = libinput_config_middle_emulation_state_1073742823
+    libinput_config_middle_emulation_state* = libinput_config_middle_emulation_state_1073742812
 else:
   static :
     hint("Declaration of " & "libinput_config_middle_emulation_state" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_image_capture_source_v1):
   type
-    wlr_ext_image_capture_source_v1* = wlr_ext_image_capture_source_v1_1073743005
+    wlr_ext_image_capture_source_v1* = wlr_ext_image_capture_source_v1_1073742996
 else:
   static :
     hint("Declaration of " & "wlr_ext_image_capture_source_v1" &
         " already exists, not redeclaring")
+when not declared(ssize_t):
+  type
+    ssize_t* = ssize_t_1073742755
+else:
+  static :
+    hint("Declaration of " & "ssize_t" & " already exists, not redeclaring")
 when not declared(wlr_fractional_scale_manager_v1):
   type
-    wlr_fractional_scale_manager_v1* = wlr_fractional_scale_manager_v1_1073743025
+    wlr_fractional_scale_manager_v1* = wlr_fractional_scale_manager_v1_1073743016
 else:
   static :
     hint("Declaration of " & "wlr_fractional_scale_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_log_importance):
   type
-    wlr_log_importance* = wlr_log_importance_1073743233
+    wlr_log_importance* = wlr_log_importance_1073743224
 else:
   static :
     hint("Declaration of " & "wlr_log_importance" &
         " already exists, not redeclaring")
 when not declared(pixman_region32_data_t):
   type
-    pixman_region32_data_t* = pixman_region32_data_t_1073743341
+    pixman_region32_data_t* = pixman_region32_data_t_1073743334
 else:
   static :
     hint("Declaration of " & "pixman_region32_data_t" &
         " already exists, not redeclaring")
 when not declared(wlr_drm_format_set):
   type
-    wlr_drm_format_set* = wlr_drm_format_set_1073742835
+    wlr_drm_format_set* = wlr_drm_format_set_1073742824
 else:
   static :
     hint("Declaration of " & "wlr_drm_format_set" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_pointer_v1_new_pointer_event):
   type
-    wlr_virtual_pointer_v1_new_pointer_event* = wlr_virtual_pointer_v1_new_pointer_event_1073743179
+    wlr_virtual_pointer_v1_new_pointer_event* = wlr_virtual_pointer_v1_new_pointer_event_1073743170
 else:
   static :
     hint("Declaration of " & "wlr_virtual_pointer_v1_new_pointer_event" &
         " already exists, not redeclaring")
 when not declared(wl_seat_capability):
   type
-    wl_seat_capability* = wl_seat_capability_1073742790
+    wl_seat_capability* = wl_seat_capability_1073742779
 else:
   static :
     hint("Declaration of " & "wl_seat_capability" &
         " already exists, not redeclaring")
 when not declared(wlr_input_device):
   type
-    wlr_input_device* = wlr_input_device_1073742879
+    wlr_input_device* = wlr_input_device_1073742868
 else:
   static :
     hint("Declaration of " & "wlr_input_device" &
         " already exists, not redeclaring")
 when not declared(wp_cursor_shape_device_v1_shape):
   type
-    wp_cursor_shape_device_v1_shape* = wp_cursor_shape_device_v1_shape_1073742915
+    wp_cursor_shape_device_v1_shape* = wp_cursor_shape_device_v1_shape_1073742906
 else:
   static :
     hint("Declaration of " & "wp_cursor_shape_device_v1_shape" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_surface_role):
   type
-    wlr_xdg_surface_role* = wlr_xdg_surface_role_1073743207
+    wlr_xdg_surface_role* = wlr_xdg_surface_role_1073743198
 else:
   static :
     hint("Declaration of " & "wlr_xdg_surface_role" &
         " already exists, not redeclaring")
 when not declared(xcb_size_hints_t_struct):
   type
-    xcb_size_hints_t_struct* = xcb_size_hints_t_struct_1073743327
+    xcb_size_hints_t_struct* = xcb_size_hints_t_struct_1073743322
 else:
   static :
     hint("Declaration of " & "xcb_size_hints_t_struct" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_features):
   type
-    wlr_text_input_v3_features* = wlr_text_input_v3_features_1073743161
+    wlr_text_input_v3_features* = wlr_text_input_v3_features_1073743152
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_features" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_v1):
   type
-    wlr_session_lock_v1* = wlr_session_lock_v1_1073743149
+    wlr_session_lock_v1* = wlr_session_lock_v1_1073743140
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_v1" &
         " already exists, not redeclaring")
 when not declared(zwp_pointer_constraints_v1_lifetime):
   type
-    zwp_pointer_constraints_v1_lifetime* = zwp_pointer_constraints_v1_lifetime_1073743085
+    zwp_pointer_constraints_v1_lifetime* = zwp_pointer_constraints_v1_lifetime_1073743076
 else:
   static :
     hint("Declaration of " & "zwp_pointer_constraints_v1_lifetime" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup_configure):
   type
-    wlr_xdg_popup_configure* = wlr_xdg_popup_configure_1073743203
+    wlr_xdg_popup_configure* = wlr_xdg_popup_configure_1073743194
 else:
   static :
     hint("Declaration of " & "wlr_xdg_popup_configure" &
         " already exists, not redeclaring")
 when not declared(wl_interface):
   type
-    wl_interface* = wl_interface_1073742780
+    wl_interface* = wl_interface_1073742769
 else:
   static :
     hint("Declaration of " & "wl_interface" & " already exists, not redeclaring")
 when not declared(wlr_color_primaries):
   type
-    wlr_color_primaries* = wlr_color_primaries_1073742863
+    wlr_color_primaries* = wlr_color_primaries_1073742852
 else:
   static :
     hint("Declaration of " & "wlr_color_primaries" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_type):
   type
-    wlr_scene_node_type* = wlr_scene_node_type_1073743095
+    wlr_scene_node_type* = wlr_scene_node_type_1073743086
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_type" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard):
   type
-    wlr_keyboard* = wlr_keyboard_1073742935
+    wlr_keyboard* = wlr_keyboard_1073742926
 else:
   static :
     hint("Declaration of " & "wlr_keyboard" & " already exists, not redeclaring")
 when not declared(div_t):
   type
-    div_t* = div_t_1073742762
+    div_t* = div_t_1073742747
 else:
   static :
     hint("Declaration of " & "div_t" & " already exists, not redeclaring")
 when not declared(wlr_serial_range):
   type
-    wlr_serial_range* = wlr_serial_range_1073743343
+    wlr_serial_range* = wlr_serial_range_1073743336
 else:
   static :
     hint("Declaration of " & "wlr_serial_range" &
         " already exists, not redeclaring")
 when not declared(wlr_log_func_t):
   type
-    wlr_log_func_t* = wlr_log_func_t_1073743235
+    wlr_log_func_t* = wlr_log_func_t_1073743226
 else:
   static :
     hint("Declaration of " & "wlr_log_func_t" &
         " already exists, not redeclaring")
 when not declared(libinput_config_accel_profile):
   type
-    libinput_config_accel_profile* = libinput_config_accel_profile_1073742819
+    libinput_config_accel_profile* = libinput_config_accel_profile_1073742808
 else:
   static :
     hint("Declaration of " & "libinput_config_accel_profile" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_decoration_v1_state):
   type
-    wlr_xdg_toplevel_decoration_v1_state* = wlr_xdg_toplevel_decoration_v1_state_1073743229
+    wlr_xdg_toplevel_decoration_v1_state* = wlr_xdg_toplevel_decoration_v1_state_1073743220
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_decoration_v1_state" &
         " already exists, not redeclaring")
 when not declared(FILE):
   type
-    FILE* = FILE_1073742756
+    FILE* = FILE_1073742741
 else:
   static :
     hint("Declaration of " & "FILE" & " already exists, not redeclaring")
 when not declared(wlr_box):
   type
-    wlr_box* = wlr_box_1073742829
+    wlr_box* = wlr_box_1073742818
 else:
   static :
     hint("Declaration of " & "wlr_box" & " already exists, not redeclaring")
 when not declared(wlr_xdg_positioner_rules):
   type
-    wlr_xdg_positioner_rules* = wlr_xdg_positioner_rules_1073743199
+    wlr_xdg_positioner_rules* = wlr_xdg_positioner_rules_1073743190
 else:
   static :
     hint("Declaration of " & "wlr_xdg_positioner_rules" &
         " already exists, not redeclaring")
 when not declared(wl_message):
   type
-    wl_message* = wl_message_1073743277
+    wl_message* = wl_message_1073743272
 else:
   static :
     hint("Declaration of " & "wl_message" & " already exists, not redeclaring")
 when not declared(wlr_output_event_present):
   type
-    wlr_output_event_present* = wlr_output_event_present_1073742871
+    wlr_output_event_present* = wlr_output_event_present_1073742860
 else:
   static :
     hint("Declaration of " & "wlr_output_event_present" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_button):
   type
-    wlr_seat_pointer_button* = wlr_seat_pointer_button_1073743301
+    wlr_seat_pointer_button* = wlr_seat_pointer_button_1073743296
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_button" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_keyboard_manager_v1):
   type
-    wlr_virtual_keyboard_manager_v1* = wlr_virtual_keyboard_manager_v1_1073743171
+    wlr_virtual_keyboard_manager_v1* = wlr_virtual_keyboard_manager_v1_1073743162
 else:
   static :
     hint("Declaration of " & "wlr_virtual_keyboard_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_grab_interface):
   type
-    wlr_keyboard_grab_interface* = wlr_keyboard_grab_interface_1073743303
+    wlr_keyboard_grab_interface* = wlr_keyboard_grab_interface_1073743298
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_grab_interface" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_data_control_manager_v1):
   type
-    wlr_ext_data_control_manager_v1* = wlr_ext_data_control_manager_v1_1073743003
+    wlr_ext_data_control_manager_v1* = wlr_ext_data_control_manager_v1_1073742994
 else:
   static :
     hint("Declaration of " & "wlr_ext_data_control_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_synced_impl):
   type
-    wlr_surface_synced_impl* = wlr_surface_synced_impl_1073743315
+    wlr_surface_synced_impl* = wlr_surface_synced_impl_1073743310
 else:
   static :
     hint("Declaration of " & "wlr_surface_synced_impl" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_state):
   type
-    wlr_input_method_v2_state* = wlr_input_method_v2_state_1073743037
+    wlr_input_method_v2_state* = wlr_input_method_v2_state_1073743028
 else:
   static :
     hint("Declaration of " & "wlr_input_method_v2_state" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_activation_v1):
   type
-    wlr_xdg_activation_v1* = wlr_xdg_activation_v1_1073743185
+    wlr_xdg_activation_v1* = wlr_xdg_activation_v1_1073743176
 else:
   static :
     hint("Declaration of " & "wlr_xdg_activation_v1" &
         " already exists, not redeclaring")
 when not declared(libinput_config_status):
   type
-    libinput_config_status* = libinput_config_status_1073742802
+    libinput_config_status* = libinput_config_status_1073742791
 else:
   static :
     hint("Declaration of " & "libinput_config_status" &
         " already exists, not redeclaring")
 when not declared(wlr_addon):
   type
-    wlr_addon* = wlr_addon_1073743107
+    wlr_addon* = wlr_addon_1073743098
 else:
   static :
     hint("Declaration of " & "wlr_addon" & " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_state):
   type
-    wlr_text_input_v3_state* = wlr_text_input_v3_state_1073743165
+    wlr_text_input_v3_state* = wlr_text_input_v3_state_1073743156
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_state" &
         " already exists, not redeclaring")
 when not declared(wlr_dmabuf_attributes):
   type
-    wlr_dmabuf_attributes* = wlr_dmabuf_attributes_1073743317
+    wlr_dmabuf_attributes* = wlr_dmabuf_attributes_1073743312
 else:
   static :
     hint("Declaration of " & "wlr_dmabuf_attributes" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_grab_interface):
   type
-    wlr_pointer_grab_interface* = wlr_pointer_grab_interface_1073743305
+    wlr_pointer_grab_interface* = wlr_pointer_grab_interface_1073743300
 else:
   static :
     hint("Declaration of " & "wlr_pointer_grab_interface" &
         " already exists, not redeclaring")
 when not declared(wlr_server_decoration_manager):
   type
-    wlr_server_decoration_manager* = wlr_server_decoration_manager_1073743145
+    wlr_server_decoration_manager* = wlr_server_decoration_manager_1073743136
 else:
   static :
     hint("Declaration of " & "wlr_server_decoration_manager" &
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager):
   type
-    wlr_output_swapchain_manager* = wlr_output_swapchain_manager_1073743077
+    wlr_output_swapchain_manager* = wlr_output_swapchain_manager_1073743068
 else:
   static :
     hint("Declaration of " & "wlr_output_swapchain_manager" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_keyboard_v1):
   type
-    wlr_virtual_keyboard_v1* = wlr_virtual_keyboard_v1_1073743173
+    wlr_virtual_keyboard_v1* = wlr_virtual_keyboard_v1_1073743164
 else:
   static :
     hint("Declaration of " & "wlr_virtual_keyboard_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_requested):
   type
-    wlr_xdg_toplevel_requested* = wlr_xdg_toplevel_requested_1073743217
+    wlr_xdg_toplevel_requested* = wlr_xdg_toplevel_requested_1073743208
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_requested" &
         " already exists, not redeclaring")
 when not declared(compiler_uid_t):
   type
-    compiler_uid_t* = compiler_uid_t_1073743331
+    compiler_uid_t* = compiler_uid_t_1073743326
 else:
   static :
     hint("Declaration of " & "compiler_uid_t" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_touch_state):
   type
-    wlr_seat_touch_state* = wlr_seat_touch_state_1073742975
+    wlr_seat_touch_state* = wlr_seat_touch_state_1073742966
 else:
   static :
     hint("Declaration of " & "wlr_seat_touch_state" &
         " already exists, not redeclaring")
 when not declared(wlr_primary_selection_source_impl):
   type
-    wlr_primary_selection_source_impl* = wlr_primary_selection_source_impl_1073743299
+    wlr_primary_selection_source_impl* = wlr_primary_selection_source_impl_1073743294
 else:
   static :
     hint("Declaration of " & "wlr_primary_selection_source_impl" &
         " already exists, not redeclaring")
 when not declared(wlr_drm):
   type
-    wlr_drm* = wlr_drm_1073742999
+    wlr_drm* = wlr_drm_1073742990
 else:
   static :
     hint("Declaration of " & "wlr_drm" & " already exists, not redeclaring")
 when not declared(wlr_layer_shell_v1):
   type
-    wlr_layer_shell_v1* = wlr_layer_shell_v1_1073743051
+    wlr_layer_shell_v1* = wlr_layer_shell_v1_1073743042
 else:
   static :
     hint("Declaration of " & "wlr_layer_shell_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup):
   type
-    wlr_xdg_popup* = wlr_xdg_popup_1073743201
+    wlr_xdg_popup* = wlr_xdg_popup_1073743192
 else:
   static :
     hint("Declaration of " & "wlr_xdg_popup" &
         " already exists, not redeclaring")
 when not declared(wlr_input_popup_surface_v2):
   type
-    wlr_input_popup_surface_v2* = wlr_input_popup_surface_v2_1073743041
+    wlr_input_popup_surface_v2* = wlr_input_popup_surface_v2_1073743032
 else:
   static :
     hint("Declaration of " & "wlr_input_popup_surface_v2" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor):
   type
-    wlr_cursor* = wlr_cursor_1073742903
+    wlr_cursor* = wlr_cursor_1073742894
 else:
   static :
     hint("Declaration of " & "wlr_cursor" & " already exists, not redeclaring")
 when not declared(wlr_virtual_pointer_v1):
   type
-    wlr_virtual_pointer_v1* = wlr_virtual_pointer_v1_1073743177
+    wlr_virtual_pointer_v1* = wlr_virtual_pointer_v1_1073743168
 else:
   static :
     hint("Declaration of " & "wlr_virtual_pointer_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_cursor_size):
   type
-    wlr_output_cursor_size* = wlr_output_cursor_size_1073743287
+    wlr_output_cursor_size* = wlr_output_cursor_size_1073743282
 else:
   static :
     hint("Declaration of " & "wlr_output_cursor_size" &
         " already exists, not redeclaring")
 when not declared(wl_resource):
   type
-    wl_resource* = wl_resource_1073742788
+    wl_resource* = wl_resource_1073742777
 else:
   static :
     hint("Declaration of " & "wl_resource" & " already exists, not redeclaring")
 when not declared(wlr_seat_client):
   type
-    wlr_seat_client* = wlr_seat_client_1073742911
+    wlr_seat_client* = wlr_seat_client_1073742902
 else:
   static :
     hint("Declaration of " & "wlr_seat_client" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_activation_token_v1):
   type
-    wlr_xdg_activation_token_v1* = wlr_xdg_activation_token_v1_1073743189
+    wlr_xdg_activation_token_v1* = wlr_xdg_activation_token_v1_1073743180
 else:
   static :
     hint("Declaration of " & "wlr_xdg_activation_token_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel):
   type
-    wlr_xdg_toplevel* = wlr_xdg_toplevel_1073743211
+    wlr_xdg_toplevel* = wlr_xdg_toplevel_1073743202
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel" &
         " already exists, not redeclaring")
 when not declared(wlr_serial_ringset):
   type
-    wlr_serial_ringset* = wlr_serial_ringset_1073743291
+    wlr_serial_ringset* = wlr_serial_ringset_1073743286
 else:
   static :
     hint("Declaration of " & "wlr_serial_ringset" &
         " already exists, not redeclaring")
 when not declared(wlr_color_transfer_function):
   type
-    wlr_color_transfer_function* = wlr_color_transfer_function_1073743117
+    wlr_color_transfer_function* = wlr_color_transfer_function_1073743108
 else:
   static :
     hint("Declaration of " & "wlr_color_transfer_function" &
         " already exists, not redeclaring")
 when not declared(wlr_output_cursor):
   type
-    wlr_output_cursor* = wlr_output_cursor_1073742867
+    wlr_output_cursor* = wlr_output_cursor_1073742856
 else:
   static :
     hint("Declaration of " & "wlr_output_cursor" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node):
   type
-    wlr_scene_node* = wlr_scene_node_1073743017
+    wlr_scene_node* = wlr_scene_node_1073743008
 else:
   static :
     hint("Declaration of " & "wlr_scene_node" &
         " already exists, not redeclaring")
 when not declared(wlr_output_mode):
   type
-    wlr_output_mode* = wlr_output_mode_1073742843
+    wlr_output_mode* = wlr_output_mode_1073742832
 else:
   static :
     hint("Declaration of " & "wlr_output_mode" &
         " already exists, not redeclaring")
 when not declared(siginfo_t):
   type
-    siginfo_t* = siginfo_t_1073742752
+    siginfo_t* = siginfo_t_1073742737
 else:
   static :
     hint("Declaration of " & "siginfo_t" & " already exists, not redeclaring")
 when not declared(wlr_pointer_constraints_v1):
   type
-    wlr_pointer_constraints_v1* = wlr_pointer_constraints_v1_1073743083
+    wlr_pointer_constraints_v1* = wlr_pointer_constraints_v1_1073743074
 else:
   static :
     hint("Declaration of " & "wlr_pointer_constraints_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface):
   type
-    wlr_xwayland_surface* = wlr_xwayland_surface_1073743249
+    wlr_xwayland_surface* = wlr_xwayland_surface_1073743240
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_surface" &
         " already exists, not redeclaring")
 when not declared(libinput_config_scroll_method):
   type
-    libinput_config_scroll_method* = libinput_config_scroll_method_1073742825
+    libinput_config_scroll_method* = libinput_config_scroll_method_1073742814
 else:
   static :
     hint("Declaration of " & "libinput_config_scroll_method" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2):
   type
-    wlr_input_method_v2* = wlr_input_method_v2_1073743035
+    wlr_input_method_v2* = wlr_input_method_v2_1073743026
 else:
   static :
     hint("Declaration of " & "wlr_input_method_v2" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_inhibitor_v1):
   type
-    wlr_idle_inhibitor_v1* = wlr_idle_inhibitor_v1_1073743031
+    wlr_idle_inhibitor_v1* = wlr_idle_inhibitor_v1_1073743022
 else:
   static :
     hint("Declaration of " & "wlr_idle_inhibitor_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_output_manager_v1):
   type
-    wlr_output_manager_v1* = wlr_output_manager_v1_1073743063
+    wlr_output_manager_v1* = wlr_output_manager_v1_1073743054
 else:
   static :
     hint("Declaration of " & "wlr_output_manager_v1" &
         " already exists, not redeclaring")
 when not declared(xkb_rule_names):
   type
-    xkb_rule_names* = xkb_rule_names_1073742927
+    xkb_rule_names* = xkb_rule_names_1073742918
 else:
   static :
     hint("Declaration of " & "xkb_rule_names" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_server_options):
   type
-    wlr_xwayland_server_options* = wlr_xwayland_server_options_1073743323
+    wlr_xwayland_server_options* = wlr_xwayland_server_options_1073743318
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_server_options" &
         " already exists, not redeclaring")
 when not declared(wlr_buffer_cap):
   type
-    wlr_buffer_cap* = wlr_buffer_cap_1073742837
+    wlr_buffer_cap* = wlr_buffer_cap_1073742826
 else:
   static :
     hint("Declaration of " & "wlr_buffer_cap" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_role):
   type
-    wlr_surface_role* = wlr_surface_role_1073742893
+    wlr_surface_role* = wlr_surface_role_1073742884
 else:
   static :
     hint("Declaration of " & "wlr_surface_role" &
         " already exists, not redeclaring")
 when not declared(zwlr_output_power_v1_mode):
   type
-    zwlr_output_power_v1_mode* = zwlr_output_power_v1_mode_1073743071
+    zwlr_output_power_v1_mode* = zwlr_output_power_v1_mode_1073743062
 else:
   static :
     hint("Declaration of " & "zwlr_output_power_v1_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_viewporter):
   type
-    wlr_viewporter* = wlr_viewporter_1073743169
+    wlr_viewporter* = wlr_viewporter_1073743160
 else:
   static :
     hint("Declaration of " & "wlr_viewporter" &
         " already exists, not redeclaring")
 when not declared(wlr_server_decoration_manager_mode):
   type
-    wlr_server_decoration_manager_mode* = wlr_server_decoration_manager_mode_1073743143
+    wlr_server_decoration_manager_mode* = wlr_server_decoration_manager_mode_1073743134
 else:
   static :
     hint("Declaration of " & "wlr_server_decoration_manager_mode" &
         " already exists, not redeclaring")
 when not declared(compiler_clockid_t):
   type
-    compiler_clockid_t* = compiler_clockid_t_1073743275
+    compiler_clockid_t* = compiler_clockid_t_1073743268
 else:
   static :
     hint("Declaration of " & "compiler_clockid_t" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_net_wm_window_type):
   type
-    wlr_xwayland_net_wm_window_type* = wlr_xwayland_net_wm_window_type_1073743247
+    wlr_xwayland_net_wm_window_type* = wlr_xwayland_net_wm_window_type_1073743238
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_net_wm_window_type" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout):
   type
-    wlr_output_layout* = wlr_output_layout_1073742897
+    wlr_output_layout* = wlr_output_layout_1073742888
 else:
   static :
     hint("Declaration of " & "wlr_output_layout" &
         " already exists, not redeclaring")
 when not declared(pixman_region32_t):
   type
-    pixman_region32_t* = pixman_region32_t_1073742849
+    pixman_region32_t* = pixman_region32_t_1073742838
 else:
   static :
     hint("Declaration of " & "pixman_region32_t" &
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_head_v1):
   type
-    wlr_output_configuration_head_v1* = wlr_output_configuration_head_v1_1073743067
+    wlr_output_configuration_head_v1* = wlr_output_configuration_head_v1_1073743058
 else:
   static :
     hint("Declaration of " & "wlr_output_configuration_head_v1" &
         " already exists, not redeclaring")
 when not declared(time_t):
   type
-    time_t* = time_t_1073742764
+    time_t* = time_t_1073742751
 else:
   static :
     hint("Declaration of " & "time_t" & " already exists, not redeclaring")
 when not declared(wlr_scene_rect):
   type
-    wlr_scene_rect* = wlr_scene_rect_1073743109
+    wlr_scene_rect* = wlr_scene_rect_1073743100
 else:
   static :
     hint("Declaration of " & "wlr_scene_rect" &
         " already exists, not redeclaring")
 when not declared(compiler_sigval_t):
   type
-    compiler_sigval_t* = compiler_sigval_t_1073743333
+    compiler_sigval_t* = compiler_sigval_t_1073743328
 else:
   static :
     hint("Declaration of " & "compiler_sigval_t" &
         " already exists, not redeclaring")
 when not declared(wlr_drag):
   type
-    wlr_drag* = wlr_drag_1073742969
+    wlr_drag* = wlr_drag_1073742960
 else:
   static :
     hint("Declaration of " & "wlr_drag" & " already exists, not redeclaring")
 when not declared(wlr_seat_request_set_primary_selection_event):
   type
-    wlr_seat_request_set_primary_selection_event* = wlr_seat_request_set_primary_selection_event_1073742981
+    wlr_seat_request_set_primary_selection_event* = wlr_seat_request_set_primary_selection_event_1073742972
 else:
   static :
     hint("Declaration of " & "wlr_seat_request_set_primary_selection_event" &
         " already exists, not redeclaring")
 when not declared(wlr_damage_ring):
   type
-    wlr_damage_ring* = wlr_damage_ring_1073743129
+    wlr_damage_ring* = wlr_damage_ring_1073743120
 else:
   static :
     hint("Declaration of " & "wlr_damage_ring" &
         " already exists, not redeclaring")
 when not declared(clockid_t):
   type
-    clockid_t* = clockid_t_1073742766
+    clockid_t* = clockid_t_1073742753
 else:
   static :
     hint("Declaration of " & "clockid_t" & " already exists, not redeclaring")
 when not declared(wl_pointer_axis):
   type
-    wl_pointer_axis* = wl_pointer_axis_1073742794
+    wl_pointer_axis* = wl_pointer_axis_1073742783
 else:
   static :
     hint("Declaration of " & "wl_pointer_axis" &
         " already exists, not redeclaring")
 when not declared(wlr_export_dmabuf_manager_v1):
   type
-    wlr_export_dmabuf_manager_v1* = wlr_export_dmabuf_manager_v1_1073743001
+    wlr_export_dmabuf_manager_v1* = wlr_export_dmabuf_manager_v1_1073742992
 else:
   static :
     hint("Declaration of " & "wlr_export_dmabuf_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_client):
   type
-    wlr_xdg_client* = wlr_xdg_client_1073743219
+    wlr_xdg_client* = wlr_xdg_client_1073743210
 else:
   static :
     hint("Declaration of " & "wlr_xdg_client" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_mode_type):
   type
-    wlr_output_state_mode_type* = wlr_output_state_mode_type_1073742855
+    wlr_output_state_mode_type* = wlr_output_state_mode_type_1073742844
 else:
   static :
     hint("Declaration of " & "wlr_output_state_mode_type" &
         " already exists, not redeclaring")
 when not declared(pixman_region32):
   type
-    pixman_region32* = pixman_region32_1073743285
+    pixman_region32* = pixman_region32_1073743280
 else:
   static :
     hint("Declaration of " & "pixman_region32" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_request_start_drag_event):
   type
-    wlr_seat_request_start_drag_event* = wlr_seat_request_start_drag_event_1073742983
+    wlr_seat_request_start_drag_event* = wlr_seat_request_start_drag_event_1073742974
 else:
   static :
     hint("Declaration of " & "wlr_seat_request_start_drag_event" &
         " already exists, not redeclaring")
 when not declared(div_t_struct):
   type
-    div_t_struct* = div_t_struct_1073743273
+    div_t_struct* = div_t_struct_1073743264
 else:
   static :
     hint("Declaration of " & "div_t_struct" & " already exists, not redeclaring")
 when not declared(wlr_keyboard_group):
   type
-    wlr_keyboard_group* = wlr_keyboard_group_1073742937
+    wlr_keyboard_group* = wlr_keyboard_group_1073742928
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_group" &
         " already exists, not redeclaring")
 when not declared(compiler_off_t):
   type
-    compiler_off_t* = compiler_off_t_1073743265
+    compiler_off_t* = compiler_off_t_1073743256
 else:
   static :
     hint("Declaration of " & "compiler_off_t" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer):
   type
-    wlr_pointer* = wlr_pointer_1073742947
+    wlr_pointer* = wlr_pointer_1073742938
 else:
   static :
     hint("Declaration of " & "wlr_pointer" & " already exists, not redeclaring")
 when not declared(wlr_scene_buffer):
   type
-    wlr_scene_buffer* = wlr_scene_buffer_1073743105
+    wlr_scene_buffer* = wlr_scene_buffer_1073743096
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer" &
         " already exists, not redeclaring")
 when not declared(wlr_color_range):
   type
-    wlr_color_range* = wlr_color_range_1073743123
+    wlr_color_range* = wlr_color_range_1073743114
 else:
   static :
     hint("Declaration of " & "wlr_color_range" &
         " already exists, not redeclaring")
 when not declared(wlr_relative_pointer_manager_v1):
   type
-    wlr_relative_pointer_manager_v1* = wlr_relative_pointer_manager_v1_1073743093
+    wlr_relative_pointer_manager_v1* = wlr_relative_pointer_manager_v1_1073743084
 else:
   static :
     hint("Declaration of " & "wlr_relative_pointer_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_direction):
   type
-    wlr_direction* = wlr_direction_1073742901
+    wlr_direction* = wlr_direction_1073742892
 else:
   static :
     hint("Declaration of " & "wlr_direction" &
         " already exists, not redeclaring")
 when not declared(xkb_layout_index_t):
   type
-    xkb_layout_index_t* = xkb_layout_index_t_1073742923
+    xkb_layout_index_t* = xkb_layout_index_t_1073742914
 else:
   static :
     hint("Declaration of " & "xkb_layout_index_t" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_manager):
   type
-    wlr_xcursor_manager* = wlr_xcursor_manager_1073742905
+    wlr_xcursor_manager* = wlr_xcursor_manager_1073742896
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_manager" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_key_event):
   type
-    wlr_keyboard_key_event* = wlr_keyboard_key_event_1073742945
+    wlr_keyboard_key_event* = wlr_keyboard_key_event_1073742936
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_key_event" &
         " already exists, not redeclaring")
 when not declared(libinput_config_dwt_state):
   type
-    libinput_config_dwt_state* = libinput_config_dwt_state_1073742827
+    libinput_config_dwt_state* = libinput_config_dwt_state_1073742816
 else:
   static :
     hint("Declaration of " & "libinput_config_dwt_state" &
         " already exists, not redeclaring")
 when not declared(zwlr_layer_surface_v1_keyboard_interactivity):
   type
-    zwlr_layer_surface_v1_keyboard_interactivity* = zwlr_layer_surface_v1_keyboard_interactivity_1073743049
+    zwlr_layer_surface_v1_keyboard_interactivity* = zwlr_layer_surface_v1_keyboard_interactivity_1073743040
 else:
   static :
     hint("Declaration of " & "zwlr_layer_surface_v1_keyboard_interactivity" &
         " already exists, not redeclaring")
 when not declared(wlr_buffer):
   type
-    wlr_buffer* = wlr_buffer_1073742839
+    wlr_buffer* = wlr_buffer_1073742828
 else:
   static :
     hint("Declaration of " & "wlr_buffer" & " already exists, not redeclaring")
 when not declared(wl_pointer_button_state):
   type
-    wl_pointer_button_state* = wl_pointer_button_state_1073742792
+    wl_pointer_button_state* = wl_pointer_button_state_1073742781
 else:
   static :
     hint("Declaration of " & "wl_pointer_button_state" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_grab):
   type
-    wlr_seat_keyboard_grab* = wlr_seat_keyboard_grab_1073742989
+    wlr_seat_keyboard_grab* = wlr_seat_keyboard_grab_1073742980
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_grab" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_output_image_capture_source_manager_v1):
   type
-    wlr_ext_output_image_capture_source_manager_v1* = wlr_ext_output_image_capture_source_manager_v1_1073743015
+    wlr_ext_output_image_capture_source_manager_v1* = wlr_ext_output_image_capture_source_manager_v1_1073743006
 else:
   static :
     hint("Declaration of " & "wlr_ext_output_image_capture_source_manager_v1" &
         " already exists, not redeclaring")
 when not declared(compiler_sigset_t):
   type
-    compiler_sigset_t* = compiler_sigset_t_1073742754
+    compiler_sigset_t* = compiler_sigset_t_1073742739
 else:
   static :
     hint("Declaration of " & "compiler_sigset_t" &
         " already exists, not redeclaring")
 when not declared(wlr_single_pixel_buffer_manager_v1):
   type
-    wlr_single_pixel_buffer_manager_v1* = wlr_single_pixel_buffer_manager_v1_1073743157
+    wlr_single_pixel_buffer_manager_v1* = wlr_single_pixel_buffer_manager_v1_1073743148
 else:
   static :
     hint("Declaration of " & "wlr_single_pixel_buffer_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_modifier):
   type
-    wlr_keyboard_modifier* = wlr_keyboard_modifier_1073742933
+    wlr_keyboard_modifier* = wlr_keyboard_modifier_1073742924
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_modifier" &
         " already exists, not redeclaring")
 when not declared(wlr_data_control_manager_v1):
   type
-    wlr_data_control_manager_v1* = wlr_data_control_manager_v1_1073742985
+    wlr_data_control_manager_v1* = wlr_data_control_manager_v1_1073742976
 else:
   static :
     hint("Declaration of " & "wlr_data_control_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_touch_grab_interface):
   type
-    wlr_touch_grab_interface* = wlr_touch_grab_interface_1073743307
+    wlr_touch_grab_interface* = wlr_touch_grab_interface_1073743302
 else:
   static :
     hint("Declaration of " & "wlr_touch_grab_interface" &
         " already exists, not redeclaring")
 when not declared(wl_array):
   type
-    wl_array* = wl_array_1073742770
+    wl_array* = wl_array_1073742759
 else:
   static :
     hint("Declaration of " & "wl_array" & " already exists, not redeclaring")
 when not declared(dev_t):
   type
-    dev_t* = dev_t_1073743007
+    dev_t* = dev_t_1073742998
 else:
   static :
     hint("Declaration of " & "dev_t" & " already exists, not redeclaring")
 when not declared(wlr_xdg_activation_v1_request_activate_event):
   type
-    wlr_xdg_activation_v1_request_activate_event* = wlr_xdg_activation_v1_request_activate_event_1073743187
+    wlr_xdg_activation_v1_request_activate_event* = wlr_xdg_activation_v1_request_activate_event_1073743178
 else:
   static :
     hint("Declaration of " & "wlr_xdg_activation_v1_request_activate_event" &
         " already exists, not redeclaring")
 when not declared(wl_event_loop_idle_func_t):
   type
-    wl_event_loop_idle_func_t* = wl_event_loop_idle_func_t_1073742776
+    wl_event_loop_idle_func_t* = wl_event_loop_idle_func_t_1073742765
 else:
   static :
     hint("Declaration of " & "wl_event_loop_idle_func_t" &
         " already exists, not redeclaring")
 when not declared(xdg_positioner_anchor):
   type
-    xdg_positioner_anchor* = xdg_positioner_anchor_1073743191
+    xdg_positioner_anchor* = xdg_positioner_anchor_1073743182
 else:
   static :
     hint("Declaration of " & "xdg_positioner_anchor" &
         " already exists, not redeclaring")
 when not declared(xcb_generic_event_t):
   type
-    xcb_generic_event_t* = xcb_generic_event_t_1073743243
+    xcb_generic_event_t* = xcb_generic_event_t_1073743234
 else:
   static :
     hint("Declaration of " & "xcb_generic_event_t" &
         " already exists, not redeclaring")
 when not declared(wlr_allocator_interface):
   type
-    wlr_allocator_interface* = wlr_allocator_interface_1073742881
+    wlr_allocator_interface* = wlr_allocator_interface_1073742870
 else:
   static :
     hint("Declaration of " & "wlr_allocator_interface" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_notifier_v1):
   type
-    wlr_idle_notifier_v1* = wlr_idle_notifier_v1_1073743033
+    wlr_idle_notifier_v1* = wlr_idle_notifier_v1_1073743024
 else:
   static :
     hint("Declaration of " & "wlr_idle_notifier_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_point_accepts_input_func_t):
   type
-    wlr_scene_buffer_point_accepts_input_func_t* = wlr_scene_buffer_point_accepts_input_func_t_1073743111
+    wlr_scene_buffer_point_accepts_input_func_t* = wlr_scene_buffer_point_accepts_input_func_t_1073743102
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_point_accepts_input_func_t" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3):
   type
-    wlr_text_input_v3* = wlr_text_input_v3_1073743163
+    wlr_text_input_v3* = wlr_text_input_v3_1073743154
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer):
   type
-    wlr_renderer* = wlr_renderer_1073742831
+    wlr_renderer* = wlr_renderer_1073742820
 else:
   static :
     hint("Declaration of " & "wlr_renderer" & " already exists, not redeclaring")
 when not declared(wlr_surface_synced):
   type
-    wlr_surface_synced* = wlr_surface_synced_1073743057
+    wlr_surface_synced* = wlr_surface_synced_1073743048
 else:
   static :
     hint("Declaration of " & "wlr_surface_synced" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_list_v1):
   type
-    wlr_ext_foreign_toplevel_list_v1* = wlr_ext_foreign_toplevel_list_v1_1073743021
+    wlr_ext_foreign_toplevel_list_v1* = wlr_ext_foreign_toplevel_list_v1_1073743012
 else:
   static :
     hint("Declaration of " & "wlr_ext_foreign_toplevel_list_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_client_buffer):
   type
-    wlr_client_buffer* = wlr_client_buffer_1073742889
+    wlr_client_buffer* = wlr_client_buffer_1073742880
 else:
   static :
     hint("Declaration of " & "wlr_client_buffer" &
         " already exists, not redeclaring")
 when not declared(wlr_output_event_request_state):
   type
-    wlr_output_event_request_state* = wlr_output_event_request_state_1073742873
+    wlr_output_event_request_state* = wlr_output_event_request_state_1073742862
 else:
   static :
     hint("Declaration of " & "wlr_output_event_request_state" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_surface):
   type
-    wlr_scene_surface* = wlr_scene_surface_1073743103
+    wlr_scene_surface* = wlr_scene_surface_1073743094
 else:
   static :
     hint("Declaration of " & "wlr_scene_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_touch_point):
   type
-    wlr_touch_point* = wlr_touch_point_1073743345
+    wlr_touch_point* = wlr_touch_point_1073743338
 else:
   static :
     hint("Declaration of " & "wlr_touch_point" &
         " already exists, not redeclaring")
 when not declared(wlr_backend):
   type
-    wlr_backend* = wlr_backend_1073742833
+    wlr_backend* = wlr_backend_1073742822
 else:
   static :
     hint("Declaration of " & "wlr_backend" & " already exists, not redeclaring")
 when not declared(wl_event_loop_timer_func_t):
   type
-    wl_event_loop_timer_func_t* = wl_event_loop_timer_func_t_1073742774
+    wl_event_loop_timer_func_t* = wl_event_loop_timer_func_t_1073742763
 else:
   static :
     hint("Declaration of " & "wl_event_loop_timer_func_t" &
         " already exists, not redeclaring")
 when not declared(wl_event_loop_fd_func_t):
   type
-    wl_event_loop_fd_func_t* = wl_event_loop_fd_func_t_1073742772
+    wl_event_loop_fd_func_t* = wl_event_loop_fd_func_t_1073742761
 else:
   static :
     hint("Declaration of " & "wl_event_loop_fd_func_t" &
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_image_capture_source_manager_v1):
   type
-    wlr_ext_foreign_toplevel_image_capture_source_manager_v1* = wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743009
+    wlr_ext_foreign_toplevel_image_capture_source_manager_v1* = wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743000
 else:
   static :
     hint("Declaration of " &
@@ -7492,183 +7561,183 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_image_copy_capture_manager_v1):
   type
-    wlr_ext_image_copy_capture_manager_v1* = wlr_ext_image_copy_capture_manager_v1_1073743019
+    wlr_ext_image_copy_capture_manager_v1* = wlr_ext_image_copy_capture_manager_v1_1073743010
 else:
   static :
     hint("Declaration of " & "wlr_ext_image_copy_capture_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup_state):
   type
-    wlr_xdg_popup_state* = wlr_xdg_popup_state_1073743205
+    wlr_xdg_popup_state* = wlr_xdg_popup_state_1073743196
 else:
   static :
     hint("Declaration of " & "wlr_xdg_popup_state" &
         " already exists, not redeclaring")
 when not declared(pixman_box32):
   type
-    pixman_box32* = pixman_box32_1073743351
+    pixman_box32* = pixman_box32_1073743344
 else:
   static :
     hint("Declaration of " & "pixman_box32" & " already exists, not redeclaring")
 when not declared(wlr_compositor):
   type
-    wlr_compositor* = wlr_compositor_1073742887
+    wlr_compositor* = wlr_compositor_1073742878
 else:
   static :
     hint("Declaration of " & "wlr_compositor" &
         " already exists, not redeclaring")
 when not declared(xkb_mod_index_t):
   type
-    xkb_mod_index_t* = xkb_mod_index_t_1073742941
+    xkb_mod_index_t* = xkb_mod_index_t_1073742932
 else:
   static :
     hint("Declaration of " & "xkb_mod_index_t" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_server):
   type
-    wlr_xwayland_server* = wlr_xwayland_server_1073743241
+    wlr_xwayland_server* = wlr_xwayland_server_1073743232
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_server" &
         " already exists, not redeclaring")
 when not declared(wlr_output_impl):
   type
-    wlr_output_impl* = wlr_output_impl_1073742861
+    wlr_output_impl* = wlr_output_impl_1073742850
 else:
   static :
     hint("Declaration of " & "wlr_output_impl" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_pointer_manager_v1):
   type
-    wlr_virtual_pointer_manager_v1* = wlr_virtual_pointer_manager_v1_1073743175
+    wlr_virtual_pointer_manager_v1* = wlr_virtual_pointer_manager_v1_1073743166
 else:
   static :
     hint("Declaration of " & "wlr_virtual_pointer_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_color_encoding):
   type
-    wlr_color_encoding* = wlr_color_encoding_1073743121
+    wlr_color_encoding* = wlr_color_encoding_1073743112
 else:
   static :
     hint("Declaration of " & "wlr_color_encoding" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_shape_manager_v1):
   type
-    wlr_cursor_shape_manager_v1* = wlr_cursor_shape_manager_v1_1073742907
+    wlr_cursor_shape_manager_v1* = wlr_cursor_shape_manager_v1_1073742898
 else:
   static :
     hint("Declaration of " & "wlr_cursor_shape_manager_v1" &
         " already exists, not redeclaring")
 when not declared(compiler_uint32_t):
   type
-    compiler_uint32_t* = compiler_uint32_t_1073743337
+    compiler_uint32_t* = compiler_uint32_t_1073743330
 else:
   static :
     hint("Declaration of " & "compiler_uint32_t" &
         " already exists, not redeclaring")
 when not declared(wlr_layer_surface_v1):
   type
-    wlr_layer_surface_v1* = wlr_layer_surface_v1_1073743055
+    wlr_layer_surface_v1* = wlr_layer_surface_v1_1073743046
 else:
   static :
     hint("Declaration of " & "wlr_layer_surface_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_delete_surrounding_text):
   type
-    wlr_input_method_v2_delete_surrounding_text* = wlr_input_method_v2_delete_surrounding_text_1073743313
+    wlr_input_method_v2_delete_surrounding_text* = wlr_input_method_v2_delete_surrounding_text_1073743308
 else:
   static :
     hint("Declaration of " & "wlr_input_method_v2_delete_surrounding_text" &
         " already exists, not redeclaring")
 when not declared(wlr_seat):
   type
-    wlr_seat* = wlr_seat_1073742963
+    wlr_seat* = wlr_seat_1073742954
 else:
   static :
     hint("Declaration of " & "wlr_seat" & " already exists, not redeclaring")
 when not declared(wlr_layer_surface_v1_state):
   type
-    wlr_layer_surface_v1_state* = wlr_layer_surface_v1_state_1073743053
+    wlr_layer_surface_v1_state* = wlr_layer_surface_v1_state_1073743044
 else:
   static :
     hint("Declaration of " & "wlr_layer_surface_v1_state" &
         " already exists, not redeclaring")
 when not declared(compiler_pid_t):
   type
-    compiler_pid_t* = compiler_pid_t_1073742738
+    compiler_pid_t* = compiler_pid_t_1073742723
 else:
   static :
     hint("Declaration of " & "compiler_pid_t" &
         " already exists, not redeclaring")
 when not declared(compiler_time_t):
   type
-    compiler_time_t* = compiler_time_t_1073742742
+    compiler_time_t* = compiler_time_t_1073742727
 else:
   static :
     hint("Declaration of " & "compiler_time_t" &
         " already exists, not redeclaring")
 when not declared(wlr_screencopy_manager_v1):
   type
-    wlr_screencopy_manager_v1* = wlr_screencopy_manager_v1_1073743141
+    wlr_screencopy_manager_v1* = wlr_screencopy_manager_v1_1073743132
 else:
   static :
     hint("Declaration of " & "wlr_screencopy_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_surface):
   type
-    wlr_surface* = wlr_surface_1073742885
+    wlr_surface* = wlr_surface_1073742876
 else:
   static :
     hint("Declaration of " & "wlr_surface" & " already exists, not redeclaring")
 when not declared(wl_output_subpixel):
   type
-    wl_output_subpixel* = wl_output_subpixel_1073742851
+    wl_output_subpixel* = wl_output_subpixel_1073742840
 else:
   static :
     hint("Declaration of " & "wl_output_subpixel" &
         " already exists, not redeclaring")
 when not declared(sigset_t):
   type
-    sigset_t* = sigset_t_1073742748
+    sigset_t* = sigset_t_1073742733
 else:
   static :
     hint("Declaration of " & "sigset_t" & " already exists, not redeclaring")
 when not declared(wlr_input_method_keyboard_grab_v2):
   type
-    wlr_input_method_keyboard_grab_v2* = wlr_input_method_keyboard_grab_v2_1073743039
+    wlr_input_method_keyboard_grab_v2* = wlr_input_method_keyboard_grab_v2_1073743030
 else:
   static :
     hint("Declaration of " & "wlr_input_method_keyboard_grab_v2" &
         " already exists, not redeclaring")
 when not declared(wl_data_device_manager_dnd_action):
   type
-    wl_data_device_manager_dnd_action* = wl_data_device_manager_dnd_action_1073743297
+    wl_data_device_manager_dnd_action* = wl_data_device_manager_dnd_action_1073743292
 else:
   static :
     hint("Declaration of " & "wl_data_device_manager_dnd_action" &
         " already exists, not redeclaring")
 when not declared(wl_signal):
   type
-    wl_signal* = wl_signal_1073742786
+    wl_signal* = wl_signal_1073742775
 else:
   static :
     hint("Declaration of " & "wl_signal" & " already exists, not redeclaring")
 when not declared(wlr_scene):
   type
-    wlr_scene* = wlr_scene_1073743099
+    wlr_scene* = wlr_scene_1073743090
 else:
   static :
     hint("Declaration of " & "wlr_scene" & " already exists, not redeclaring")
 when not declared(wlr_gamma_control_v1):
   type
-    wlr_gamma_control_v1* = wlr_gamma_control_v1_1073743131
+    wlr_gamma_control_v1* = wlr_gamma_control_v1_1073743122
 else:
   static :
     hint("Declaration of " & "wlr_gamma_control_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_color_cie1931_xy):
   type
-    wlr_color_cie1931_xy* = wlr_color_cie1931_xy_1073743289
+    wlr_color_cie1931_xy* = wlr_color_cie1931_xy_1073743284
 else:
   static :
     hint("Declaration of " & "wlr_color_cie1931_xy" &
@@ -7719,12 +7788,12 @@ else:
   static :
     hint("Declaration of " & "SA_RESTART" & " already exists, not redeclaring")
 when not declared(stdout):
-  var stdout* {.importc: "stdout".}: ptr FILE_1073742757
+  var stdout* {.importc: "stdout".}: ptr FILE_1073742742
 else:
   static :
     hint("Declaration of " & "stdout" & " already exists, not redeclaring")
 when not declared(stderr):
-  var stderr* {.importc: "stderr".}: ptr FILE_1073742757
+  var stderr* {.importc: "stderr".}: ptr FILE_1073742742
 else:
   static :
     hint("Declaration of " & "stderr" & " already exists, not redeclaring")
@@ -40243,6 +40312,11 @@ when not declared(getopt):
 else:
   static :
     hint("Declaration of " & "getopt" & " already exists, not redeclaring")
+when not declared(sqrt):
+  proc sqrt*(compiler_x: cdouble): cdouble {.cdecl, importc: "sqrt".}
+else:
+  static :
+    hint("Declaration of " & "sqrt" & " already exists, not redeclaring")
 when not declared(round):
   proc round*(compiler_x: cdouble): cdouble {.cdecl, importc: "round".}
 else:
@@ -40255,13 +40329,13 @@ else:
   static :
     hint("Declaration of " & "ceilf" & " already exists, not redeclaring")
 when not declared(signal):
-  proc signal*(compiler_sig: cint; compiler_handler: compiler_sighandler_t_1073742747): compiler_sighandler_t_1073742747 {.
+  proc signal*(compiler_sig: cint; compiler_handler: compiler_sighandler_t_1073742732): compiler_sighandler_t_1073742732 {.
       cdecl, importc: "signal".}
 else:
   static :
     hint("Declaration of " & "signal" & " already exists, not redeclaring")
 when not declared(kill):
-  proc kill*(compiler_pid: compiler_pid_t_1073742739; compiler_sig: cint): cint {.
+  proc kill*(compiler_pid: compiler_pid_t_1073742724; compiler_sig: cint): cint {.
       cdecl, importc: "kill".}
 else:
   static :
@@ -40272,14 +40346,14 @@ else:
   static :
     hint("Declaration of " & "raise_proc" & " already exists, not redeclaring")
 when not declared(sigemptyset):
-  proc sigemptyset*(compiler_set: ptr sigset_t_1073742749): cint {.cdecl,
+  proc sigemptyset*(compiler_set: ptr sigset_t_1073742734): cint {.cdecl,
       importc: "sigemptyset".}
 else:
   static :
     hint("Declaration of " & "sigemptyset" & " already exists, not redeclaring")
 when not declared(sigaction_proc):
-  proc sigaction_proc*(compiler_sig: cint; compiler_act: ptr sigaction_1073742751;
-                       compiler_oact: ptr sigaction_1073742751): cint {.cdecl,
+  proc sigaction_proc*(compiler_sig: cint; compiler_act: ptr sigaction_1073742736;
+                       compiler_oact: ptr sigaction_1073742736): cint {.cdecl,
       importc: "sigaction".}
 else:
   static :
@@ -40291,13 +40365,13 @@ else:
   static :
     hint("Declaration of " & "remove" & " already exists, not redeclaring")
 when not declared(fflush):
-  proc fflush*(compiler_stream: ptr FILE_1073742757): cint {.cdecl,
+  proc fflush*(compiler_stream: ptr FILE_1073742742): cint {.cdecl,
       importc: "fflush", header: "<stdio.h>".}
 else:
   static :
     hint("Declaration of " & "fflush" & " already exists, not redeclaring")
 when not declared(fprintf):
-  proc fprintf*(compiler_stream: ptr FILE_1073742757; compiler_format: cstring): cint {.
+  proc fprintf*(compiler_stream: ptr FILE_1073742742; compiler_format: cstring): cint {.
       cdecl, varargs, importc: "fprintf", header: "<stdio.h>".}
 else:
   static :
@@ -40316,7 +40390,7 @@ else:
   static :
     hint("Declaration of " & "snprintf" & " already exists, not redeclaring")
 when not declared(fputc):
-  proc fputc*(compiler_c: cint; compiler_stream: ptr FILE_1073742757): cint {.
+  proc fputc*(compiler_c: cint; compiler_stream: ptr FILE_1073742742): cint {.
       cdecl, importc: "fputc", header: "<stdio.h>".}
 else:
   static :
@@ -40371,7 +40445,7 @@ else:
   static :
     hint("Declaration of " & "abs" & " already exists, not redeclaring")
 when not declared(div_proc):
-  proc div_proc*(compiler_numer: cint; compiler_denom: cint): div_t_1073742763 {.
+  proc div_proc*(compiler_numer: cint; compiler_denom: cint): div_t_1073742748 {.
       cdecl, importc: "div".}
 else:
   static :
@@ -40414,21 +40488,26 @@ else:
   static :
     hint("Declaration of " & "index" & " already exists, not redeclaring")
 when not declared(waitpid):
-  proc waitpid*(compiler_pid: compiler_pid_t_1073742739;
-                compiler_stat_loc: ptr cint; compiler_options: cint): compiler_pid_t_1073742739 {.
+  proc waitpid*(compiler_pid: compiler_pid_t_1073742724;
+                compiler_stat_loc: ptr cint; compiler_options: cint): compiler_pid_t_1073742724 {.
       cdecl, importc: "waitpid".}
 else:
   static :
     hint("Declaration of " & "waitpid" & " already exists, not redeclaring")
+when not declared(clock):
+  proc clock*(): clock_t_1073742750 {.cdecl, importc: "clock".}
+else:
+  static :
+    hint("Declaration of " & "clock" & " already exists, not redeclaring")
 when not declared(time):
-  proc time*(compiler_timer: ptr time_t_1073742765): time_t_1073742765 {.cdecl,
+  proc time*(compiler_timer: ptr time_t_1073742752): time_t_1073742752 {.cdecl,
       importc: "time".}
 else:
   static :
     hint("Declaration of " & "time" & " already exists, not redeclaring")
 when not declared(clock_gettime):
-  proc clock_gettime*(compiler_clock_id: clockid_t_1073742767;
-                      compiler_tp: ptr timespec_1073742741): cint {.cdecl,
+  proc clock_gettime*(compiler_clock_id: clockid_t_1073742754;
+                      compiler_tp: ptr timespec_1073742726): cint {.cdecl,
       importc: "clock_gettime".}
 else:
   static :
@@ -40440,6 +40519,12 @@ when not declared(close):
 else:
   static :
     hint("Declaration of " & "close" & " already exists, not redeclaring")
+when not declared(write):
+  proc write*(compiler_fd: cint; compiler_buf: pointer; compiler_n: csize_t): ssize_t_1073742756 {.
+      cdecl, importc: "write".}
+else:
+  static :
+    hint("Declaration of " & "write" & " already exists, not redeclaring")
 when not declared(pipe):
   proc pipe*(compiler_pipedes: array[2'i64, cint]): cint {.cdecl,
       importc: "pipe", header: "<unistd.h>".}
@@ -40466,13 +40551,13 @@ else:
   static :
     hint("Declaration of " & "execvp" & " already exists, not redeclaring")
 when not declared(setsid):
-  proc setsid*(): compiler_pid_t_1073742739 {.cdecl, importc: "setsid",
+  proc setsid*(): compiler_pid_t_1073742724 {.cdecl, importc: "setsid",
       header: "<unistd.h>".}
 else:
   static :
     hint("Declaration of " & "setsid" & " already exists, not redeclaring")
 when not declared(fork):
-  proc fork*(): compiler_pid_t_1073742739 {.cdecl, importc: "fork",
+  proc fork*(): compiler_pid_t_1073742724 {.cdecl, importc: "fork",
       header: "<unistd.h>".}
 else:
   static :
@@ -40489,63 +40574,69 @@ when not declared(fcntl):
 else:
   static :
     hint("Declaration of " & "fcntl" & " already exists, not redeclaring")
+when not declared(open):
+  proc open*(compiler_file: cstring; compiler_oflag: cint): cint {.cdecl,
+      varargs, importc: "open".}
+else:
+  static :
+    hint("Declaration of " & "open" & " already exists, not redeclaring")
 when not declared(wl_list_init):
-  proc wl_list_init*(list: ptr wl_list_1073742769): void {.cdecl,
+  proc wl_list_init*(list: ptr wl_list_1073742758): void {.cdecl,
       importc: "wl_list_init".}
 else:
   static :
     hint("Declaration of " & "wl_list_init" & " already exists, not redeclaring")
 when not declared(wl_list_insert):
-  proc wl_list_insert*(list: ptr wl_list_1073742769; elm: ptr wl_list_1073742769): void {.
+  proc wl_list_insert*(list: ptr wl_list_1073742758; elm: ptr wl_list_1073742758): void {.
       cdecl, importc: "wl_list_insert".}
 else:
   static :
     hint("Declaration of " & "wl_list_insert" &
         " already exists, not redeclaring")
 when not declared(wl_list_remove):
-  proc wl_list_remove*(elm: ptr wl_list_1073742769): void {.cdecl,
+  proc wl_list_remove*(elm: ptr wl_list_1073742758): void {.cdecl,
       importc: "wl_list_remove".}
 else:
   static :
     hint("Declaration of " & "wl_list_remove" &
         " already exists, not redeclaring")
 when not declared(wl_list_length):
-  proc wl_list_length*(list: ptr wl_list_1073742769): cint {.cdecl,
+  proc wl_list_length*(list: ptr wl_list_1073742758): cint {.cdecl,
       importc: "wl_list_length".}
 else:
   static :
     hint("Declaration of " & "wl_list_length" &
         " already exists, not redeclaring")
 when not declared(wl_list_empty):
-  proc wl_list_empty*(list: ptr wl_list_1073742769): cint {.cdecl,
+  proc wl_list_empty*(list: ptr wl_list_1073742758): cint {.cdecl,
       importc: "wl_list_empty".}
 else:
   static :
     hint("Declaration of " & "wl_list_empty" &
         " already exists, not redeclaring")
 when not declared(wl_array_init):
-  proc wl_array_init*(array: ptr wl_array_1073742771): void {.cdecl,
+  proc wl_array_init*(array: ptr wl_array_1073742760): void {.cdecl,
       importc: "wl_array_init".}
 else:
   static :
     hint("Declaration of " & "wl_array_init" &
         " already exists, not redeclaring")
 when not declared(wl_array_release):
-  proc wl_array_release*(array: ptr wl_array_1073742771): void {.cdecl,
+  proc wl_array_release*(array: ptr wl_array_1073742760): void {.cdecl,
       importc: "wl_array_release".}
 else:
   static :
     hint("Declaration of " & "wl_array_release" &
         " already exists, not redeclaring")
 when not declared(wl_array_add):
-  proc wl_array_add*(array: ptr wl_array_1073742771; size: csize_t): pointer {.
+  proc wl_array_add*(array: ptr wl_array_1073742760; size: csize_t): pointer {.
       cdecl, importc: "wl_array_add".}
 else:
   static :
     hint("Declaration of " & "wl_array_add" & " already exists, not redeclaring")
 when not declared(wl_event_loop_add_fd):
   proc wl_event_loop_add_fd*(loop: ptr wl_event_loop; fd: cint; mask: uint32;
-                             func_arg: wl_event_loop_fd_func_t_1073742773;
+                             func_arg: wl_event_loop_fd_func_t_1073742762;
                              data: pointer): ptr wl_event_source {.cdecl,
       importc: "wl_event_loop_add_fd".}
 else:
@@ -40561,7 +40652,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wl_event_loop_add_timer):
   proc wl_event_loop_add_timer*(loop: ptr wl_event_loop;
-                                func_arg: wl_event_loop_timer_func_t_1073742775;
+                                func_arg: wl_event_loop_timer_func_t_1073742764;
                                 data: pointer): ptr wl_event_source {.cdecl,
       importc: "wl_event_loop_add_timer".}
 else:
@@ -40584,7 +40675,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wl_event_loop_add_idle):
   proc wl_event_loop_add_idle*(loop: ptr wl_event_loop;
-                               func_arg: wl_event_loop_idle_func_t_1073742777;
+                               func_arg: wl_event_loop_idle_func_t_1073742766;
                                data: pointer): ptr wl_event_source {.cdecl,
       importc: "wl_event_loop_add_idle".}
 else:
@@ -40642,7 +40733,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wl_display_set_global_filter):
   proc wl_display_set_global_filter*(display: ptr wl_display;
-                                     filter: wl_display_global_filter_func_t_1073742779;
+                                     filter: wl_display_global_filter_func_t_1073742768;
                                      data: pointer): void {.cdecl,
       importc: "wl_display_set_global_filter".}
 else:
@@ -40650,7 +40741,7 @@ else:
     hint("Declaration of " & "wl_display_set_global_filter" &
         " already exists, not redeclaring")
 when not declared(wl_global_get_interface):
-  proc wl_global_get_interface*(global: ptr wl_global): ptr wl_interface_1073742781 {.
+  proc wl_global_get_interface*(global: ptr wl_global): ptr wl_interface_1073742770 {.
       cdecl, importc: "wl_global_get_interface".}
 else:
   static :
@@ -40672,7 +40763,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wl_client_add_destroy_late_listener):
   proc wl_client_add_destroy_late_listener*(client: ptr wl_client;
-      listener: ptr wl_listener_1073742783): void {.cdecl,
+      listener: ptr wl_listener_1073742772): void {.cdecl,
       importc: "wl_client_add_destroy_late_listener".}
 else:
   static :
@@ -40680,21 +40771,21 @@ else:
         " already exists, not redeclaring")
 when not declared(wl_client_get_destroy_late_listener):
   proc wl_client_get_destroy_late_listener*(client: ptr wl_client;
-      notify: wl_notify_func_t_1073742785): ptr wl_listener_1073742783 {.cdecl,
+      notify: wl_notify_func_t_1073742774): ptr wl_listener_1073742772 {.cdecl,
       importc: "wl_client_get_destroy_late_listener".}
 else:
   static :
     hint("Declaration of " & "wl_client_get_destroy_late_listener" &
         " already exists, not redeclaring")
 when not declared(wl_resource_get_client):
-  proc wl_resource_get_client*(resource: ptr wl_resource_1073742789): ptr wl_client {.
+  proc wl_resource_get_client*(resource: ptr wl_resource_1073742778): ptr wl_client {.
       cdecl, importc: "wl_resource_get_client".}
 else:
   static :
     hint("Declaration of " & "wl_resource_get_client" &
         " already exists, not redeclaring")
 when not declared(wl_resource_get_version):
-  proc wl_resource_get_version*(resource: ptr wl_resource_1073742789): cint {.
+  proc wl_resource_get_version*(resource: ptr wl_resource_1073742778): cint {.
       cdecl, importc: "wl_resource_get_version".}
 else:
   static :
@@ -40702,7 +40793,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_tap_set_enabled):
   proc libinput_device_config_tap_set_enabled*(device: ptr libinput_device;
-      enable: libinput_config_tap_state_1073742801): libinput_config_status_1073742803 {.
+      enable: libinput_config_tap_state_1073742790): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_tap_set_enabled".}
 else:
   static :
@@ -40710,7 +40801,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_tap_set_button_map):
   proc libinput_device_config_tap_set_button_map*(device: ptr libinput_device;
-      map: libinput_config_tap_button_map_1073742805): libinput_config_status_1073742803 {.
+      map: libinput_config_tap_button_map_1073742794): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_tap_set_button_map".}
 else:
   static :
@@ -40718,7 +40809,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_tap_set_drag_enabled):
   proc libinput_device_config_tap_set_drag_enabled*(device: ptr libinput_device;
-      enable: libinput_config_drag_state_1073742807): libinput_config_status_1073742803 {.
+      enable: libinput_config_drag_state_1073742803): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_tap_set_drag_enabled".}
 else:
   static :
@@ -40726,7 +40817,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_tap_set_drag_lock_enabled):
   proc libinput_device_config_tap_set_drag_lock_enabled*(
-      device: ptr libinput_device; enable: libinput_config_drag_lock_state_1073742809): libinput_config_status_1073742803 {.
+      device: ptr libinput_device; enable: libinput_config_drag_lock_state_1073742805): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_tap_set_drag_lock_enabled".}
 else:
   static :
@@ -40741,7 +40832,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_send_events_set_mode):
   proc libinput_device_config_send_events_set_mode*(device: ptr libinput_device;
-      mode: uint32): libinput_config_status_1073742803 {.cdecl,
+      mode: uint32): libinput_config_status_1073742792 {.cdecl,
       importc: "libinput_device_config_send_events_set_mode".}
 else:
   static :
@@ -40756,7 +40847,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_accel_set_speed):
   proc libinput_device_config_accel_set_speed*(device: ptr libinput_device;
-      speed: cdouble): libinput_config_status_1073742803 {.cdecl,
+      speed: cdouble): libinput_config_status_1073742792 {.cdecl,
       importc: "libinput_device_config_accel_set_speed".}
 else:
   static :
@@ -40764,7 +40855,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_accel_set_profile):
   proc libinput_device_config_accel_set_profile*(device: ptr libinput_device;
-      profile: libinput_config_accel_profile_1073742820): libinput_config_status_1073742803 {.
+      profile: libinput_config_accel_profile_1073742809): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_accel_set_profile".}
 else:
   static :
@@ -40780,7 +40871,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_scroll_set_natural_scroll_enabled):
   proc libinput_device_config_scroll_set_natural_scroll_enabled*(
-      device: ptr libinput_device; enable: cint): libinput_config_status_1073742803 {.
+      device: ptr libinput_device; enable: cint): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_scroll_set_natural_scroll_enabled".}
 else:
   static :
@@ -40797,7 +40888,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_left_handed_set):
   proc libinput_device_config_left_handed_set*(device: ptr libinput_device;
-      left_handed: cint): libinput_config_status_1073742803 {.cdecl,
+      left_handed: cint): libinput_config_status_1073742792 {.cdecl,
       importc: "libinput_device_config_left_handed_set".}
 else:
   static :
@@ -40812,7 +40903,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_click_set_method):
   proc libinput_device_config_click_set_method*(device: ptr libinput_device;
-      method_arg: libinput_config_click_method_1073742822): libinput_config_status_1073742803 {.
+      method_arg: libinput_config_click_method_1073742811): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_click_set_method".}
 else:
   static :
@@ -40830,7 +40921,7 @@ else:
 when not declared(libinput_device_config_middle_emulation_set_enabled):
   proc libinput_device_config_middle_emulation_set_enabled*(
       device: ptr libinput_device;
-      enable: libinput_config_middle_emulation_state_1073742824): libinput_config_status_1073742803 {.
+      enable: libinput_config_middle_emulation_state_1073742813): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_middle_emulation_set_enabled".}
 else:
   static :
@@ -40846,7 +40937,7 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_scroll_set_method):
   proc libinput_device_config_scroll_set_method*(device: ptr libinput_device;
-      method_arg: libinput_config_scroll_method_1073742826): libinput_config_status_1073742803 {.
+      method_arg: libinput_config_scroll_method_1073742815): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_scroll_set_method".}
 else:
   static :
@@ -40861,43 +40952,43 @@ else:
         " already exists, not redeclaring")
 when not declared(libinput_device_config_dwt_set_enabled):
   proc libinput_device_config_dwt_set_enabled*(device: ptr libinput_device;
-      enable: libinput_config_dwt_state_1073742828): libinput_config_status_1073742803 {.
+      enable: libinput_config_dwt_state_1073742817): libinput_config_status_1073742792 {.
       cdecl, importc: "libinput_device_config_dwt_set_enabled".}
 else:
   static :
     hint("Declaration of " & "libinput_device_config_dwt_set_enabled" &
         " already exists, not redeclaring")
 when not declared(wlr_box_empty):
-  proc wlr_box_empty*(box: ptr wlr_box_1073742830): bool {.cdecl,
+  proc wlr_box_empty*(box: ptr wlr_box_1073742819): bool {.cdecl,
       importc: "wlr_box_empty".}
 else:
   static :
     hint("Declaration of " & "wlr_box_empty" &
         " already exists, not redeclaring")
 when not declared(wlr_box_equal):
-  proc wlr_box_equal*(a: ptr wlr_box_1073742830; b: ptr wlr_box_1073742830): bool {.
+  proc wlr_box_equal*(a: ptr wlr_box_1073742819; b: ptr wlr_box_1073742819): bool {.
       cdecl, importc: "wlr_box_equal".}
 else:
   static :
     hint("Declaration of " & "wlr_box_equal" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer_autocreate):
-  proc wlr_renderer_autocreate*(backend: ptr wlr_backend_1073742834): ptr wlr_renderer_1073742832 {.
+  proc wlr_renderer_autocreate*(backend: ptr wlr_backend_1073742823): ptr wlr_renderer_1073742821 {.
       cdecl, importc: "wlr_renderer_autocreate".}
 else:
   static :
     hint("Declaration of " & "wlr_renderer_autocreate" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer_get_texture_formats):
-  proc wlr_renderer_get_texture_formats*(r: ptr wlr_renderer_1073742832;
-      buffer_caps: uint32): ptr wlr_drm_format_set_1073742836 {.cdecl,
+  proc wlr_renderer_get_texture_formats*(r: ptr wlr_renderer_1073742821;
+      buffer_caps: uint32): ptr wlr_drm_format_set_1073742825 {.cdecl,
       importc: "wlr_renderer_get_texture_formats".}
 else:
   static :
     hint("Declaration of " & "wlr_renderer_get_texture_formats" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer_init_wl_shm):
-  proc wlr_renderer_init_wl_shm*(r: ptr wlr_renderer_1073742832;
+  proc wlr_renderer_init_wl_shm*(r: ptr wlr_renderer_1073742821;
                                  wl_display: ptr wl_display): bool {.cdecl,
       importc: "wlr_renderer_init_wl_shm".}
 else:
@@ -40905,74 +40996,74 @@ else:
     hint("Declaration of " & "wlr_renderer_init_wl_shm" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer_get_drm_fd):
-  proc wlr_renderer_get_drm_fd*(r: ptr wlr_renderer_1073742832): cint {.cdecl,
+  proc wlr_renderer_get_drm_fd*(r: ptr wlr_renderer_1073742821): cint {.cdecl,
       importc: "wlr_renderer_get_drm_fd".}
 else:
   static :
     hint("Declaration of " & "wlr_renderer_get_drm_fd" &
         " already exists, not redeclaring")
 when not declared(wlr_renderer_destroy):
-  proc wlr_renderer_destroy*(renderer: ptr wlr_renderer_1073742832): void {.
+  proc wlr_renderer_destroy*(renderer: ptr wlr_renderer_1073742821): void {.
       cdecl, importc: "wlr_renderer_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_renderer_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_output_init_render):
-  proc wlr_output_init_render*(output: ptr wlr_output_1073742860;
-                               allocator: ptr wlr_allocator_1073742870;
-                               renderer: ptr wlr_renderer_1073742832): bool {.
+  proc wlr_output_init_render*(output: ptr wlr_output_1073742849;
+                               allocator: ptr wlr_allocator_1073742859;
+                               renderer: ptr wlr_renderer_1073742821): bool {.
       cdecl, importc: "wlr_output_init_render".}
 else:
   static :
     hint("Declaration of " & "wlr_output_init_render" &
         " already exists, not redeclaring")
 when not declared(wlr_output_preferred_mode):
-  proc wlr_output_preferred_mode*(output: ptr wlr_output_1073742860): ptr wlr_output_mode_1073742844 {.
+  proc wlr_output_preferred_mode*(output: ptr wlr_output_1073742849): ptr wlr_output_mode_1073742833 {.
       cdecl, importc: "wlr_output_preferred_mode".}
 else:
   static :
     hint("Declaration of " & "wlr_output_preferred_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_output_test_state):
-  proc wlr_output_test_state*(output: ptr wlr_output_1073742860;
-                              state: ptr wlr_output_state_1073742848): bool {.
+  proc wlr_output_test_state*(output: ptr wlr_output_1073742849;
+                              state: ptr wlr_output_state_1073742837): bool {.
       cdecl, importc: "wlr_output_test_state".}
 else:
   static :
     hint("Declaration of " & "wlr_output_test_state" &
         " already exists, not redeclaring")
 when not declared(wlr_output_commit_state):
-  proc wlr_output_commit_state*(output: ptr wlr_output_1073742860;
-                                state: ptr wlr_output_state_1073742848): bool {.
+  proc wlr_output_commit_state*(output: ptr wlr_output_1073742849;
+                                state: ptr wlr_output_state_1073742837): bool {.
       cdecl, importc: "wlr_output_commit_state".}
 else:
   static :
     hint("Declaration of " & "wlr_output_commit_state" &
         " already exists, not redeclaring")
 when not declared(wlr_output_schedule_frame):
-  proc wlr_output_schedule_frame*(output: ptr wlr_output_1073742860): void {.
+  proc wlr_output_schedule_frame*(output: ptr wlr_output_1073742849): void {.
       cdecl, importc: "wlr_output_schedule_frame".}
 else:
   static :
     hint("Declaration of " & "wlr_output_schedule_frame" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_init):
-  proc wlr_output_state_init*(state: ptr wlr_output_state_1073742848): void {.
+  proc wlr_output_state_init*(state: ptr wlr_output_state_1073742837): void {.
       cdecl, importc: "wlr_output_state_init".}
 else:
   static :
     hint("Declaration of " & "wlr_output_state_init" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_finish):
-  proc wlr_output_state_finish*(state: ptr wlr_output_state_1073742848): void {.
+  proc wlr_output_state_finish*(state: ptr wlr_output_state_1073742837): void {.
       cdecl, importc: "wlr_output_state_finish".}
 else:
   static :
     hint("Declaration of " & "wlr_output_state_finish" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_set_enabled):
-  proc wlr_output_state_set_enabled*(state: ptr wlr_output_state_1073742848;
+  proc wlr_output_state_set_enabled*(state: ptr wlr_output_state_1073742837;
                                      enabled: bool): void {.cdecl,
       importc: "wlr_output_state_set_enabled".}
 else:
@@ -40980,15 +41071,15 @@ else:
     hint("Declaration of " & "wlr_output_state_set_enabled" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_set_mode):
-  proc wlr_output_state_set_mode*(state: ptr wlr_output_state_1073742848;
-                                  mode: ptr wlr_output_mode_1073742844): void {.
+  proc wlr_output_state_set_mode*(state: ptr wlr_output_state_1073742837;
+                                  mode: ptr wlr_output_mode_1073742833): void {.
       cdecl, importc: "wlr_output_state_set_mode".}
 else:
   static :
     hint("Declaration of " & "wlr_output_state_set_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_set_custom_mode):
-  proc wlr_output_state_set_custom_mode*(state: ptr wlr_output_state_1073742848;
+  proc wlr_output_state_set_custom_mode*(state: ptr wlr_output_state_1073742837;
       width: int32; height: int32; refresh: int32): void {.cdecl,
       importc: "wlr_output_state_set_custom_mode".}
 else:
@@ -40996,7 +41087,7 @@ else:
     hint("Declaration of " & "wlr_output_state_set_custom_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_set_scale):
-  proc wlr_output_state_set_scale*(state: ptr wlr_output_state_1073742848;
+  proc wlr_output_state_set_scale*(state: ptr wlr_output_state_1073742837;
                                    scale: cfloat): void {.cdecl,
       importc: "wlr_output_state_set_scale".}
 else:
@@ -41004,8 +41095,8 @@ else:
     hint("Declaration of " & "wlr_output_state_set_scale" &
         " already exists, not redeclaring")
 when not declared(wlr_output_state_set_transform):
-  proc wlr_output_state_set_transform*(state: ptr wlr_output_state_1073742848;
-                                       transform: wl_output_transform_1073742799): void {.
+  proc wlr_output_state_set_transform*(state: ptr wlr_output_state_1073742837;
+                                       transform: wl_output_transform_1073742788): void {.
       cdecl, importc: "wlr_output_state_set_transform".}
 else:
   static :
@@ -41013,29 +41104,29 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_backend_autocreate):
   proc wlr_backend_autocreate*(loop: ptr wl_event_loop;
-                               session_ptr: ptr ptr wlr_session_1073742878): ptr wlr_backend_1073742834 {.
+                               session_ptr: ptr ptr wlr_session_1073742867): ptr wlr_backend_1073742823 {.
       cdecl, importc: "wlr_backend_autocreate".}
 else:
   static :
     hint("Declaration of " & "wlr_backend_autocreate" &
         " already exists, not redeclaring")
 when not declared(wlr_backend_start):
-  proc wlr_backend_start*(backend: ptr wlr_backend_1073742834): bool {.cdecl,
+  proc wlr_backend_start*(backend: ptr wlr_backend_1073742823): bool {.cdecl,
       importc: "wlr_backend_start".}
 else:
   static :
     hint("Declaration of " & "wlr_backend_start" &
         " already exists, not redeclaring")
 when not declared(wlr_backend_destroy):
-  proc wlr_backend_destroy*(backend: ptr wlr_backend_1073742834): void {.cdecl,
+  proc wlr_backend_destroy*(backend: ptr wlr_backend_1073742823): void {.cdecl,
       importc: "wlr_backend_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_backend_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_backend_commit):
-  proc wlr_backend_commit*(backend: ptr wlr_backend_1073742834;
-                           states: ptr wlr_backend_output_state_1073742876;
+  proc wlr_backend_commit*(backend: ptr wlr_backend_1073742823;
+                           states: ptr wlr_backend_output_state_1073742865;
                            states_len: csize_t): bool {.cdecl,
       importc: "wlr_backend_commit".}
 else:
@@ -41043,74 +41134,74 @@ else:
     hint("Declaration of " & "wlr_backend_commit" &
         " already exists, not redeclaring")
 when not declared(wlr_session_change_vt):
-  proc wlr_session_change_vt*(session: ptr wlr_session_1073742878; vt: cuint): bool {.
+  proc wlr_session_change_vt*(session: ptr wlr_session_1073742867; vt: cuint): bool {.
       cdecl, importc: "wlr_session_change_vt".}
 else:
   static :
     hint("Declaration of " & "wlr_session_change_vt" &
         " already exists, not redeclaring")
 when not declared(wlr_libinput_get_device_handle):
-  proc wlr_libinput_get_device_handle*(dev: ptr wlr_input_device_1073742880): ptr libinput_device {.
+  proc wlr_libinput_get_device_handle*(dev: ptr wlr_input_device_1073742869): ptr libinput_device {.
       cdecl, importc: "wlr_libinput_get_device_handle".}
 else:
   static :
     hint("Declaration of " & "wlr_libinput_get_device_handle" &
         " already exists, not redeclaring")
 when not declared(wlr_input_device_is_libinput):
-  proc wlr_input_device_is_libinput*(device: ptr wlr_input_device_1073742880): bool {.
+  proc wlr_input_device_is_libinput*(device: ptr wlr_input_device_1073742869): bool {.
       cdecl, importc: "wlr_input_device_is_libinput".}
 else:
   static :
     hint("Declaration of " & "wlr_input_device_is_libinput" &
         " already exists, not redeclaring")
 when not declared(wlr_allocator_autocreate):
-  proc wlr_allocator_autocreate*(backend: ptr wlr_backend_1073742834;
-                                 renderer: ptr wlr_renderer_1073742832): ptr wlr_allocator_1073742870 {.
+  proc wlr_allocator_autocreate*(backend: ptr wlr_backend_1073742823;
+                                 renderer: ptr wlr_renderer_1073742821): ptr wlr_allocator_1073742859 {.
       cdecl, importc: "wlr_allocator_autocreate".}
 else:
   static :
     hint("Declaration of " & "wlr_allocator_autocreate" &
         " already exists, not redeclaring")
 when not declared(wlr_allocator_destroy):
-  proc wlr_allocator_destroy*(alloc: ptr wlr_allocator_1073742870): void {.
+  proc wlr_allocator_destroy*(alloc: ptr wlr_allocator_1073742859): void {.
       cdecl, importc: "wlr_allocator_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_allocator_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_alpha_modifier_v1_create):
-  proc wlr_alpha_modifier_v1_create*(display: ptr wl_display): ptr wlr_alpha_modifier_v1_1073742884 {.
+  proc wlr_alpha_modifier_v1_create*(display: ptr wl_display): ptr wlr_alpha_modifier_v1_1073742873 {.
       cdecl, importc: "wlr_alpha_modifier_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_alpha_modifier_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_get_root_surface):
-  proc wlr_surface_get_root_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_surface_1073742886 {.
+  proc wlr_surface_get_root_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_surface_1073742877 {.
       cdecl, importc: "wlr_surface_get_root_surface".}
 else:
   static :
     hint("Declaration of " & "wlr_surface_get_root_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_send_enter):
-  proc wlr_surface_send_enter*(surface: ptr wlr_surface_1073742886;
-                               output: ptr wlr_output_1073742860): void {.cdecl,
+  proc wlr_surface_send_enter*(surface: ptr wlr_surface_1073742877;
+                               output: ptr wlr_output_1073742849): void {.cdecl,
       importc: "wlr_surface_send_enter".}
 else:
   static :
     hint("Declaration of " & "wlr_surface_send_enter" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_send_frame_done):
-  proc wlr_surface_send_frame_done*(surface: ptr wlr_surface_1073742886;
-                                    when_arg: ptr timespec_1073742741): void {.
+  proc wlr_surface_send_frame_done*(surface: ptr wlr_surface_1073742877;
+                                    when_arg: ptr timespec_1073742726): void {.
       cdecl, importc: "wlr_surface_send_frame_done".}
 else:
   static :
     hint("Declaration of " & "wlr_surface_send_frame_done" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_for_each_surface):
-  proc wlr_surface_for_each_surface*(surface: ptr wlr_surface_1073742886;
-                                     iterator_arg: wlr_surface_iterator_func_t_1073742896;
+  proc wlr_surface_for_each_surface*(surface: ptr wlr_surface_1073742877;
+                                     iterator_arg: wlr_surface_iterator_func_t_1073742887;
                                      user_data: pointer): void {.cdecl,
       importc: "wlr_surface_for_each_surface".}
 else:
@@ -41118,7 +41209,7 @@ else:
     hint("Declaration of " & "wlr_surface_for_each_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_surface_set_preferred_buffer_scale):
-  proc wlr_surface_set_preferred_buffer_scale*(surface: ptr wlr_surface_1073742886;
+  proc wlr_surface_set_preferred_buffer_scale*(surface: ptr wlr_surface_1073742877;
       scale: int32): void {.cdecl,
                             importc: "wlr_surface_set_preferred_buffer_scale".}
 else:
@@ -41127,71 +41218,71 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_compositor_create):
   proc wlr_compositor_create*(display: ptr wl_display; version: uint32;
-                              renderer: ptr wlr_renderer_1073742832): ptr wlr_compositor_1073742888 {.
+                              renderer: ptr wlr_renderer_1073742821): ptr wlr_compositor_1073742879 {.
       cdecl, importc: "wlr_compositor_create".}
 else:
   static :
     hint("Declaration of " & "wlr_compositor_create" &
         " already exists, not redeclaring")
 when not declared(wlr_compositor_set_renderer):
-  proc wlr_compositor_set_renderer*(compositor: ptr wlr_compositor_1073742888;
-                                    renderer: ptr wlr_renderer_1073742832): void {.
+  proc wlr_compositor_set_renderer*(compositor: ptr wlr_compositor_1073742879;
+                                    renderer: ptr wlr_renderer_1073742821): void {.
       cdecl, importc: "wlr_compositor_set_renderer".}
 else:
   static :
     hint("Declaration of " & "wlr_compositor_set_renderer" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_create):
-  proc wlr_output_layout_create*(display: ptr wl_display): ptr wlr_output_layout_1073742898 {.
+  proc wlr_output_layout_create*(display: ptr wl_display): ptr wlr_output_layout_1073742889 {.
       cdecl, importc: "wlr_output_layout_create".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_create" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_get):
-  proc wlr_output_layout_get*(layout: ptr wlr_output_layout_1073742898;
-                              reference: ptr wlr_output_1073742860): ptr wlr_output_layout_output_1073742900 {.
+  proc wlr_output_layout_get*(layout: ptr wlr_output_layout_1073742889;
+                              reference: ptr wlr_output_1073742849): ptr wlr_output_layout_output_1073742891 {.
       cdecl, importc: "wlr_output_layout_get".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_get" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_output_at):
-  proc wlr_output_layout_output_at*(layout: ptr wlr_output_layout_1073742898;
-                                    lx: cdouble; ly: cdouble): ptr wlr_output_1073742860 {.
+  proc wlr_output_layout_output_at*(layout: ptr wlr_output_layout_1073742889;
+                                    lx: cdouble; ly: cdouble): ptr wlr_output_1073742849 {.
       cdecl, importc: "wlr_output_layout_output_at".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_output_at" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_add):
-  proc wlr_output_layout_add*(layout: ptr wlr_output_layout_1073742898;
-                              output: ptr wlr_output_1073742860; lx: cint;
-                              ly: cint): ptr wlr_output_layout_output_1073742900 {.
+  proc wlr_output_layout_add*(layout: ptr wlr_output_layout_1073742889;
+                              output: ptr wlr_output_1073742849; lx: cint;
+                              ly: cint): ptr wlr_output_layout_output_1073742891 {.
       cdecl, importc: "wlr_output_layout_add".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_add" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_add_auto):
-  proc wlr_output_layout_add_auto*(layout: ptr wlr_output_layout_1073742898;
-                                   output: ptr wlr_output_1073742860): ptr wlr_output_layout_output_1073742900 {.
+  proc wlr_output_layout_add_auto*(layout: ptr wlr_output_layout_1073742889;
+                                   output: ptr wlr_output_1073742849): ptr wlr_output_layout_output_1073742891 {.
       cdecl, importc: "wlr_output_layout_add_auto".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_add_auto" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_remove):
-  proc wlr_output_layout_remove*(layout: ptr wlr_output_layout_1073742898;
-                                 output: ptr wlr_output_1073742860): void {.
+  proc wlr_output_layout_remove*(layout: ptr wlr_output_layout_1073742889;
+                                 output: ptr wlr_output_1073742849): void {.
       cdecl, importc: "wlr_output_layout_remove".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_remove" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_closest_point):
-  proc wlr_output_layout_closest_point*(layout: ptr wlr_output_layout_1073742898;
-                                        reference: ptr wlr_output_1073742860;
+  proc wlr_output_layout_closest_point*(layout: ptr wlr_output_layout_1073742889;
+                                        reference: ptr wlr_output_1073742849;
                                         lx: cdouble; ly: cdouble;
                                         dest_lx: ptr cdouble;
                                         dest_ly: ptr cdouble): void {.cdecl,
@@ -41201,57 +41292,57 @@ else:
     hint("Declaration of " & "wlr_output_layout_closest_point" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_get_box):
-  proc wlr_output_layout_get_box*(layout: ptr wlr_output_layout_1073742898;
-                                  reference: ptr wlr_output_1073742860;
-                                  dest_box: ptr wlr_box_1073742830): void {.
+  proc wlr_output_layout_get_box*(layout: ptr wlr_output_layout_1073742889;
+                                  reference: ptr wlr_output_1073742849;
+                                  dest_box: ptr wlr_box_1073742819): void {.
       cdecl, importc: "wlr_output_layout_get_box".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_get_box" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_adjacent_output):
-  proc wlr_output_layout_adjacent_output*(layout: ptr wlr_output_layout_1073742898;
-      direction: wlr_direction_1073742902; reference: ptr wlr_output_1073742860;
-      ref_lx: cdouble; ref_ly: cdouble): ptr wlr_output_1073742860 {.cdecl,
+  proc wlr_output_layout_adjacent_output*(layout: ptr wlr_output_layout_1073742889;
+      direction: wlr_direction_1073742893; reference: ptr wlr_output_1073742849;
+      ref_lx: cdouble; ref_ly: cdouble): ptr wlr_output_1073742849 {.cdecl,
       importc: "wlr_output_layout_adjacent_output".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_adjacent_output" &
         " already exists, not redeclaring")
 when not declared(wlr_output_layout_farthest_output):
-  proc wlr_output_layout_farthest_output*(layout: ptr wlr_output_layout_1073742898;
-      direction: wlr_direction_1073742902; reference: ptr wlr_output_1073742860;
-      ref_lx: cdouble; ref_ly: cdouble): ptr wlr_output_1073742860 {.cdecl,
+  proc wlr_output_layout_farthest_output*(layout: ptr wlr_output_layout_1073742889;
+      direction: wlr_direction_1073742893; reference: ptr wlr_output_1073742849;
+      ref_lx: cdouble; ref_ly: cdouble): ptr wlr_output_1073742849 {.cdecl,
       importc: "wlr_output_layout_farthest_output".}
 else:
   static :
     hint("Declaration of " & "wlr_output_layout_farthest_output" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_create):
-  proc wlr_cursor_create*(): ptr wlr_cursor_1073742904 {.cdecl,
+  proc wlr_cursor_create*(): ptr wlr_cursor_1073742895 {.cdecl,
       importc: "wlr_cursor_create".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_create" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_destroy):
-  proc wlr_cursor_destroy*(cur: ptr wlr_cursor_1073742904): void {.cdecl,
+  proc wlr_cursor_destroy*(cur: ptr wlr_cursor_1073742895): void {.cdecl,
       importc: "wlr_cursor_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_warp):
-  proc wlr_cursor_warp*(cur: ptr wlr_cursor_1073742904;
-                        dev: ptr wlr_input_device_1073742880; lx: cdouble;
+  proc wlr_cursor_warp*(cur: ptr wlr_cursor_1073742895;
+                        dev: ptr wlr_input_device_1073742869; lx: cdouble;
                         ly: cdouble): bool {.cdecl, importc: "wlr_cursor_warp".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_warp" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_absolute_to_layout_coords):
-  proc wlr_cursor_absolute_to_layout_coords*(cur: ptr wlr_cursor_1073742904;
-      dev: ptr wlr_input_device_1073742880; x: cdouble; y: cdouble;
+  proc wlr_cursor_absolute_to_layout_coords*(cur: ptr wlr_cursor_1073742895;
+      dev: ptr wlr_input_device_1073742869; x: cdouble; y: cdouble;
       lx: ptr cdouble; ly: ptr cdouble): void {.cdecl,
       importc: "wlr_cursor_absolute_to_layout_coords".}
 else:
@@ -41259,8 +41350,8 @@ else:
     hint("Declaration of " & "wlr_cursor_absolute_to_layout_coords" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_warp_closest):
-  proc wlr_cursor_warp_closest*(cur: ptr wlr_cursor_1073742904;
-                                dev: ptr wlr_input_device_1073742880;
+  proc wlr_cursor_warp_closest*(cur: ptr wlr_cursor_1073742895;
+                                dev: ptr wlr_input_device_1073742869;
                                 x: cdouble; y: cdouble): void {.cdecl,
       importc: "wlr_cursor_warp_closest".}
 else:
@@ -41268,8 +41359,8 @@ else:
     hint("Declaration of " & "wlr_cursor_warp_closest" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_warp_absolute):
-  proc wlr_cursor_warp_absolute*(cur: ptr wlr_cursor_1073742904;
-                                 dev: ptr wlr_input_device_1073742880;
+  proc wlr_cursor_warp_absolute*(cur: ptr wlr_cursor_1073742895;
+                                 dev: ptr wlr_input_device_1073742869;
                                  x: cdouble; y: cdouble): void {.cdecl,
       importc: "wlr_cursor_warp_absolute".}
 else:
@@ -41277,8 +41368,8 @@ else:
     hint("Declaration of " & "wlr_cursor_warp_absolute" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_move):
-  proc wlr_cursor_move*(cur: ptr wlr_cursor_1073742904;
-                        dev: ptr wlr_input_device_1073742880; delta_x: cdouble;
+  proc wlr_cursor_move*(cur: ptr wlr_cursor_1073742895;
+                        dev: ptr wlr_input_device_1073742869; delta_x: cdouble;
                         delta_y: cdouble): void {.cdecl,
       importc: "wlr_cursor_move".}
 else:
@@ -41286,8 +41377,8 @@ else:
     hint("Declaration of " & "wlr_cursor_move" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_set_xcursor):
-  proc wlr_cursor_set_xcursor*(cur: ptr wlr_cursor_1073742904;
-                               manager: ptr wlr_xcursor_manager_1073742906;
+  proc wlr_cursor_set_xcursor*(cur: ptr wlr_cursor_1073742895;
+                               manager: ptr wlr_xcursor_manager_1073742897;
                                name: cstring): void {.cdecl,
       importc: "wlr_cursor_set_xcursor".}
 else:
@@ -41295,8 +41386,8 @@ else:
     hint("Declaration of " & "wlr_cursor_set_xcursor" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_set_surface):
-  proc wlr_cursor_set_surface*(cur: ptr wlr_cursor_1073742904;
-                               surface: ptr wlr_surface_1073742886;
+  proc wlr_cursor_set_surface*(cur: ptr wlr_cursor_1073742895;
+                               surface: ptr wlr_surface_1073742877;
                                hotspot_x: int32; hotspot_y: int32): void {.
       cdecl, importc: "wlr_cursor_set_surface".}
 else:
@@ -41304,25 +41395,25 @@ else:
     hint("Declaration of " & "wlr_cursor_set_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_attach_input_device):
-  proc wlr_cursor_attach_input_device*(cur: ptr wlr_cursor_1073742904;
-                                       dev: ptr wlr_input_device_1073742880): void {.
+  proc wlr_cursor_attach_input_device*(cur: ptr wlr_cursor_1073742895;
+                                       dev: ptr wlr_input_device_1073742869): void {.
       cdecl, importc: "wlr_cursor_attach_input_device".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_attach_input_device" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_attach_output_layout):
-  proc wlr_cursor_attach_output_layout*(cur: ptr wlr_cursor_1073742904;
-                                        l: ptr wlr_output_layout_1073742898): void {.
+  proc wlr_cursor_attach_output_layout*(cur: ptr wlr_cursor_1073742895;
+                                        l: ptr wlr_output_layout_1073742889): void {.
       cdecl, importc: "wlr_cursor_attach_output_layout".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_attach_output_layout" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_map_input_to_output):
-  proc wlr_cursor_map_input_to_output*(cur: ptr wlr_cursor_1073742904;
-                                       dev: ptr wlr_input_device_1073742880;
-                                       output: ptr wlr_output_1073742860): void {.
+  proc wlr_cursor_map_input_to_output*(cur: ptr wlr_cursor_1073742895;
+                                       dev: ptr wlr_input_device_1073742869;
+                                       output: ptr wlr_output_1073742849): void {.
       cdecl, importc: "wlr_cursor_map_input_to_output".}
 else:
   static :
@@ -41330,21 +41421,21 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_cursor_shape_manager_v1_create):
   proc wlr_cursor_shape_manager_v1_create*(display: ptr wl_display;
-      version: uint32): ptr wlr_cursor_shape_manager_v1_1073742908 {.cdecl,
+      version: uint32): ptr wlr_cursor_shape_manager_v1_1073742899 {.cdecl,
       importc: "wlr_cursor_shape_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_shape_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_cursor_shape_v1_name):
-  proc wlr_cursor_shape_v1_name*(shape: wp_cursor_shape_device_v1_shape_1073742916): cstring {.
+  proc wlr_cursor_shape_v1_name*(shape: wp_cursor_shape_device_v1_shape_1073742907): cstring {.
       cdecl, importc: "wlr_cursor_shape_v1_name".}
 else:
   static :
     hint("Declaration of " & "wlr_cursor_shape_v1_name" &
         " already exists, not redeclaring")
 when not declared(xkb_context_new):
-  proc xkb_context_new*(flags: xkb_context_flags_1073742930): ptr xkb_context {.
+  proc xkb_context_new*(flags: xkb_context_flags_1073742921): ptr xkb_context {.
       cdecl, importc: "xkb_context_new".}
 else:
   static :
@@ -41359,8 +41450,8 @@ else:
         " already exists, not redeclaring")
 when not declared(xkb_keymap_new_from_names):
   proc xkb_keymap_new_from_names*(context: ptr xkb_context;
-                                  names: ptr xkb_rule_names_1073742928;
-                                  flags: xkb_keymap_compile_flags_1073742932): ptr xkb_keymap {.
+                                  names: ptr xkb_rule_names_1073742919;
+                                  flags: xkb_keymap_compile_flags_1073742923): ptr xkb_keymap {.
       cdecl, importc: "xkb_keymap_new_from_names".}
 else:
   static :
@@ -41374,7 +41465,7 @@ else:
     hint("Declaration of " & "xkb_keymap_unref" &
         " already exists, not redeclaring")
 when not declared(xkb_keymap_num_layouts):
-  proc xkb_keymap_num_layouts*(keymap: ptr xkb_keymap): xkb_layout_index_t_1073742924 {.
+  proc xkb_keymap_num_layouts*(keymap: ptr xkb_keymap): xkb_layout_index_t_1073742915 {.
       cdecl, importc: "xkb_keymap_num_layouts".}
 else:
   static :
@@ -41382,7 +41473,7 @@ else:
         " already exists, not redeclaring")
 when not declared(xkb_keymap_layout_get_name):
   proc xkb_keymap_layout_get_name*(keymap: ptr xkb_keymap;
-                                   idx: xkb_layout_index_t_1073742924): cstring {.
+                                   idx: xkb_layout_index_t_1073742915): cstring {.
       cdecl, importc: "xkb_keymap_layout_get_name".}
 else:
   static :
@@ -41390,29 +41481,29 @@ else:
         " already exists, not redeclaring")
 when not declared(xkb_keymap_key_get_syms_by_level):
   proc xkb_keymap_key_get_syms_by_level*(keymap: ptr xkb_keymap;
-      key: xkb_keycode_t_1073742920; layout: xkb_layout_index_t_1073742924;
-      level: xkb_level_index_t_1073742926; syms_out: ptr ptr xkb_keysym_t_1073742922): cint {.
+      key: xkb_keycode_t_1073742911; layout: xkb_layout_index_t_1073742915;
+      level: xkb_level_index_t_1073742917; syms_out: ptr ptr xkb_keysym_t_1073742913): cint {.
       cdecl, importc: "xkb_keymap_key_get_syms_by_level".}
 else:
   static :
     hint("Declaration of " & "xkb_keymap_key_get_syms_by_level" &
         " already exists, not redeclaring")
 when not declared(xkb_state_key_get_layout):
-  proc xkb_state_key_get_layout*(state: ptr xkb_state; key: xkb_keycode_t_1073742920): xkb_layout_index_t_1073742924 {.
+  proc xkb_state_key_get_layout*(state: ptr xkb_state; key: xkb_keycode_t_1073742911): xkb_layout_index_t_1073742915 {.
       cdecl, importc: "xkb_state_key_get_layout".}
 else:
   static :
     hint("Declaration of " & "xkb_state_key_get_layout" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_from_input_device):
-  proc wlr_keyboard_from_input_device*(input_device: ptr wlr_input_device_1073742880): ptr wlr_keyboard_1073742936 {.
+  proc wlr_keyboard_from_input_device*(input_device: ptr wlr_input_device_1073742869): ptr wlr_keyboard_1073742927 {.
       cdecl, importc: "wlr_keyboard_from_input_device".}
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_from_input_device" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_set_keymap):
-  proc wlr_keyboard_set_keymap*(kb: ptr wlr_keyboard_1073742936;
+  proc wlr_keyboard_set_keymap*(kb: ptr wlr_keyboard_1073742927;
                                 keymap: ptr xkb_keymap): bool {.cdecl,
       importc: "wlr_keyboard_set_keymap".}
 else:
@@ -41420,7 +41511,7 @@ else:
     hint("Declaration of " & "wlr_keyboard_set_keymap" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_set_repeat_info):
-  proc wlr_keyboard_set_repeat_info*(kb: ptr wlr_keyboard_1073742936;
+  proc wlr_keyboard_set_repeat_info*(kb: ptr wlr_keyboard_1073742927;
                                      rate_hz: int32; delay_ms: int32): void {.
       cdecl, importc: "wlr_keyboard_set_repeat_info".}
 else:
@@ -41428,28 +41519,28 @@ else:
     hint("Declaration of " & "wlr_keyboard_set_repeat_info" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_get_modifiers):
-  proc wlr_keyboard_get_modifiers*(keyboard: ptr wlr_keyboard_1073742936): uint32 {.
+  proc wlr_keyboard_get_modifiers*(keyboard: ptr wlr_keyboard_1073742927): uint32 {.
       cdecl, importc: "wlr_keyboard_get_modifiers".}
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_get_modifiers" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_from_input_device):
-  proc wlr_pointer_from_input_device*(input_device: ptr wlr_input_device_1073742880): ptr wlr_pointer_1073742948 {.
+  proc wlr_pointer_from_input_device*(input_device: ptr wlr_input_device_1073742869): ptr wlr_pointer_1073742939 {.
       cdecl, importc: "wlr_pointer_from_input_device".}
 else:
   static :
     hint("Declaration of " & "wlr_pointer_from_input_device" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_create):
-  proc wlr_seat_create*(display: ptr wl_display; name: cstring): ptr wlr_seat_1073742964 {.
+  proc wlr_seat_create*(display: ptr wl_display; name: cstring): ptr wlr_seat_1073742955 {.
       cdecl, importc: "wlr_seat_create".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_create" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_set_capabilities):
-  proc wlr_seat_set_capabilities*(wlr_seat: ptr wlr_seat_1073742964;
+  proc wlr_seat_set_capabilities*(wlr_seat: ptr wlr_seat_1073742955;
                                   capabilities: uint32): void {.cdecl,
       importc: "wlr_seat_set_capabilities".}
 else:
@@ -41457,15 +41548,15 @@ else:
     hint("Declaration of " & "wlr_seat_set_capabilities" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_clear_focus):
-  proc wlr_seat_pointer_clear_focus*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_pointer_clear_focus*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_pointer_clear_focus".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_clear_focus" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_enter):
-  proc wlr_seat_pointer_notify_enter*(wlr_seat: ptr wlr_seat_1073742964;
-                                      surface: ptr wlr_surface_1073742886;
+  proc wlr_seat_pointer_notify_enter*(wlr_seat: ptr wlr_seat_1073742955;
+                                      surface: ptr wlr_surface_1073742877;
                                       sx: cdouble; sy: cdouble): void {.cdecl,
       importc: "wlr_seat_pointer_notify_enter".}
 else:
@@ -41473,14 +41564,14 @@ else:
     hint("Declaration of " & "wlr_seat_pointer_notify_enter" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_clear_focus):
-  proc wlr_seat_pointer_notify_clear_focus*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_pointer_notify_clear_focus*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_pointer_notify_clear_focus".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_notify_clear_focus" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_warp):
-  proc wlr_seat_pointer_warp*(wlr_seat: ptr wlr_seat_1073742964; sx: cdouble;
+  proc wlr_seat_pointer_warp*(wlr_seat: ptr wlr_seat_1073742955; sx: cdouble;
                               sy: cdouble): void {.cdecl,
       importc: "wlr_seat_pointer_warp".}
 else:
@@ -41488,7 +41579,7 @@ else:
     hint("Declaration of " & "wlr_seat_pointer_warp" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_motion):
-  proc wlr_seat_pointer_notify_motion*(wlr_seat: ptr wlr_seat_1073742964;
+  proc wlr_seat_pointer_notify_motion*(wlr_seat: ptr wlr_seat_1073742955;
                                        time_msec: uint32; sx: cdouble;
                                        sy: cdouble): void {.cdecl,
       importc: "wlr_seat_pointer_notify_motion".}
@@ -41497,64 +41588,71 @@ else:
     hint("Declaration of " & "wlr_seat_pointer_notify_motion" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_button):
-  proc wlr_seat_pointer_notify_button*(wlr_seat: ptr wlr_seat_1073742964;
+  proc wlr_seat_pointer_notify_button*(wlr_seat: ptr wlr_seat_1073742955;
                                        time_msec: uint32; button: uint32;
-                                       state: wl_pointer_button_state_1073742793): uint32 {.
+                                       state: wl_pointer_button_state_1073742782): uint32 {.
       cdecl, importc: "wlr_seat_pointer_notify_button".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_notify_button" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_axis):
-  proc wlr_seat_pointer_notify_axis*(wlr_seat: ptr wlr_seat_1073742964;
+  proc wlr_seat_pointer_notify_axis*(wlr_seat: ptr wlr_seat_1073742955;
                                      time_msec: uint32;
-                                     orientation: wl_pointer_axis_1073742795;
+                                     orientation: wl_pointer_axis_1073742784;
                                      value: cdouble; value_discrete: int32;
-                                     source: wl_pointer_axis_source_1073742960;
-      relative_direction: wl_pointer_axis_relative_direction_1073742962): void {.
+                                     source: wl_pointer_axis_source_1073742951;
+      relative_direction: wl_pointer_axis_relative_direction_1073742953): void {.
       cdecl, importc: "wlr_seat_pointer_notify_axis".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_notify_axis" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_notify_frame):
-  proc wlr_seat_pointer_notify_frame*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_pointer_notify_frame*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_pointer_notify_frame".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_notify_frame" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_pointer_end_grab):
-  proc wlr_seat_pointer_end_grab*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_pointer_end_grab*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_pointer_end_grab".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_pointer_end_grab" &
         " already exists, not redeclaring")
+when not declared(wlr_seat_pointer_has_grab):
+  proc wlr_seat_pointer_has_grab*(seat: ptr wlr_seat_1073742955): bool {.cdecl,
+      importc: "wlr_seat_pointer_has_grab".}
+else:
+  static :
+    hint("Declaration of " & "wlr_seat_pointer_has_grab" &
+        " already exists, not redeclaring")
 when not declared(wlr_seat_set_keyboard):
-  proc wlr_seat_set_keyboard*(seat: ptr wlr_seat_1073742964;
-                              keyboard: ptr wlr_keyboard_1073742936): void {.
+  proc wlr_seat_set_keyboard*(seat: ptr wlr_seat_1073742955;
+                              keyboard: ptr wlr_keyboard_1073742927): void {.
       cdecl, importc: "wlr_seat_set_keyboard".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_set_keyboard" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_get_keyboard):
-  proc wlr_seat_get_keyboard*(seat: ptr wlr_seat_1073742964): ptr wlr_keyboard_1073742936 {.
+  proc wlr_seat_get_keyboard*(seat: ptr wlr_seat_1073742955): ptr wlr_keyboard_1073742927 {.
       cdecl, importc: "wlr_seat_get_keyboard".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_get_keyboard" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_clear_focus):
-  proc wlr_seat_keyboard_clear_focus*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_keyboard_clear_focus*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_keyboard_clear_focus".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_clear_focus" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_notify_key):
-  proc wlr_seat_keyboard_notify_key*(seat: ptr wlr_seat_1073742964;
+  proc wlr_seat_keyboard_notify_key*(seat: ptr wlr_seat_1073742955;
                                      time_msec: uint32; key: uint32;
                                      state: uint32): void {.cdecl,
       importc: "wlr_seat_keyboard_notify_key".}
@@ -41563,63 +41661,63 @@ else:
     hint("Declaration of " & "wlr_seat_keyboard_notify_key" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_notify_modifiers):
-  proc wlr_seat_keyboard_notify_modifiers*(seat: ptr wlr_seat_1073742964;
-      modifiers: ptr wlr_keyboard_modifiers_1073742944): void {.cdecl,
+  proc wlr_seat_keyboard_notify_modifiers*(seat: ptr wlr_seat_1073742955;
+      modifiers: ptr wlr_keyboard_modifiers_1073742935): void {.cdecl,
       importc: "wlr_seat_keyboard_notify_modifiers".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_notify_modifiers" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_notify_enter):
-  proc wlr_seat_keyboard_notify_enter*(seat: ptr wlr_seat_1073742964;
-                                       surface: ptr wlr_surface_1073742886;
+  proc wlr_seat_keyboard_notify_enter*(seat: ptr wlr_seat_1073742955;
+                                       surface: ptr wlr_surface_1073742877;
                                        keycodes: ptr UncheckedArray[uint32];
                                        num_keycodes: csize_t;
-                                       modifiers: ptr wlr_keyboard_modifiers_1073742944): void {.
+                                       modifiers: ptr wlr_keyboard_modifiers_1073742935): void {.
       cdecl, importc: "wlr_seat_keyboard_notify_enter".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_notify_enter" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_notify_clear_focus):
-  proc wlr_seat_keyboard_notify_clear_focus*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_keyboard_notify_clear_focus*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_keyboard_notify_clear_focus".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_notify_clear_focus" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_keyboard_end_grab):
-  proc wlr_seat_keyboard_end_grab*(wlr_seat: ptr wlr_seat_1073742964): void {.
+  proc wlr_seat_keyboard_end_grab*(wlr_seat: ptr wlr_seat_1073742955): void {.
       cdecl, importc: "wlr_seat_keyboard_end_grab".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_keyboard_end_grab" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_validate_pointer_grab_serial):
-  proc wlr_seat_validate_pointer_grab_serial*(seat: ptr wlr_seat_1073742964;
-      origin: ptr wlr_surface_1073742886; serial: uint32): bool {.cdecl,
+  proc wlr_seat_validate_pointer_grab_serial*(seat: ptr wlr_seat_1073742955;
+      origin: ptr wlr_surface_1073742877; serial: uint32): bool {.cdecl,
       importc: "wlr_seat_validate_pointer_grab_serial".}
 else:
   static :
     hint("Declaration of " & "wlr_seat_validate_pointer_grab_serial" &
         " already exists, not redeclaring")
 when not declared(wlr_data_control_manager_v1_create):
-  proc wlr_data_control_manager_v1_create*(display: ptr wl_display): ptr wlr_data_control_manager_v1_1073742986 {.
+  proc wlr_data_control_manager_v1_create*(display: ptr wl_display): ptr wlr_data_control_manager_v1_1073742977 {.
       cdecl, importc: "wlr_data_control_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_data_control_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_data_device_manager_create):
-  proc wlr_data_device_manager_create*(display: ptr wl_display): ptr wlr_data_device_manager_1073742998 {.
+  proc wlr_data_device_manager_create*(display: ptr wl_display): ptr wlr_data_device_manager_1073742989 {.
       cdecl, importc: "wlr_data_device_manager_create".}
 else:
   static :
     hint("Declaration of " & "wlr_data_device_manager_create" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_set_selection):
-  proc wlr_seat_set_selection*(seat: ptr wlr_seat_1073742964;
-                               source: ptr wlr_data_source_1073742966;
+  proc wlr_seat_set_selection*(seat: ptr wlr_seat_1073742955;
+                               source: ptr wlr_data_source_1073742957;
                                serial: uint32): void {.cdecl,
       importc: "wlr_seat_set_selection".}
 else:
@@ -41627,8 +41725,8 @@ else:
     hint("Declaration of " & "wlr_seat_set_selection" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_start_pointer_drag):
-  proc wlr_seat_start_pointer_drag*(seat: ptr wlr_seat_1073742964;
-                                    drag: ptr wlr_drag_1073742970;
+  proc wlr_seat_start_pointer_drag*(seat: ptr wlr_seat_1073742955;
+                                    drag: ptr wlr_drag_1073742961;
                                     serial: uint32): void {.cdecl,
       importc: "wlr_seat_start_pointer_drag".}
 else:
@@ -41636,21 +41734,21 @@ else:
     hint("Declaration of " & "wlr_seat_start_pointer_drag" &
         " already exists, not redeclaring")
 when not declared(wlr_data_source_destroy):
-  proc wlr_data_source_destroy*(source: ptr wlr_data_source_1073742966): void {.
+  proc wlr_data_source_destroy*(source: ptr wlr_data_source_1073742957): void {.
       cdecl, importc: "wlr_data_source_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_data_source_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_drm_create):
-  proc wlr_drm_create*(display: ptr wl_display; renderer: ptr wlr_renderer_1073742832): ptr wlr_drm_1073743000 {.
+  proc wlr_drm_create*(display: ptr wl_display; renderer: ptr wlr_renderer_1073742821): ptr wlr_drm_1073742991 {.
       cdecl, importc: "wlr_drm_create".}
 else:
   static :
     hint("Declaration of " & "wlr_drm_create" &
         " already exists, not redeclaring")
 when not declared(wlr_export_dmabuf_manager_v1_create):
-  proc wlr_export_dmabuf_manager_v1_create*(display: ptr wl_display): ptr wlr_export_dmabuf_manager_v1_1073743002 {.
+  proc wlr_export_dmabuf_manager_v1_create*(display: ptr wl_display): ptr wlr_export_dmabuf_manager_v1_1073742993 {.
       cdecl, importc: "wlr_export_dmabuf_manager_v1_create".}
 else:
   static :
@@ -41658,7 +41756,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_data_control_manager_v1_create):
   proc wlr_ext_data_control_manager_v1_create*(display: ptr wl_display;
-      version: uint32): ptr wlr_ext_data_control_manager_v1_1073743004 {.cdecl,
+      version: uint32): ptr wlr_ext_data_control_manager_v1_1073742995 {.cdecl,
       importc: "wlr_ext_data_control_manager_v1_create".}
 else:
   static :
@@ -41666,7 +41764,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_output_image_capture_source_manager_v1_create):
   proc wlr_ext_output_image_capture_source_manager_v1_create*(
-      display: ptr wl_display; version: uint32): ptr wlr_ext_output_image_capture_source_manager_v1_1073743016 {.
+      display: ptr wl_display; version: uint32): ptr wlr_ext_output_image_capture_source_manager_v1_1073743007 {.
       cdecl, importc: "wlr_ext_output_image_capture_source_manager_v1_create".}
 else:
   static :
@@ -41675,7 +41773,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_create):
   proc wlr_ext_foreign_toplevel_image_capture_source_manager_v1_create*(
-      display: ptr wl_display; version: uint32): ptr wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743010 {.
+      display: ptr wl_display; version: uint32): ptr wlr_ext_foreign_toplevel_image_capture_source_manager_v1_1073743001 {.
       cdecl, importc: "wlr_ext_foreign_toplevel_image_capture_source_manager_v1_create".}
 else:
   static :
@@ -41684,8 +41782,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_accept):
   proc wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_accept*(
-      request: ptr wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743012;
-      source: ptr wlr_ext_image_capture_source_v1_1073743006): bool {.cdecl, importc: "wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_accept".}
+      request: ptr wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_1073743003;
+      source: ptr wlr_ext_image_capture_source_v1_1073742997): bool {.cdecl, importc: "wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_accept".}
 else:
   static :
     hint("Declaration of " &
@@ -41693,8 +41791,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_image_capture_source_v1_create_with_scene_node):
   proc wlr_ext_image_capture_source_v1_create_with_scene_node*(
-      node: ptr wlr_scene_node_1073743018; event_loop: ptr wl_event_loop;
-      allocator: ptr wlr_allocator_1073742870; renderer: ptr wlr_renderer_1073742832): ptr wlr_ext_image_capture_source_v1_1073743006 {.
+      node: ptr wlr_scene_node_1073743009; event_loop: ptr wl_event_loop;
+      allocator: ptr wlr_allocator_1073742859; renderer: ptr wlr_renderer_1073742821): ptr wlr_ext_image_capture_source_v1_1073742997 {.
       cdecl, importc: "wlr_ext_image_capture_source_v1_create_with_scene_node".}
 else:
   static :
@@ -41703,7 +41801,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_image_copy_capture_manager_v1_create):
   proc wlr_ext_image_copy_capture_manager_v1_create*(display: ptr wl_display;
-      version: uint32): ptr wlr_ext_image_copy_capture_manager_v1_1073743020 {.
+      version: uint32): ptr wlr_ext_image_copy_capture_manager_v1_1073743011 {.
       cdecl, importc: "wlr_ext_image_copy_capture_manager_v1_create".}
 else:
   static :
@@ -41711,7 +41809,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_list_v1_create):
   proc wlr_ext_foreign_toplevel_list_v1_create*(display: ptr wl_display;
-      version: uint32): ptr wlr_ext_foreign_toplevel_list_v1_1073743022 {.cdecl,
+      version: uint32): ptr wlr_ext_foreign_toplevel_list_v1_1073743013 {.cdecl,
       importc: "wlr_ext_foreign_toplevel_list_v1_create".}
 else:
   static :
@@ -41719,8 +41817,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_handle_v1_create):
   proc wlr_ext_foreign_toplevel_handle_v1_create*(
-      list: ptr wlr_ext_foreign_toplevel_list_v1_1073743022;
-      state: ptr wlr_ext_foreign_toplevel_handle_v1_state_1073743024): ptr wlr_ext_foreign_toplevel_handle_v1_1073743014 {.
+      list: ptr wlr_ext_foreign_toplevel_list_v1_1073743013;
+      state: ptr wlr_ext_foreign_toplevel_handle_v1_state_1073743015): ptr wlr_ext_foreign_toplevel_handle_v1_1073743005 {.
       cdecl, importc: "wlr_ext_foreign_toplevel_handle_v1_create".}
 else:
   static :
@@ -41728,7 +41826,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_handle_v1_destroy):
   proc wlr_ext_foreign_toplevel_handle_v1_destroy*(
-      toplevel: ptr wlr_ext_foreign_toplevel_handle_v1_1073743014): void {.
+      toplevel: ptr wlr_ext_foreign_toplevel_handle_v1_1073743005): void {.
       cdecl, importc: "wlr_ext_foreign_toplevel_handle_v1_destroy".}
 else:
   static :
@@ -41736,15 +41834,15 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_ext_foreign_toplevel_handle_v1_update_state):
   proc wlr_ext_foreign_toplevel_handle_v1_update_state*(
-      toplevel: ptr wlr_ext_foreign_toplevel_handle_v1_1073743014;
-      state: ptr wlr_ext_foreign_toplevel_handle_v1_state_1073743024): void {.
+      toplevel: ptr wlr_ext_foreign_toplevel_handle_v1_1073743005;
+      state: ptr wlr_ext_foreign_toplevel_handle_v1_state_1073743015): void {.
       cdecl, importc: "wlr_ext_foreign_toplevel_handle_v1_update_state".}
 else:
   static :
     hint("Declaration of " & "wlr_ext_foreign_toplevel_handle_v1_update_state" &
         " already exists, not redeclaring")
 when not declared(wlr_fractional_scale_v1_notify_scale):
-  proc wlr_fractional_scale_v1_notify_scale*(surface: ptr wlr_surface_1073742886;
+  proc wlr_fractional_scale_v1_notify_scale*(surface: ptr wlr_surface_1073742877;
       scale: cdouble): void {.cdecl,
                               importc: "wlr_fractional_scale_v1_notify_scale".}
 else:
@@ -41753,35 +41851,35 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_fractional_scale_manager_v1_create):
   proc wlr_fractional_scale_manager_v1_create*(display: ptr wl_display;
-      version: uint32): ptr wlr_fractional_scale_manager_v1_1073743026 {.cdecl,
+      version: uint32): ptr wlr_fractional_scale_manager_v1_1073743017 {.cdecl,
       importc: "wlr_fractional_scale_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_fractional_scale_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_gamma_control_manager_v1_create):
-  proc wlr_gamma_control_manager_v1_create*(display: ptr wl_display): ptr wlr_gamma_control_manager_v1_1073743028 {.
+  proc wlr_gamma_control_manager_v1_create*(display: ptr wl_display): ptr wlr_gamma_control_manager_v1_1073743019 {.
       cdecl, importc: "wlr_gamma_control_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_gamma_control_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_inhibit_v1_create):
-  proc wlr_idle_inhibit_v1_create*(display: ptr wl_display): ptr wlr_idle_inhibit_manager_v1_1073743030 {.
+  proc wlr_idle_inhibit_v1_create*(display: ptr wl_display): ptr wlr_idle_inhibit_manager_v1_1073743021 {.
       cdecl, importc: "wlr_idle_inhibit_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_idle_inhibit_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_notifier_v1_create):
-  proc wlr_idle_notifier_v1_create*(display: ptr wl_display): ptr wlr_idle_notifier_v1_1073743034 {.
+  proc wlr_idle_notifier_v1_create*(display: ptr wl_display): ptr wlr_idle_notifier_v1_1073743025 {.
       cdecl, importc: "wlr_idle_notifier_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_idle_notifier_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_notifier_v1_set_inhibited):
-  proc wlr_idle_notifier_v1_set_inhibited*(notifier: ptr wlr_idle_notifier_v1_1073743034;
+  proc wlr_idle_notifier_v1_set_inhibited*(notifier: ptr wlr_idle_notifier_v1_1073743025;
       inhibited: bool): void {.cdecl,
                                importc: "wlr_idle_notifier_v1_set_inhibited".}
 else:
@@ -41789,22 +41887,22 @@ else:
     hint("Declaration of " & "wlr_idle_notifier_v1_set_inhibited" &
         " already exists, not redeclaring")
 when not declared(wlr_idle_notifier_v1_notify_activity):
-  proc wlr_idle_notifier_v1_notify_activity*(notifier: ptr wlr_idle_notifier_v1_1073743034;
-      seat: ptr wlr_seat_1073742964): void {.cdecl,
+  proc wlr_idle_notifier_v1_notify_activity*(notifier: ptr wlr_idle_notifier_v1_1073743025;
+      seat: ptr wlr_seat_1073742955): void {.cdecl,
       importc: "wlr_idle_notifier_v1_notify_activity".}
 else:
   static :
     hint("Declaration of " & "wlr_idle_notifier_v1_notify_activity" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_manager_v2_create):
-  proc wlr_input_method_manager_v2_create*(display: ptr wl_display): ptr wlr_input_method_manager_v2_1073743044 {.
+  proc wlr_input_method_manager_v2_create*(display: ptr wl_display): ptr wlr_input_method_manager_v2_1073743035 {.
       cdecl, importc: "wlr_input_method_manager_v2_create".}
 else:
   static :
     hint("Declaration of " & "wlr_input_method_manager_v2_create" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_activate):
-  proc wlr_input_method_v2_send_activate*(input_method: ptr wlr_input_method_v2_1073743036): void {.
+  proc wlr_input_method_v2_send_activate*(input_method: ptr wlr_input_method_v2_1073743027): void {.
       cdecl, importc: "wlr_input_method_v2_send_activate".}
 else:
   static :
@@ -41812,7 +41910,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_deactivate):
   proc wlr_input_method_v2_send_deactivate*(
-      input_method: ptr wlr_input_method_v2_1073743036): void {.cdecl,
+      input_method: ptr wlr_input_method_v2_1073743027): void {.cdecl,
       importc: "wlr_input_method_v2_send_deactivate".}
 else:
   static :
@@ -41820,7 +41918,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_surrounding_text):
   proc wlr_input_method_v2_send_surrounding_text*(
-      input_method: ptr wlr_input_method_v2_1073743036; text: cstring;
+      input_method: ptr wlr_input_method_v2_1073743027; text: cstring;
       cursor: uint32; anchor: uint32): void {.cdecl,
       importc: "wlr_input_method_v2_send_surrounding_text".}
 else:
@@ -41829,7 +41927,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_content_type):
   proc wlr_input_method_v2_send_content_type*(
-      input_method: ptr wlr_input_method_v2_1073743036; hint: uint32;
+      input_method: ptr wlr_input_method_v2_1073743027; hint: uint32;
       purpose: uint32): void {.cdecl,
                                importc: "wlr_input_method_v2_send_content_type".}
 else:
@@ -41838,14 +41936,14 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_text_change_cause):
   proc wlr_input_method_v2_send_text_change_cause*(
-      input_method: ptr wlr_input_method_v2_1073743036; cause: uint32): void {.
+      input_method: ptr wlr_input_method_v2_1073743027; cause: uint32): void {.
       cdecl, importc: "wlr_input_method_v2_send_text_change_cause".}
 else:
   static :
     hint("Declaration of " & "wlr_input_method_v2_send_text_change_cause" &
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_done):
-  proc wlr_input_method_v2_send_done*(input_method: ptr wlr_input_method_v2_1073743036): void {.
+  proc wlr_input_method_v2_send_done*(input_method: ptr wlr_input_method_v2_1073743027): void {.
       cdecl, importc: "wlr_input_method_v2_send_done".}
 else:
   static :
@@ -41853,7 +41951,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_v2_send_unavailable):
   proc wlr_input_method_v2_send_unavailable*(
-      input_method: ptr wlr_input_method_v2_1073743036): void {.cdecl,
+      input_method: ptr wlr_input_method_v2_1073743027): void {.cdecl,
       importc: "wlr_input_method_v2_send_unavailable".}
 else:
   static :
@@ -41861,8 +41959,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_popup_surface_v2_send_text_input_rectangle):
   proc wlr_input_popup_surface_v2_send_text_input_rectangle*(
-      popup_surface: ptr wlr_input_popup_surface_v2_1073743042;
-      sbox: ptr wlr_box_1073742830): void {.cdecl,
+      popup_surface: ptr wlr_input_popup_surface_v2_1073743033;
+      sbox: ptr wlr_box_1073742819): void {.cdecl,
       importc: "wlr_input_popup_surface_v2_send_text_input_rectangle".}
 else:
   static :
@@ -41871,7 +41969,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_keyboard_grab_v2_send_key):
   proc wlr_input_method_keyboard_grab_v2_send_key*(
-      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743040;
+      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743031;
       time: uint32; key: uint32; state: uint32): void {.cdecl,
       importc: "wlr_input_method_keyboard_grab_v2_send_key".}
 else:
@@ -41880,8 +41978,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_keyboard_grab_v2_send_modifiers):
   proc wlr_input_method_keyboard_grab_v2_send_modifiers*(
-      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743040;
-      modifiers: ptr wlr_keyboard_modifiers_1073742944): void {.cdecl,
+      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743031;
+      modifiers: ptr wlr_keyboard_modifiers_1073742935): void {.cdecl,
       importc: "wlr_input_method_keyboard_grab_v2_send_modifiers".}
 else:
   static :
@@ -41889,51 +41987,51 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_input_method_keyboard_grab_v2_set_keyboard):
   proc wlr_input_method_keyboard_grab_v2_set_keyboard*(
-      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743040;
-      keyboard: ptr wlr_keyboard_1073742936): void {.cdecl,
+      keyboard_grab: ptr wlr_input_method_keyboard_grab_v2_1073743031;
+      keyboard: ptr wlr_keyboard_1073742927): void {.cdecl,
       importc: "wlr_input_method_keyboard_grab_v2_set_keyboard".}
 else:
   static :
     hint("Declaration of " & "wlr_input_method_keyboard_grab_v2_set_keyboard" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_group_create):
-  proc wlr_keyboard_group_create*(): ptr wlr_keyboard_group_1073742938 {.cdecl,
+  proc wlr_keyboard_group_create*(): ptr wlr_keyboard_group_1073742929 {.cdecl,
       importc: "wlr_keyboard_group_create".}
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_group_create" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_group_add_keyboard):
-  proc wlr_keyboard_group_add_keyboard*(group: ptr wlr_keyboard_group_1073742938;
-                                        keyboard: ptr wlr_keyboard_1073742936): bool {.
+  proc wlr_keyboard_group_add_keyboard*(group: ptr wlr_keyboard_group_1073742929;
+                                        keyboard: ptr wlr_keyboard_1073742927): bool {.
       cdecl, importc: "wlr_keyboard_group_add_keyboard".}
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_group_add_keyboard" &
         " already exists, not redeclaring")
 when not declared(wlr_keyboard_group_destroy):
-  proc wlr_keyboard_group_destroy*(group: ptr wlr_keyboard_group_1073742938): void {.
+  proc wlr_keyboard_group_destroy*(group: ptr wlr_keyboard_group_1073742929): void {.
       cdecl, importc: "wlr_keyboard_group_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_keyboard_group_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_layer_shell_v1_create):
-  proc wlr_layer_shell_v1_create*(display: ptr wl_display; version: uint32): ptr wlr_layer_shell_v1_1073743052 {.
+  proc wlr_layer_shell_v1_create*(display: ptr wl_display; version: uint32): ptr wlr_layer_shell_v1_1073743043 {.
       cdecl, importc: "wlr_layer_shell_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_layer_shell_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_layer_surface_v1_destroy):
-  proc wlr_layer_surface_v1_destroy*(surface: ptr wlr_layer_surface_v1_1073743056): void {.
+  proc wlr_layer_surface_v1_destroy*(surface: ptr wlr_layer_surface_v1_1073743047): void {.
       cdecl, importc: "wlr_layer_surface_v1_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_layer_surface_v1_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_layer_surface_v1_try_from_wlr_surface):
-  proc wlr_layer_surface_v1_try_from_wlr_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_layer_surface_v1_1073743056 {.
+  proc wlr_layer_surface_v1_try_from_wlr_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_layer_surface_v1_1073743047 {.
       cdecl, importc: "wlr_layer_surface_v1_try_from_wlr_surface".}
 else:
   static :
@@ -41941,7 +42039,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_linux_dmabuf_v1_create_with_renderer):
   proc wlr_linux_dmabuf_v1_create_with_renderer*(display: ptr wl_display;
-      version: uint32; renderer: ptr wlr_renderer_1073742832): ptr wlr_linux_dmabuf_v1_1073743060 {.
+      version: uint32; renderer: ptr wlr_renderer_1073742821): ptr wlr_linux_dmabuf_v1_1073743051 {.
       cdecl, importc: "wlr_linux_dmabuf_v1_create_with_renderer".}
 else:
   static :
@@ -41949,14 +42047,14 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_linux_drm_syncobj_manager_v1_create):
   proc wlr_linux_drm_syncobj_manager_v1_create*(display: ptr wl_display;
-      version: uint32; drm_fd: cint): ptr wlr_linux_drm_syncobj_manager_v1_1073743062 {.
+      version: uint32; drm_fd: cint): ptr wlr_linux_drm_syncobj_manager_v1_1073743053 {.
       cdecl, importc: "wlr_linux_drm_syncobj_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_linux_drm_syncobj_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_output_manager_v1_create):
-  proc wlr_output_manager_v1_create*(display: ptr wl_display): ptr wlr_output_manager_v1_1073743064 {.
+  proc wlr_output_manager_v1_create*(display: ptr wl_display): ptr wlr_output_manager_v1_1073743055 {.
       cdecl, importc: "wlr_output_manager_v1_create".}
 else:
   static :
@@ -41964,15 +42062,15 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_manager_v1_set_configuration):
   proc wlr_output_manager_v1_set_configuration*(
-      manager: ptr wlr_output_manager_v1_1073743064;
-      config: ptr wlr_output_configuration_v1_1073743066): void {.cdecl,
+      manager: ptr wlr_output_manager_v1_1073743055;
+      config: ptr wlr_output_configuration_v1_1073743057): void {.cdecl,
       importc: "wlr_output_manager_v1_set_configuration".}
 else:
   static :
     hint("Declaration of " & "wlr_output_manager_v1_set_configuration" &
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1_create):
-  proc wlr_output_configuration_v1_create*(): ptr wlr_output_configuration_v1_1073743066 {.
+  proc wlr_output_configuration_v1_create*(): ptr wlr_output_configuration_v1_1073743057 {.
       cdecl, importc: "wlr_output_configuration_v1_create".}
 else:
   static :
@@ -41980,7 +42078,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1_destroy):
   proc wlr_output_configuration_v1_destroy*(
-      config: ptr wlr_output_configuration_v1_1073743066): void {.cdecl,
+      config: ptr wlr_output_configuration_v1_1073743057): void {.cdecl,
       importc: "wlr_output_configuration_v1_destroy".}
 else:
   static :
@@ -41988,7 +42086,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1_send_succeeded):
   proc wlr_output_configuration_v1_send_succeeded*(
-      config: ptr wlr_output_configuration_v1_1073743066): void {.cdecl,
+      config: ptr wlr_output_configuration_v1_1073743057): void {.cdecl,
       importc: "wlr_output_configuration_v1_send_succeeded".}
 else:
   static :
@@ -41996,7 +42094,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1_send_failed):
   proc wlr_output_configuration_v1_send_failed*(
-      config: ptr wlr_output_configuration_v1_1073743066): void {.cdecl,
+      config: ptr wlr_output_configuration_v1_1073743057): void {.cdecl,
       importc: "wlr_output_configuration_v1_send_failed".}
 else:
   static :
@@ -42004,7 +42102,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_head_v1_create):
   proc wlr_output_configuration_head_v1_create*(
-      config: ptr wlr_output_configuration_v1_1073743066; output: ptr wlr_output_1073742860): ptr wlr_output_configuration_head_v1_1073743068 {.
+      config: ptr wlr_output_configuration_v1_1073743057; output: ptr wlr_output_1073742849): ptr wlr_output_configuration_head_v1_1073743059 {.
       cdecl, importc: "wlr_output_configuration_head_v1_create".}
 else:
   static :
@@ -42012,15 +42110,15 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_configuration_v1_build_state):
   proc wlr_output_configuration_v1_build_state*(
-      config: ptr wlr_output_configuration_v1_1073743066;
-      states_len: ptr csize_t): ptr wlr_backend_output_state_1073742876 {.cdecl,
+      config: ptr wlr_output_configuration_v1_1073743057;
+      states_len: ptr csize_t): ptr wlr_backend_output_state_1073742865 {.cdecl,
       importc: "wlr_output_configuration_v1_build_state".}
 else:
   static :
     hint("Declaration of " & "wlr_output_configuration_v1_build_state" &
         " already exists, not redeclaring")
 when not declared(wlr_output_power_manager_v1_create):
-  proc wlr_output_power_manager_v1_create*(display: ptr wl_display): ptr wlr_output_power_manager_v1_1073743074 {.
+  proc wlr_output_power_manager_v1_create*(display: ptr wl_display): ptr wlr_output_power_manager_v1_1073743065 {.
       cdecl, importc: "wlr_output_power_manager_v1_create".}
 else:
   static :
@@ -42028,8 +42126,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager_init):
   proc wlr_output_swapchain_manager_init*(
-      manager: ptr wlr_output_swapchain_manager_1073743078;
-      backend: ptr wlr_backend_1073742834): void {.cdecl,
+      manager: ptr wlr_output_swapchain_manager_1073743069;
+      backend: ptr wlr_backend_1073742823): void {.cdecl,
       importc: "wlr_output_swapchain_manager_init".}
 else:
   static :
@@ -42037,8 +42135,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager_prepare):
   proc wlr_output_swapchain_manager_prepare*(
-      manager: ptr wlr_output_swapchain_manager_1073743078;
-      states: ptr wlr_backend_output_state_1073742876; states_len: csize_t): bool {.
+      manager: ptr wlr_output_swapchain_manager_1073743069;
+      states: ptr wlr_backend_output_state_1073742865; states_len: csize_t): bool {.
       cdecl, importc: "wlr_output_swapchain_manager_prepare".}
 else:
   static :
@@ -42046,8 +42144,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager_get_swapchain):
   proc wlr_output_swapchain_manager_get_swapchain*(
-      manager: ptr wlr_output_swapchain_manager_1073743078;
-      output: ptr wlr_output_1073742860): ptr wlr_swapchain {.cdecl,
+      manager: ptr wlr_output_swapchain_manager_1073743069;
+      output: ptr wlr_output_1073742849): ptr wlr_swapchain {.cdecl,
       importc: "wlr_output_swapchain_manager_get_swapchain".}
 else:
   static :
@@ -42055,7 +42153,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager_apply):
   proc wlr_output_swapchain_manager_apply*(
-      manager: ptr wlr_output_swapchain_manager_1073743078): void {.cdecl,
+      manager: ptr wlr_output_swapchain_manager_1073743069): void {.cdecl,
       importc: "wlr_output_swapchain_manager_apply".}
 else:
   static :
@@ -42063,14 +42161,14 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_output_swapchain_manager_finish):
   proc wlr_output_swapchain_manager_finish*(
-      manager: ptr wlr_output_swapchain_manager_1073743078): void {.cdecl,
+      manager: ptr wlr_output_swapchain_manager_1073743069): void {.cdecl,
       importc: "wlr_output_swapchain_manager_finish".}
 else:
   static :
     hint("Declaration of " & "wlr_output_swapchain_manager_finish" &
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraints_v1_create):
-  proc wlr_pointer_constraints_v1_create*(display: ptr wl_display): ptr wlr_pointer_constraints_v1_1073743084 {.
+  proc wlr_pointer_constraints_v1_create*(display: ptr wl_display): ptr wlr_pointer_constraints_v1_1073743075 {.
       cdecl, importc: "wlr_pointer_constraints_v1_create".}
 else:
   static :
@@ -42078,8 +42176,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraints_v1_constraint_for_surface):
   proc wlr_pointer_constraints_v1_constraint_for_surface*(
-      pointer_constraints: ptr wlr_pointer_constraints_v1_1073743084;
-      surface: ptr wlr_surface_1073742886; seat: ptr wlr_seat_1073742964): ptr wlr_pointer_constraint_v1_1073743082 {.
+      pointer_constraints: ptr wlr_pointer_constraints_v1_1073743075;
+      surface: ptr wlr_surface_1073742877; seat: ptr wlr_seat_1073742955): ptr wlr_pointer_constraint_v1_1073743073 {.
       cdecl, importc: "wlr_pointer_constraints_v1_constraint_for_surface".}
 else:
   static :
@@ -42087,7 +42185,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraint_v1_send_activated):
   proc wlr_pointer_constraint_v1_send_activated*(
-      constraint: ptr wlr_pointer_constraint_v1_1073743082): void {.cdecl,
+      constraint: ptr wlr_pointer_constraint_v1_1073743073): void {.cdecl,
       importc: "wlr_pointer_constraint_v1_send_activated".}
 else:
   static :
@@ -42095,7 +42193,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_pointer_constraint_v1_send_deactivated):
   proc wlr_pointer_constraint_v1_send_deactivated*(
-      constraint: ptr wlr_pointer_constraint_v1_1073743082): void {.cdecl,
+      constraint: ptr wlr_pointer_constraint_v1_1073743073): void {.cdecl,
       importc: "wlr_pointer_constraint_v1_send_deactivated".}
 else:
   static :
@@ -42103,15 +42201,15 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_presentation_create):
   proc wlr_presentation_create*(display: ptr wl_display;
-                                backend: ptr wlr_backend_1073742834;
-                                version: uint32): ptr wlr_presentation_1073743090 {.
+                                backend: ptr wlr_backend_1073742823;
+                                version: uint32): ptr wlr_presentation_1073743081 {.
       cdecl, importc: "wlr_presentation_create".}
 else:
   static :
     hint("Declaration of " & "wlr_presentation_create" &
         " already exists, not redeclaring")
 when not declared(wlr_seat_set_primary_selection):
-  proc wlr_seat_set_primary_selection*(seat: ptr wlr_seat_1073742964; source: ptr wlr_primary_selection_source_1073742968;
+  proc wlr_seat_set_primary_selection*(seat: ptr wlr_seat_1073742955; source: ptr wlr_primary_selection_source_1073742959;
                                        serial: uint32): void {.cdecl,
       importc: "wlr_seat_set_primary_selection".}
 else:
@@ -42119,14 +42217,14 @@ else:
     hint("Declaration of " & "wlr_seat_set_primary_selection" &
         " already exists, not redeclaring")
 when not declared(wlr_primary_selection_v1_device_manager_create):
-  proc wlr_primary_selection_v1_device_manager_create*(display: ptr wl_display): ptr wlr_primary_selection_v1_device_manager_1073743092 {.
+  proc wlr_primary_selection_v1_device_manager_create*(display: ptr wl_display): ptr wlr_primary_selection_v1_device_manager_1073743083 {.
       cdecl, importc: "wlr_primary_selection_v1_device_manager_create".}
 else:
   static :
     hint("Declaration of " & "wlr_primary_selection_v1_device_manager_create" &
         " already exists, not redeclaring")
 when not declared(wlr_relative_pointer_manager_v1_create):
-  proc wlr_relative_pointer_manager_v1_create*(display: ptr wl_display): ptr wlr_relative_pointer_manager_v1_1073743094 {.
+  proc wlr_relative_pointer_manager_v1_create*(display: ptr wl_display): ptr wlr_relative_pointer_manager_v1_1073743085 {.
       cdecl, importc: "wlr_relative_pointer_manager_v1_create".}
 else:
   static :
@@ -42134,8 +42232,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_relative_pointer_manager_v1_send_relative_motion):
   proc wlr_relative_pointer_manager_v1_send_relative_motion*(
-      manager: ptr wlr_relative_pointer_manager_v1_1073743094;
-      seat: ptr wlr_seat_1073742964; time_usec: uint64; dx: cdouble;
+      manager: ptr wlr_relative_pointer_manager_v1_1073743085;
+      seat: ptr wlr_seat_1073742955; time_usec: uint64; dx: cdouble;
       dy: cdouble; dx_unaccel: cdouble; dy_unaccel: cdouble): void {.cdecl,
       importc: "wlr_relative_pointer_manager_v1_send_relative_motion".}
 else:
@@ -42144,14 +42242,14 @@ else:
         "wlr_relative_pointer_manager_v1_send_relative_motion" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_destroy):
-  proc wlr_scene_node_destroy*(node: ptr wlr_scene_node_1073743018): void {.
+  proc wlr_scene_node_destroy*(node: ptr wlr_scene_node_1073743009): void {.
       cdecl, importc: "wlr_scene_node_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_set_enabled):
-  proc wlr_scene_node_set_enabled*(node: ptr wlr_scene_node_1073743018;
+  proc wlr_scene_node_set_enabled*(node: ptr wlr_scene_node_1073743009;
                                    enabled: bool): void {.cdecl,
       importc: "wlr_scene_node_set_enabled".}
 else:
@@ -42159,7 +42257,7 @@ else:
     hint("Declaration of " & "wlr_scene_node_set_enabled" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_set_position):
-  proc wlr_scene_node_set_position*(node: ptr wlr_scene_node_1073743018;
+  proc wlr_scene_node_set_position*(node: ptr wlr_scene_node_1073743009;
                                     x: cint; y: cint): void {.cdecl,
       importc: "wlr_scene_node_set_position".}
 else:
@@ -42167,38 +42265,38 @@ else:
     hint("Declaration of " & "wlr_scene_node_set_position" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_place_above):
-  proc wlr_scene_node_place_above*(node: ptr wlr_scene_node_1073743018;
-                                   sibling: ptr wlr_scene_node_1073743018): void {.
+  proc wlr_scene_node_place_above*(node: ptr wlr_scene_node_1073743009;
+                                   sibling: ptr wlr_scene_node_1073743009): void {.
       cdecl, importc: "wlr_scene_node_place_above".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_place_above" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_place_below):
-  proc wlr_scene_node_place_below*(node: ptr wlr_scene_node_1073743018;
-                                   sibling: ptr wlr_scene_node_1073743018): void {.
+  proc wlr_scene_node_place_below*(node: ptr wlr_scene_node_1073743009;
+                                   sibling: ptr wlr_scene_node_1073743009): void {.
       cdecl, importc: "wlr_scene_node_place_below".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_place_below" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_raise_to_top):
-  proc wlr_scene_node_raise_to_top*(node: ptr wlr_scene_node_1073743018): void {.
+  proc wlr_scene_node_raise_to_top*(node: ptr wlr_scene_node_1073743009): void {.
       cdecl, importc: "wlr_scene_node_raise_to_top".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_raise_to_top" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_reparent):
-  proc wlr_scene_node_reparent*(node: ptr wlr_scene_node_1073743018;
-                                new_parent: ptr wlr_scene_tree_1073743098): void {.
+  proc wlr_scene_node_reparent*(node: ptr wlr_scene_node_1073743009;
+                                new_parent: ptr wlr_scene_tree_1073743089): void {.
       cdecl, importc: "wlr_scene_node_reparent".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_reparent" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_coords):
-  proc wlr_scene_node_coords*(node: ptr wlr_scene_node_1073743018; lx: ptr cint;
+  proc wlr_scene_node_coords*(node: ptr wlr_scene_node_1073743009; lx: ptr cint;
                               ly: ptr cint): bool {.cdecl,
       importc: "wlr_scene_node_coords".}
 else:
@@ -42206,90 +42304,90 @@ else:
     hint("Declaration of " & "wlr_scene_node_coords" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_node_at):
-  proc wlr_scene_node_at*(node: ptr wlr_scene_node_1073743018; lx: cdouble;
-                          ly: cdouble; nx: ptr cdouble; ny: ptr cdouble): ptr wlr_scene_node_1073743018 {.
+  proc wlr_scene_node_at*(node: ptr wlr_scene_node_1073743009; lx: cdouble;
+                          ly: cdouble; nx: ptr cdouble; ny: ptr cdouble): ptr wlr_scene_node_1073743009 {.
       cdecl, importc: "wlr_scene_node_at".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_node_at" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_create):
-  proc wlr_scene_create*(): ptr wlr_scene_1073743100 {.cdecl,
+  proc wlr_scene_create*(): ptr wlr_scene_1073743091 {.cdecl,
       importc: "wlr_scene_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_set_linux_dmabuf_v1):
-  proc wlr_scene_set_linux_dmabuf_v1*(scene: ptr wlr_scene_1073743100;
-                                      linux_dmabuf_v1: ptr wlr_linux_dmabuf_v1_1073743060): void {.
+  proc wlr_scene_set_linux_dmabuf_v1*(scene: ptr wlr_scene_1073743091;
+                                      linux_dmabuf_v1: ptr wlr_linux_dmabuf_v1_1073743051): void {.
       cdecl, importc: "wlr_scene_set_linux_dmabuf_v1".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_set_linux_dmabuf_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_set_gamma_control_manager_v1):
-  proc wlr_scene_set_gamma_control_manager_v1*(scene: ptr wlr_scene_1073743100;
-      gamma_control: ptr wlr_gamma_control_manager_v1_1073743028): void {.cdecl,
+  proc wlr_scene_set_gamma_control_manager_v1*(scene: ptr wlr_scene_1073743091;
+      gamma_control: ptr wlr_gamma_control_manager_v1_1073743019): void {.cdecl,
       importc: "wlr_scene_set_gamma_control_manager_v1".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_set_gamma_control_manager_v1" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_tree_create):
-  proc wlr_scene_tree_create*(parent: ptr wlr_scene_tree_1073743098): ptr wlr_scene_tree_1073743098 {.
+  proc wlr_scene_tree_create*(parent: ptr wlr_scene_tree_1073743089): ptr wlr_scene_tree_1073743089 {.
       cdecl, importc: "wlr_scene_tree_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_tree_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_surface_create):
-  proc wlr_scene_surface_create*(parent: ptr wlr_scene_tree_1073743098;
-                                 surface: ptr wlr_surface_1073742886): ptr wlr_scene_surface_1073743104 {.
+  proc wlr_scene_surface_create*(parent: ptr wlr_scene_tree_1073743089;
+                                 surface: ptr wlr_surface_1073742877): ptr wlr_scene_surface_1073743095 {.
       cdecl, importc: "wlr_scene_surface_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_surface_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_from_node):
-  proc wlr_scene_buffer_from_node*(node: ptr wlr_scene_node_1073743018): ptr wlr_scene_buffer_1073743106 {.
+  proc wlr_scene_buffer_from_node*(node: ptr wlr_scene_node_1073743009): ptr wlr_scene_buffer_1073743097 {.
       cdecl, importc: "wlr_scene_buffer_from_node".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_from_node" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_tree_from_node):
-  proc wlr_scene_tree_from_node*(node: ptr wlr_scene_node_1073743018): ptr wlr_scene_tree_1073743098 {.
+  proc wlr_scene_tree_from_node*(node: ptr wlr_scene_node_1073743009): ptr wlr_scene_tree_1073743089 {.
       cdecl, importc: "wlr_scene_tree_from_node".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_tree_from_node" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_rect_from_node):
-  proc wlr_scene_rect_from_node*(node: ptr wlr_scene_node_1073743018): ptr wlr_scene_rect_1073743110 {.
+  proc wlr_scene_rect_from_node*(node: ptr wlr_scene_node_1073743009): ptr wlr_scene_rect_1073743101 {.
       cdecl, importc: "wlr_scene_rect_from_node".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_rect_from_node" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_surface_try_from_buffer):
-  proc wlr_scene_surface_try_from_buffer*(scene_buffer: ptr wlr_scene_buffer_1073743106): ptr wlr_scene_surface_1073743104 {.
+  proc wlr_scene_surface_try_from_buffer*(scene_buffer: ptr wlr_scene_buffer_1073743097): ptr wlr_scene_surface_1073743095 {.
       cdecl, importc: "wlr_scene_surface_try_from_buffer".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_surface_try_from_buffer" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_rect_create):
-  proc wlr_scene_rect_create*(parent: ptr wlr_scene_tree_1073743098;
+  proc wlr_scene_rect_create*(parent: ptr wlr_scene_tree_1073743089;
                               width: cint; height: cint;
-                              color: array[4'i64, cfloat]): ptr wlr_scene_rect_1073743110 {.
+                              color: array[4'i64, cfloat]): ptr wlr_scene_rect_1073743101 {.
       cdecl, importc: "wlr_scene_rect_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_rect_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_rect_set_size):
-  proc wlr_scene_rect_set_size*(rect: ptr wlr_scene_rect_1073743110;
+  proc wlr_scene_rect_set_size*(rect: ptr wlr_scene_rect_1073743101;
                                 width: cint; height: cint): void {.cdecl,
       importc: "wlr_scene_rect_set_size".}
 else:
@@ -42297,7 +42395,7 @@ else:
     hint("Declaration of " & "wlr_scene_rect_set_size" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_rect_set_color):
-  proc wlr_scene_rect_set_color*(rect: ptr wlr_scene_rect_1073743110;
+  proc wlr_scene_rect_set_color*(rect: ptr wlr_scene_rect_1073743101;
                                  color: array[4'i64, cfloat]): void {.cdecl,
       importc: "wlr_scene_rect_set_color".}
 else:
@@ -42305,39 +42403,39 @@ else:
     hint("Declaration of " & "wlr_scene_rect_set_color" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_create):
-  proc wlr_scene_buffer_create*(parent: ptr wlr_scene_tree_1073743098;
-                                buffer: ptr wlr_buffer_1073742840): ptr wlr_scene_buffer_1073743106 {.
+  proc wlr_scene_buffer_create*(parent: ptr wlr_scene_tree_1073743089;
+                                buffer: ptr wlr_buffer_1073742829): ptr wlr_scene_buffer_1073743097 {.
       cdecl, importc: "wlr_scene_buffer_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_buffer):
-  proc wlr_scene_buffer_set_buffer*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-                                    buffer: ptr wlr_buffer_1073742840): void {.
+  proc wlr_scene_buffer_set_buffer*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+                                    buffer: ptr wlr_buffer_1073742829): void {.
       cdecl, importc: "wlr_scene_buffer_set_buffer".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_buffer" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_opaque_region):
-  proc wlr_scene_buffer_set_opaque_region*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-      region: ptr pixman_region32_t_1073742850): void {.cdecl,
+  proc wlr_scene_buffer_set_opaque_region*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+      region: ptr pixman_region32_t_1073742839): void {.cdecl,
       importc: "wlr_scene_buffer_set_opaque_region".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_opaque_region" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_source_box):
-  proc wlr_scene_buffer_set_source_box*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-                                        box: ptr wlr_fbox_1073742854): void {.
+  proc wlr_scene_buffer_set_source_box*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+                                        box: ptr wlr_fbox_1073742843): void {.
       cdecl, importc: "wlr_scene_buffer_set_source_box".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_source_box" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_dest_size):
-  proc wlr_scene_buffer_set_dest_size*(scene_buffer: ptr wlr_scene_buffer_1073743106;
+  proc wlr_scene_buffer_set_dest_size*(scene_buffer: ptr wlr_scene_buffer_1073743097;
                                        width: cint; height: cint): void {.cdecl,
       importc: "wlr_scene_buffer_set_dest_size".}
 else:
@@ -42345,15 +42443,15 @@ else:
     hint("Declaration of " & "wlr_scene_buffer_set_dest_size" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_transform):
-  proc wlr_scene_buffer_set_transform*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-                                       transform: wl_output_transform_1073742799): void {.
+  proc wlr_scene_buffer_set_transform*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+                                       transform: wl_output_transform_1073742788): void {.
       cdecl, importc: "wlr_scene_buffer_set_transform".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_transform" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_opacity):
-  proc wlr_scene_buffer_set_opacity*(scene_buffer: ptr wlr_scene_buffer_1073743106;
+  proc wlr_scene_buffer_set_opacity*(scene_buffer: ptr wlr_scene_buffer_1073743097;
                                      opacity: cfloat): void {.cdecl,
       importc: "wlr_scene_buffer_set_opacity".}
 else:
@@ -42361,8 +42459,8 @@ else:
     hint("Declaration of " & "wlr_scene_buffer_set_opacity" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_filter_mode):
-  proc wlr_scene_buffer_set_filter_mode*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-      filter_mode: wlr_scale_filter_mode_1073743116): void {.cdecl,
+  proc wlr_scene_buffer_set_filter_mode*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+      filter_mode: wlr_scale_filter_mode_1073743107): void {.cdecl,
       importc: "wlr_scene_buffer_set_filter_mode".}
 else:
   static :
@@ -42370,54 +42468,54 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_transfer_function):
   proc wlr_scene_buffer_set_transfer_function*(
-      scene_buffer: ptr wlr_scene_buffer_1073743106;
-      transfer_function: wlr_color_transfer_function_1073743118): void {.cdecl,
+      scene_buffer: ptr wlr_scene_buffer_1073743097;
+      transfer_function: wlr_color_transfer_function_1073743109): void {.cdecl,
       importc: "wlr_scene_buffer_set_transfer_function".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_transfer_function" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_primaries):
-  proc wlr_scene_buffer_set_primaries*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-                                       primaries: wlr_color_named_primaries_1073743120): void {.
+  proc wlr_scene_buffer_set_primaries*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+                                       primaries: wlr_color_named_primaries_1073743111): void {.
       cdecl, importc: "wlr_scene_buffer_set_primaries".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_primaries" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_color_encoding):
-  proc wlr_scene_buffer_set_color_encoding*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-      encoding: wlr_color_encoding_1073743122): void {.cdecl,
+  proc wlr_scene_buffer_set_color_encoding*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+      encoding: wlr_color_encoding_1073743113): void {.cdecl,
       importc: "wlr_scene_buffer_set_color_encoding".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_color_encoding" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_buffer_set_color_range):
-  proc wlr_scene_buffer_set_color_range*(scene_buffer: ptr wlr_scene_buffer_1073743106;
-      range: wlr_color_range_1073743124): void {.cdecl,
+  proc wlr_scene_buffer_set_color_range*(scene_buffer: ptr wlr_scene_buffer_1073743097;
+      range: wlr_color_range_1073743115): void {.cdecl,
       importc: "wlr_scene_buffer_set_color_range".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_buffer_set_color_range" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_create):
-  proc wlr_scene_output_create*(scene: ptr wlr_scene_1073743100;
-                                output: ptr wlr_output_1073742860): ptr wlr_scene_output_1073743114 {.
+  proc wlr_scene_output_create*(scene: ptr wlr_scene_1073743091;
+                                output: ptr wlr_output_1073742849): ptr wlr_scene_output_1073743105 {.
       cdecl, importc: "wlr_scene_output_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_destroy):
-  proc wlr_scene_output_destroy*(scene_output: ptr wlr_scene_output_1073743114): void {.
+  proc wlr_scene_output_destroy*(scene_output: ptr wlr_scene_output_1073743105): void {.
       cdecl, importc: "wlr_scene_output_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_set_position):
-  proc wlr_scene_output_set_position*(scene_output: ptr wlr_scene_output_1073743114;
+  proc wlr_scene_output_set_position*(scene_output: ptr wlr_scene_output_1073743105;
                                       lx: cint; ly: cint): void {.cdecl,
       importc: "wlr_scene_output_set_position".}
 else:
@@ -42425,64 +42523,64 @@ else:
     hint("Declaration of " & "wlr_scene_output_set_position" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_needs_frame):
-  proc wlr_scene_output_needs_frame*(scene_output: ptr wlr_scene_output_1073743114): bool {.
+  proc wlr_scene_output_needs_frame*(scene_output: ptr wlr_scene_output_1073743105): bool {.
       cdecl, importc: "wlr_scene_output_needs_frame".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_needs_frame" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_commit):
-  proc wlr_scene_output_commit*(scene_output: ptr wlr_scene_output_1073743114;
-                                options: ptr wlr_scene_output_state_options_1073743136): bool {.
+  proc wlr_scene_output_commit*(scene_output: ptr wlr_scene_output_1073743105;
+                                options: ptr wlr_scene_output_state_options_1073743127): bool {.
       cdecl, importc: "wlr_scene_output_commit".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_commit" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_build_state):
-  proc wlr_scene_output_build_state*(scene_output: ptr wlr_scene_output_1073743114;
-                                     state: ptr wlr_output_state_1073742848;
-      options: ptr wlr_scene_output_state_options_1073743136): bool {.cdecl,
+  proc wlr_scene_output_build_state*(scene_output: ptr wlr_scene_output_1073743105;
+                                     state: ptr wlr_output_state_1073742837;
+      options: ptr wlr_scene_output_state_options_1073743127): bool {.cdecl,
       importc: "wlr_scene_output_build_state".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_build_state" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_output_send_frame_done):
-  proc wlr_scene_output_send_frame_done*(scene_output: ptr wlr_scene_output_1073743114;
-      now: ptr timespec_1073742741): void {.cdecl,
+  proc wlr_scene_output_send_frame_done*(scene_output: ptr wlr_scene_output_1073743105;
+      now: ptr timespec_1073742726): void {.cdecl,
       importc: "wlr_scene_output_send_frame_done".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_output_send_frame_done" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_subsurface_tree_create):
-  proc wlr_scene_subsurface_tree_create*(parent: ptr wlr_scene_tree_1073743098;
-      surface: ptr wlr_surface_1073742886): ptr wlr_scene_tree_1073743098 {.
+  proc wlr_scene_subsurface_tree_create*(parent: ptr wlr_scene_tree_1073743089;
+      surface: ptr wlr_surface_1073742877): ptr wlr_scene_tree_1073743089 {.
       cdecl, importc: "wlr_scene_subsurface_tree_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_subsurface_tree_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_subsurface_tree_set_clip):
-  proc wlr_scene_subsurface_tree_set_clip*(node: ptr wlr_scene_node_1073743018;
-      clip: ptr wlr_box_1073742830): void {.cdecl,
+  proc wlr_scene_subsurface_tree_set_clip*(node: ptr wlr_scene_node_1073743009;
+      clip: ptr wlr_box_1073742819): void {.cdecl,
       importc: "wlr_scene_subsurface_tree_set_clip".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_subsurface_tree_set_clip" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_xdg_surface_create):
-  proc wlr_scene_xdg_surface_create*(parent: ptr wlr_scene_tree_1073743098;
-                                     xdg_surface: ptr wlr_xdg_surface_1073743140): ptr wlr_scene_tree_1073743098 {.
+  proc wlr_scene_xdg_surface_create*(parent: ptr wlr_scene_tree_1073743089;
+                                     xdg_surface: ptr wlr_xdg_surface_1073743131): ptr wlr_scene_tree_1073743089 {.
       cdecl, importc: "wlr_scene_xdg_surface_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_xdg_surface_create" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_layer_surface_v1_create):
-  proc wlr_scene_layer_surface_v1_create*(parent: ptr wlr_scene_tree_1073743098;
-      layer_surface: ptr wlr_layer_surface_v1_1073743056): ptr wlr_scene_layer_surface_v1_1073743134 {.
+  proc wlr_scene_layer_surface_v1_create*(parent: ptr wlr_scene_tree_1073743089;
+      layer_surface: ptr wlr_layer_surface_v1_1073743047): ptr wlr_scene_layer_surface_v1_1073743125 {.
       cdecl, importc: "wlr_scene_layer_surface_v1_create".}
 else:
   static :
@@ -42490,30 +42588,30 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_scene_layer_surface_v1_configure):
   proc wlr_scene_layer_surface_v1_configure*(
-      scene_layer_surface: ptr wlr_scene_layer_surface_v1_1073743134;
-      full_area: ptr wlr_box_1073742830; usable_area: ptr wlr_box_1073742830): void {.
+      scene_layer_surface: ptr wlr_scene_layer_surface_v1_1073743125;
+      full_area: ptr wlr_box_1073742819; usable_area: ptr wlr_box_1073742819): void {.
       cdecl, importc: "wlr_scene_layer_surface_v1_configure".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_layer_surface_v1_configure" &
         " already exists, not redeclaring")
 when not declared(wlr_scene_drag_icon_create):
-  proc wlr_scene_drag_icon_create*(parent: ptr wlr_scene_tree_1073743098;
-                                   drag_icon: ptr wlr_drag_icon_1073742996): ptr wlr_scene_tree_1073743098 {.
+  proc wlr_scene_drag_icon_create*(parent: ptr wlr_scene_tree_1073743089;
+                                   drag_icon: ptr wlr_drag_icon_1073742987): ptr wlr_scene_tree_1073743089 {.
       cdecl, importc: "wlr_scene_drag_icon_create".}
 else:
   static :
     hint("Declaration of " & "wlr_scene_drag_icon_create" &
         " already exists, not redeclaring")
 when not declared(wlr_screencopy_manager_v1_create):
-  proc wlr_screencopy_manager_v1_create*(display: ptr wl_display): ptr wlr_screencopy_manager_v1_1073743142 {.
+  proc wlr_screencopy_manager_v1_create*(display: ptr wl_display): ptr wlr_screencopy_manager_v1_1073743133 {.
       cdecl, importc: "wlr_screencopy_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_screencopy_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_server_decoration_manager_create):
-  proc wlr_server_decoration_manager_create*(display: ptr wl_display): ptr wlr_server_decoration_manager_1073743146 {.
+  proc wlr_server_decoration_manager_create*(display: ptr wl_display): ptr wlr_server_decoration_manager_1073743137 {.
       cdecl, importc: "wlr_server_decoration_manager_create".}
 else:
   static :
@@ -42521,28 +42619,28 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_server_decoration_manager_set_default_mode):
   proc wlr_server_decoration_manager_set_default_mode*(
-      manager: ptr wlr_server_decoration_manager_1073743146;
+      manager: ptr wlr_server_decoration_manager_1073743137;
       default_mode: uint32): void {.cdecl, importc: "wlr_server_decoration_manager_set_default_mode".}
 else:
   static :
     hint("Declaration of " & "wlr_server_decoration_manager_set_default_mode" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_manager_v1_create):
-  proc wlr_session_lock_manager_v1_create*(display: ptr wl_display): ptr wlr_session_lock_manager_v1_1073743148 {.
+  proc wlr_session_lock_manager_v1_create*(display: ptr wl_display): ptr wlr_session_lock_manager_v1_1073743139 {.
       cdecl, importc: "wlr_session_lock_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_v1_send_locked):
-  proc wlr_session_lock_v1_send_locked*(lock: ptr wlr_session_lock_v1_1073743150): void {.
+  proc wlr_session_lock_v1_send_locked*(lock: ptr wlr_session_lock_v1_1073743141): void {.
       cdecl, importc: "wlr_session_lock_v1_send_locked".}
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_v1_send_locked" &
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_v1_destroy):
-  proc wlr_session_lock_v1_destroy*(lock: ptr wlr_session_lock_v1_1073743150): void {.
+  proc wlr_session_lock_v1_destroy*(lock: ptr wlr_session_lock_v1_1073743141): void {.
       cdecl, importc: "wlr_session_lock_v1_destroy".}
 else:
   static :
@@ -42550,50 +42648,50 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_session_lock_surface_v1_configure_proc):
   proc wlr_session_lock_surface_v1_configure_proc*(
-      lock_surface: ptr wlr_session_lock_surface_v1_1073743154; width: uint32;
+      lock_surface: ptr wlr_session_lock_surface_v1_1073743145; width: uint32;
       height: uint32): uint32 {.cdecl, importc: "wlr_session_lock_surface_v1_configure".}
 else:
   static :
     hint("Declaration of " & "wlr_session_lock_surface_v1_configure_proc" &
         " already exists, not redeclaring")
 when not declared(wlr_single_pixel_buffer_manager_v1_create):
-  proc wlr_single_pixel_buffer_manager_v1_create*(display: ptr wl_display): ptr wlr_single_pixel_buffer_manager_v1_1073743158 {.
+  proc wlr_single_pixel_buffer_manager_v1_create*(display: ptr wl_display): ptr wlr_single_pixel_buffer_manager_v1_1073743149 {.
       cdecl, importc: "wlr_single_pixel_buffer_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_single_pixel_buffer_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_subcompositor_create):
-  proc wlr_subcompositor_create*(display: ptr wl_display): ptr wlr_subcompositor_1073743160 {.
+  proc wlr_subcompositor_create*(display: ptr wl_display): ptr wlr_subcompositor_1073743151 {.
       cdecl, importc: "wlr_subcompositor_create".}
 else:
   static :
     hint("Declaration of " & "wlr_subcompositor_create" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_manager_v3_create):
-  proc wlr_text_input_manager_v3_create*(wl_display: ptr wl_display): ptr wlr_text_input_manager_v3_1073743168 {.
+  proc wlr_text_input_manager_v3_create*(wl_display: ptr wl_display): ptr wlr_text_input_manager_v3_1073743159 {.
       cdecl, importc: "wlr_text_input_manager_v3_create".}
 else:
   static :
     hint("Declaration of " & "wlr_text_input_manager_v3_create" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_enter):
-  proc wlr_text_input_v3_send_enter*(text_input: ptr wlr_text_input_v3_1073743164;
-                                     wlr_surface: ptr wlr_surface_1073742886): void {.
+  proc wlr_text_input_v3_send_enter*(text_input: ptr wlr_text_input_v3_1073743155;
+                                     wlr_surface: ptr wlr_surface_1073742877): void {.
       cdecl, importc: "wlr_text_input_v3_send_enter".}
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_send_enter" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_leave):
-  proc wlr_text_input_v3_send_leave*(text_input: ptr wlr_text_input_v3_1073743164): void {.
+  proc wlr_text_input_v3_send_leave*(text_input: ptr wlr_text_input_v3_1073743155): void {.
       cdecl, importc: "wlr_text_input_v3_send_leave".}
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_send_leave" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_preedit_string):
-  proc wlr_text_input_v3_send_preedit_string*(text_input: ptr wlr_text_input_v3_1073743164;
+  proc wlr_text_input_v3_send_preedit_string*(text_input: ptr wlr_text_input_v3_1073743155;
       text: cstring; cursor_begin: int32; cursor_end: int32): void {.cdecl,
       importc: "wlr_text_input_v3_send_preedit_string".}
 else:
@@ -42601,7 +42699,7 @@ else:
     hint("Declaration of " & "wlr_text_input_v3_send_preedit_string" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_commit_string):
-  proc wlr_text_input_v3_send_commit_string*(text_input: ptr wlr_text_input_v3_1073743164;
+  proc wlr_text_input_v3_send_commit_string*(text_input: ptr wlr_text_input_v3_1073743155;
       text: cstring): void {.cdecl,
                              importc: "wlr_text_input_v3_send_commit_string".}
 else:
@@ -42610,92 +42708,92 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_delete_surrounding_text):
   proc wlr_text_input_v3_send_delete_surrounding_text*(
-      text_input: ptr wlr_text_input_v3_1073743164; before_length: uint32;
+      text_input: ptr wlr_text_input_v3_1073743155; before_length: uint32;
       after_length: uint32): void {.cdecl, importc: "wlr_text_input_v3_send_delete_surrounding_text".}
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_send_delete_surrounding_text" &
         " already exists, not redeclaring")
 when not declared(wlr_text_input_v3_send_done):
-  proc wlr_text_input_v3_send_done*(text_input: ptr wlr_text_input_v3_1073743164): void {.
+  proc wlr_text_input_v3_send_done*(text_input: ptr wlr_text_input_v3_1073743155): void {.
       cdecl, importc: "wlr_text_input_v3_send_done".}
 else:
   static :
     hint("Declaration of " & "wlr_text_input_v3_send_done" &
         " already exists, not redeclaring")
 when not declared(wlr_viewporter_create):
-  proc wlr_viewporter_create*(display: ptr wl_display): ptr wlr_viewporter_1073743170 {.
+  proc wlr_viewporter_create*(display: ptr wl_display): ptr wlr_viewporter_1073743161 {.
       cdecl, importc: "wlr_viewporter_create".}
 else:
   static :
     hint("Declaration of " & "wlr_viewporter_create" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_keyboard_manager_v1_create):
-  proc wlr_virtual_keyboard_manager_v1_create*(display: ptr wl_display): ptr wlr_virtual_keyboard_manager_v1_1073743172 {.
+  proc wlr_virtual_keyboard_manager_v1_create*(display: ptr wl_display): ptr wlr_virtual_keyboard_manager_v1_1073743163 {.
       cdecl, importc: "wlr_virtual_keyboard_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_virtual_keyboard_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_input_device_get_virtual_keyboard):
-  proc wlr_input_device_get_virtual_keyboard*(wlr_dev: ptr wlr_input_device_1073742880): ptr wlr_virtual_keyboard_v1_1073743174 {.
+  proc wlr_input_device_get_virtual_keyboard*(wlr_dev: ptr wlr_input_device_1073742869): ptr wlr_virtual_keyboard_v1_1073743165 {.
       cdecl, importc: "wlr_input_device_get_virtual_keyboard".}
 else:
   static :
     hint("Declaration of " & "wlr_input_device_get_virtual_keyboard" &
         " already exists, not redeclaring")
 when not declared(wlr_virtual_pointer_manager_v1_create):
-  proc wlr_virtual_pointer_manager_v1_create*(display: ptr wl_display): ptr wlr_virtual_pointer_manager_v1_1073743176 {.
+  proc wlr_virtual_pointer_manager_v1_create*(display: ptr wl_display): ptr wlr_virtual_pointer_manager_v1_1073743167 {.
       cdecl, importc: "wlr_virtual_pointer_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_virtual_pointer_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_image_get_buffer):
-  proc wlr_xcursor_image_get_buffer*(image: ptr wlr_xcursor_image_1073743184): ptr wlr_buffer_1073742840 {.
+  proc wlr_xcursor_image_get_buffer*(image: ptr wlr_xcursor_image_1073743175): ptr wlr_buffer_1073742829 {.
       cdecl, importc: "wlr_xcursor_image_get_buffer".}
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_image_get_buffer" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_manager_create):
-  proc wlr_xcursor_manager_create*(name: cstring; size: uint32): ptr wlr_xcursor_manager_1073742906 {.
+  proc wlr_xcursor_manager_create*(name: cstring; size: uint32): ptr wlr_xcursor_manager_1073742897 {.
       cdecl, importc: "wlr_xcursor_manager_create".}
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_manager_create" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_manager_destroy):
-  proc wlr_xcursor_manager_destroy*(manager: ptr wlr_xcursor_manager_1073742906): void {.
+  proc wlr_xcursor_manager_destroy*(manager: ptr wlr_xcursor_manager_1073742897): void {.
       cdecl, importc: "wlr_xcursor_manager_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_manager_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_xcursor_manager_get_xcursor):
-  proc wlr_xcursor_manager_get_xcursor*(manager: ptr wlr_xcursor_manager_1073742906;
-                                        name: cstring; scale: cfloat): ptr wlr_xcursor_1073743182 {.
+  proc wlr_xcursor_manager_get_xcursor*(manager: ptr wlr_xcursor_manager_1073742897;
+                                        name: cstring; scale: cfloat): ptr wlr_xcursor_1073743173 {.
       cdecl, importc: "wlr_xcursor_manager_get_xcursor".}
 else:
   static :
     hint("Declaration of " & "wlr_xcursor_manager_get_xcursor" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_activation_v1_create):
-  proc wlr_xdg_activation_v1_create*(display: ptr wl_display): ptr wlr_xdg_activation_v1_1073743186 {.
+  proc wlr_xdg_activation_v1_create*(display: ptr wl_display): ptr wlr_xdg_activation_v1_1073743177 {.
       cdecl, importc: "wlr_xdg_activation_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_activation_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_shell_create):
-  proc wlr_xdg_shell_create*(display: ptr wl_display; version: uint32): ptr wlr_xdg_shell_1073743198 {.
+  proc wlr_xdg_shell_create*(display: ptr wl_display; version: uint32): ptr wlr_xdg_shell_1073743189 {.
       cdecl, importc: "wlr_xdg_shell_create".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_shell_create" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_size):
-  proc wlr_xdg_toplevel_set_size*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_size*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                   width: int32; height: int32): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_size".}
 else:
@@ -42703,7 +42801,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_size" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_activated):
-  proc wlr_xdg_toplevel_set_activated*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_activated*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                        activated: bool): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_activated".}
 else:
@@ -42711,7 +42809,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_activated" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_maximized):
-  proc wlr_xdg_toplevel_set_maximized*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_maximized*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                        maximized: bool): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_maximized".}
 else:
@@ -42719,7 +42817,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_maximized" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_fullscreen):
-  proc wlr_xdg_toplevel_set_fullscreen*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_fullscreen*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                         fullscreen: bool): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_fullscreen".}
 else:
@@ -42727,7 +42825,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_fullscreen" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_tiled):
-  proc wlr_xdg_toplevel_set_tiled*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_tiled*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                    tiled_edges: uint32): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_tiled".}
 else:
@@ -42735,7 +42833,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_tiled" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_bounds):
-  proc wlr_xdg_toplevel_set_bounds*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_bounds*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                     width: int32; height: int32): uint32 {.
       cdecl, importc: "wlr_xdg_toplevel_set_bounds".}
 else:
@@ -42743,7 +42841,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_bounds" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_wm_capabilities):
-  proc wlr_xdg_toplevel_set_wm_capabilities*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_wm_capabilities*(toplevel: ptr wlr_xdg_toplevel_1073743203;
       caps: uint32): uint32 {.cdecl,
                               importc: "wlr_xdg_toplevel_set_wm_capabilities".}
 else:
@@ -42751,7 +42849,7 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_wm_capabilities" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_set_suspended):
-  proc wlr_xdg_toplevel_set_suspended*(toplevel: ptr wlr_xdg_toplevel_1073743212;
+  proc wlr_xdg_toplevel_set_suspended*(toplevel: ptr wlr_xdg_toplevel_1073743203;
                                        suspended: bool): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_set_suspended".}
 else:
@@ -42759,14 +42857,14 @@ else:
     hint("Declaration of " & "wlr_xdg_toplevel_set_suspended" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_send_close):
-  proc wlr_xdg_toplevel_send_close*(toplevel: ptr wlr_xdg_toplevel_1073743212): void {.
+  proc wlr_xdg_toplevel_send_close*(toplevel: ptr wlr_xdg_toplevel_1073743203): void {.
       cdecl, importc: "wlr_xdg_toplevel_send_close".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_send_close" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup_destroy):
-  proc wlr_xdg_popup_destroy*(popup: ptr wlr_xdg_popup_1073743202): void {.
+  proc wlr_xdg_popup_destroy*(popup: ptr wlr_xdg_popup_1073743193): void {.
       cdecl, importc: "wlr_xdg_popup_destroy".}
 else:
   static :
@@ -42774,7 +42872,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xdg_positioner_rules_get_geometry):
   proc wlr_xdg_positioner_rules_get_geometry*(
-      rules: ptr wlr_xdg_positioner_rules_1073743200; box: ptr wlr_box_1073742830): void {.
+      rules: ptr wlr_xdg_positioner_rules_1073743191; box: ptr wlr_box_1073742819): void {.
       cdecl, importc: "wlr_xdg_positioner_rules_get_geometry".}
 else:
   static :
@@ -42782,44 +42880,44 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xdg_positioner_rules_unconstrain_box):
   proc wlr_xdg_positioner_rules_unconstrain_box*(
-      rules: ptr wlr_xdg_positioner_rules_1073743200; constraint: ptr wlr_box_1073742830;
-      box: ptr wlr_box_1073742830): void {.cdecl,
+      rules: ptr wlr_xdg_positioner_rules_1073743191; constraint: ptr wlr_box_1073742819;
+      box: ptr wlr_box_1073742819): void {.cdecl,
       importc: "wlr_xdg_positioner_rules_unconstrain_box".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_positioner_rules_unconstrain_box" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup_unconstrain_from_box):
-  proc wlr_xdg_popup_unconstrain_from_box*(popup: ptr wlr_xdg_popup_1073743202;
-      toplevel_space_box: ptr wlr_box_1073742830): void {.cdecl,
+  proc wlr_xdg_popup_unconstrain_from_box*(popup: ptr wlr_xdg_popup_1073743193;
+      toplevel_space_box: ptr wlr_box_1073742819): void {.cdecl,
       importc: "wlr_xdg_popup_unconstrain_from_box".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_popup_unconstrain_from_box" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_surface_try_from_wlr_surface):
-  proc wlr_xdg_surface_try_from_wlr_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_xdg_surface_1073743140 {.
+  proc wlr_xdg_surface_try_from_wlr_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_xdg_surface_1073743131 {.
       cdecl, importc: "wlr_xdg_surface_try_from_wlr_surface".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_surface_try_from_wlr_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_try_from_wlr_surface):
-  proc wlr_xdg_toplevel_try_from_wlr_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_xdg_toplevel_1073743212 {.
+  proc wlr_xdg_toplevel_try_from_wlr_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_xdg_toplevel_1073743203 {.
       cdecl, importc: "wlr_xdg_toplevel_try_from_wlr_surface".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_toplevel_try_from_wlr_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_popup_try_from_wlr_surface):
-  proc wlr_xdg_popup_try_from_wlr_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_xdg_popup_1073743202 {.
+  proc wlr_xdg_popup_try_from_wlr_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_xdg_popup_1073743193 {.
       cdecl, importc: "wlr_xdg_popup_try_from_wlr_surface".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_popup_try_from_wlr_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_xdg_decoration_manager_v1_create):
-  proc wlr_xdg_decoration_manager_v1_create*(display: ptr wl_display): ptr wlr_xdg_decoration_manager_v1_1073743226 {.
+  proc wlr_xdg_decoration_manager_v1_create*(display: ptr wl_display): ptr wlr_xdg_decoration_manager_v1_1073743217 {.
       cdecl, importc: "wlr_xdg_decoration_manager_v1_create".}
 else:
   static :
@@ -42827,8 +42925,8 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xdg_toplevel_decoration_v1_set_mode):
   proc wlr_xdg_toplevel_decoration_v1_set_mode*(
-      decoration: ptr wlr_xdg_toplevel_decoration_v1_1073743228;
-      mode: wlr_xdg_toplevel_decoration_v1_mode_1073743224): uint32 {.cdecl,
+      decoration: ptr wlr_xdg_toplevel_decoration_v1_1073743219;
+      mode: wlr_xdg_toplevel_decoration_v1_mode_1073743215): uint32 {.cdecl,
       importc: "wlr_xdg_toplevel_decoration_v1_set_mode".}
 else:
   static :
@@ -42836,21 +42934,21 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xdg_output_manager_v1_create):
   proc wlr_xdg_output_manager_v1_create*(display: ptr wl_display;
-      layout: ptr wlr_output_layout_1073742898): ptr wlr_xdg_output_manager_v1_1073743232 {.
+      layout: ptr wlr_output_layout_1073742889): ptr wlr_xdg_output_manager_v1_1073743223 {.
       cdecl, importc: "wlr_xdg_output_manager_v1_create".}
 else:
   static :
     hint("Declaration of " & "wlr_xdg_output_manager_v1_create" &
         " already exists, not redeclaring")
 when not declared(wlr_log_init):
-  proc wlr_log_init*(verbosity: wlr_log_importance_1073743234;
-                     callback: wlr_log_func_t_1073743236): void {.cdecl,
+  proc wlr_log_init*(verbosity: wlr_log_importance_1073743225;
+                     callback: wlr_log_func_t_1073743227): void {.cdecl,
       importc: "wlr_log_init".}
 else:
   static :
     hint("Declaration of " & "wlr_log_init" & " already exists, not redeclaring")
 when not declared(wlr_region_confine):
-  proc wlr_region_confine*(region: ptr pixman_region32_t_1073742850;
+  proc wlr_region_confine*(region: ptr pixman_region32_t_1073742839;
                            x1: cdouble; y1: cdouble; x2: cdouble; y2: cdouble;
                            x2_out: ptr cdouble; y2_out: ptr cdouble): bool {.
       cdecl, importc: "wlr_region_confine".}
@@ -42859,7 +42957,7 @@ else:
     hint("Declaration of " & "wlr_region_confine" &
         " already exists, not redeclaring")
 when not declared(xcb_icccm_wm_hints_get_urgency):
-  proc xcb_icccm_wm_hints_get_urgency*(hints: ptr xcb_icccm_wm_hints_t_1073743238): uint32 {.
+  proc xcb_icccm_wm_hints_get_urgency*(hints: ptr xcb_icccm_wm_hints_t_1073743229): uint32 {.
       cdecl, importc: "xcb_icccm_wm_hints_get_urgency".}
 else:
   static :
@@ -42867,23 +42965,23 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_create):
   proc wlr_xwayland_create*(wl_display: ptr wl_display;
-                            compositor: ptr wlr_compositor_1073742888;
-                            lazy: bool): ptr wlr_xwayland_1073743240 {.cdecl,
+                            compositor: ptr wlr_compositor_1073742879;
+                            lazy: bool): ptr wlr_xwayland_1073743231 {.cdecl,
       importc: "wlr_xwayland_create".}
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_create" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_destroy):
-  proc wlr_xwayland_destroy*(wlr_xwayland: ptr wlr_xwayland_1073743240): void {.
+  proc wlr_xwayland_destroy*(wlr_xwayland: ptr wlr_xwayland_1073743231): void {.
       cdecl, importc: "wlr_xwayland_destroy".}
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_destroy" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_set_cursor):
-  proc wlr_xwayland_set_cursor*(wlr_xwayland: ptr wlr_xwayland_1073743240;
-                                buffer: ptr wlr_buffer_1073742840;
+  proc wlr_xwayland_set_cursor*(wlr_xwayland: ptr wlr_xwayland_1073743231;
+                                buffer: ptr wlr_buffer_1073742829;
                                 hotspot_x: int32; hotspot_y: int32): void {.
       cdecl, importc: "wlr_xwayland_set_cursor".}
 else:
@@ -42891,7 +42989,7 @@ else:
     hint("Declaration of " & "wlr_xwayland_set_cursor" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_activate):
-  proc wlr_xwayland_surface_activate*(surface: ptr wlr_xwayland_surface_1073743250;
+  proc wlr_xwayland_surface_activate*(surface: ptr wlr_xwayland_surface_1073743241;
                                       activated: bool): void {.cdecl,
       importc: "wlr_xwayland_surface_activate".}
 else:
@@ -42899,7 +42997,7 @@ else:
     hint("Declaration of " & "wlr_xwayland_surface_activate" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_configure):
-  proc wlr_xwayland_surface_configure*(surface: ptr wlr_xwayland_surface_1073743250;
+  proc wlr_xwayland_surface_configure*(surface: ptr wlr_xwayland_surface_1073743241;
                                        x: int16; y: int16; width: uint16;
                                        height: uint16): void {.cdecl,
       importc: "wlr_xwayland_surface_configure".}
@@ -42908,14 +43006,14 @@ else:
     hint("Declaration of " & "wlr_xwayland_surface_configure" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_close):
-  proc wlr_xwayland_surface_close*(surface: ptr wlr_xwayland_surface_1073743250): void {.
+  proc wlr_xwayland_surface_close*(surface: ptr wlr_xwayland_surface_1073743241): void {.
       cdecl, importc: "wlr_xwayland_surface_close".}
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_surface_close" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_set_minimized):
-  proc wlr_xwayland_surface_set_minimized*(surface: ptr wlr_xwayland_surface_1073743250;
+  proc wlr_xwayland_surface_set_minimized*(surface: ptr wlr_xwayland_surface_1073743241;
       minimized: bool): void {.cdecl,
                                importc: "wlr_xwayland_surface_set_minimized".}
 else:
@@ -42923,7 +43021,7 @@ else:
     hint("Declaration of " & "wlr_xwayland_surface_set_minimized" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_set_maximized):
-  proc wlr_xwayland_surface_set_maximized*(surface: ptr wlr_xwayland_surface_1073743250;
+  proc wlr_xwayland_surface_set_maximized*(surface: ptr wlr_xwayland_surface_1073743241;
       maximized_horz: bool; maximized_vert: bool): void {.cdecl,
       importc: "wlr_xwayland_surface_set_maximized".}
 else:
@@ -42931,7 +43029,7 @@ else:
     hint("Declaration of " & "wlr_xwayland_surface_set_maximized" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_set_fullscreen):
-  proc wlr_xwayland_surface_set_fullscreen*(surface: ptr wlr_xwayland_surface_1073743250;
+  proc wlr_xwayland_surface_set_fullscreen*(surface: ptr wlr_xwayland_surface_1073743241;
       fullscreen: bool): void {.cdecl,
                                 importc: "wlr_xwayland_surface_set_fullscreen".}
 else:
@@ -42939,23 +43037,23 @@ else:
     hint("Declaration of " & "wlr_xwayland_surface_set_fullscreen" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_set_seat):
-  proc wlr_xwayland_set_seat*(xwayland: ptr wlr_xwayland_1073743240;
-                              seat: ptr wlr_seat_1073742964): void {.cdecl,
+  proc wlr_xwayland_set_seat*(xwayland: ptr wlr_xwayland_1073743231;
+                              seat: ptr wlr_seat_1073742955): void {.cdecl,
       importc: "wlr_xwayland_set_seat".}
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_set_seat" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_try_from_wlr_surface):
-  proc wlr_xwayland_surface_try_from_wlr_surface*(surface: ptr wlr_surface_1073742886): ptr wlr_xwayland_surface_1073743250 {.
+  proc wlr_xwayland_surface_try_from_wlr_surface*(surface: ptr wlr_surface_1073742877): ptr wlr_xwayland_surface_1073743241 {.
       cdecl, importc: "wlr_xwayland_surface_try_from_wlr_surface".}
 else:
   static :
     hint("Declaration of " & "wlr_xwayland_surface_try_from_wlr_surface" &
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_has_window_type):
-  proc wlr_xwayland_surface_has_window_type*(xsurface: ptr wlr_xwayland_surface_1073743250;
-      window_type: wlr_xwayland_net_wm_window_type_1073743248): bool {.cdecl,
+  proc wlr_xwayland_surface_has_window_type*(xsurface: ptr wlr_xwayland_surface_1073743241;
+      window_type: wlr_xwayland_net_wm_window_type_1073743239): bool {.cdecl,
       importc: "wlr_xwayland_surface_has_window_type".}
 else:
   static :
@@ -42963,7 +43061,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_override_redirect_wants_focus):
   proc wlr_xwayland_surface_override_redirect_wants_focus*(
-      xsurface: ptr wlr_xwayland_surface_1073743250): bool {.cdecl,
+      xsurface: ptr wlr_xwayland_surface_1073743241): bool {.cdecl,
       importc: "wlr_xwayland_surface_override_redirect_wants_focus".}
 else:
   static :
@@ -42972,7 +43070,7 @@ else:
         " already exists, not redeclaring")
 when not declared(wlr_xwayland_surface_icccm_input_model):
   proc wlr_xwayland_surface_icccm_input_model*(
-      xsurface: ptr wlr_xwayland_surface_1073743250): wlr_xwayland_icccm_input_model_1073743246 {.
+      xsurface: ptr wlr_xwayland_surface_1073743241): wlr_xwayland_icccm_input_model_1073743237 {.
       cdecl, importc: "wlr_xwayland_surface_icccm_input_model".}
 else:
   static :

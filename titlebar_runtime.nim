@@ -28,6 +28,7 @@ proc updateTitlebar(c: ptr Client; force: bool) =
   let scale = if c.mon != nil: c.mon.wlr_output.scale else: 1.cfloat
   let style = if c == focused_client: 1.cint elif c.isurgent != 0: 2.cint else: 0.cint
   let stackInset = titlebarStackInset(c)
+  let radius = when defined(sceneFx): c.windowRadius else: 0.cint
   if force or c.titlebar == nil or c.titlebarDirty or c.titlebarWidth != width or
       c.titlebarScale != scale or c.titlebarStyle != style or
       c.titlebarGeneration != titlebarGeneration or c.titlebarStackWidth != stackInset:
@@ -35,7 +36,7 @@ proc updateTitlebar(c: ptr Client; force: bool) =
       elif style == 2: activeConfig.urgentDecoration else: activeConfig.unfocusedDecoration
     let buffer = cast[ptr wlr_buffer](renderTitlebarBuffer(width, scale, activeConfig.font.cstring,
       client_actual_title(c), colors.background, colors.text, colors.titlebarBorder, cint(c.bw),
-      rightInset = stackInset))
+      rightInset = stackInset, cornerRadius = radius))
     if buffer == nil:
       discard fprintf(stderr, "nimzo: could not render titlebar for %s\n", client_get_appid(c))
       return

@@ -40,6 +40,12 @@ titlebars on
 window_stack_picker off
 # Set to off to skip zone moves and overview animations, not the actions.
 window_animations on
+# Optional overview-card effects. Requires a SceneFX build.
+overview_shadows off
+overview_rounded_corners off
+# Optional effects for normal windows. Requires a SceneFX build.
+window_shadows off
+window_rounded_corners off
 
 # Border/background/text/indicator/child_border/titlebar_border.
 client.focused   $red    $red    $white  $red    $red    #c84040

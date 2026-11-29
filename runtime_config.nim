@@ -71,6 +71,8 @@ type
     titlebars*: bool
     windowStackPicker*: bool
     windowAnimations*: bool
+    overviewShadows*, overviewRoundedCorners*: bool
+    windowShadows*, windowRoundedCorners*: bool
     swayIpcRestricted*, waylandProtocolsRestricted*: bool
     floatingModifiers*: uint32
     zones*: seq[ZoneDef]
@@ -586,6 +588,8 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
           raise valueError("font requires a Pango font description")
         result.font = font
       of "titlebars", "window_stack_picker", "window_animations",
+          "overview_shadows", "overview_rounded_corners",
+          "window_shadows", "window_rounded_corners",
           "sway_ipc_restricted", "wayland_protocols_restricted":
         let values = words(remainder)
         if values.len != 1 or values[0] notin ["on", "off"]:
@@ -595,6 +599,10 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
         of "titlebars": result.titlebars = enabled
         of "window_stack_picker": result.windowStackPicker = enabled
         of "window_animations": result.windowAnimations = enabled
+        of "overview_shadows": result.overviewShadows = enabled
+        of "overview_rounded_corners": result.overviewRoundedCorners = enabled
+        of "window_shadows": result.windowShadows = enabled
+        of "window_rounded_corners": result.windowRoundedCorners = enabled
         of "sway_ipc_restricted": result.swayIpcRestricted = enabled
         else: result.waylandProtocolsRestricted = enabled
 

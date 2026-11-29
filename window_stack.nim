@@ -1,7 +1,5 @@
 # Find covered windows from the committed scene order, then offer a picker.
 
-proc wlr_seat_pointer_has_grab(seat: ptr wlr_seat): bool {.importc, cdecl.}
-
 const StackLayers = [LyrAbove, LyrFloat, LyrTile]
 
 type StackEntry = object
@@ -68,6 +66,7 @@ proc setStackCaption(node: ptr wlr_scene_buffer; pixels: pointer; width: cint) =
 proc updateStackBadge(c: ptr Client) =
   let previousInset = titlebarStackInset(c)
   defer:
+    when defined(sceneFx): updateBadgeCorners(c)
     if titlebarStackInset(c) != previousInset: updateTitlebar(c)
   let total = c.hiddenCount + 1
   if c.hiddenCount != 0 and c.titlebar != nil and c.titlebar.node.enabled:

@@ -102,6 +102,31 @@ proc expectedPixel(color: Color): uint32 =
     (uint32(color[0] * 255 + 0.5) shl 16) or
     (uint32(color[1] * 255 + 0.5) shl 8) or uint32(color[2] * 255 + 0.5)
 
+proc checkRoundedTitlebarHighlight() =
+  let background = [0.cfloat, 0.25, 0, 1]
+  let border = [0.75.cfloat, 0, 0, 1]
+  for scale in [1.cint, 2.cint]:
+    for radius in [0.cint, 8.cint]:
+      let buffer = cast[ptr wlr_buffer](renderTitlebarBuffer(80, scale.cfloat,
+        nil, nil, background, background, border, 2, cornerRadius = radius))
+      doAssert buffer != nil
+      defer: dropTitlebarBuffer(buffer)
+      var data: pointer
+      var format: uint32
+      var stride: csize_t
+      doAssert bufferRead(buffer, 1, addr data, addr format, addr stride)
+      defer: bufferReadEnd(buffer)
+      let pixels = cast[ptr UncheckedArray[uint32]](data)
+      let row = (4 * scale - 1) * buffer.width
+      let x = 3 * scale - 1
+      let arc = expectedPixel(if radius == 0: background else: border)
+      doAssert pixels[row + x] == arc
+      doAssert pixels[row + buffer.width - 1 - x] == arc
+      doAssert pixels[4 * scale * buffer.width + 4 * scale] == expectedPixel(background)
+      doAssert pixels[40 * scale] == expectedPixel(border)
+
+checkRoundedTitlebarHighlight()
+
 proc titlePixels(c: ptr Client): uint64 =
   let buffer = c.titlebar.buffer
   let pixels = titleData(c)

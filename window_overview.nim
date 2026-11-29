@@ -182,22 +182,51 @@ proc snapshotOverview(node: ptr wlr_scene_node; parent: ptr wlr_scene_tree;
     wlr_scene_buffer_set_source_box(copy, addr source.src_box)
     wlr_scene_buffer_set_transform(copy, source.transform)
     wlr_scene_buffer_set_buffer(copy, source.buffer)
-  of WLR_SCENE_NODE_RECT: discard # Decorations are not part of the snapshot.
+  else: discard # Decorations and effects are not part of the snapshot.
+
+when defined(sceneFx):
+  const
+    OverviewCornerRadius = 8.cint
+    OverviewShadowPadding = OverviewGap div 2
+    OverviewShadowColor = [0.cfloat, 0, 0, 0.8]
+
+  proc addOverviewShadow(parent: ptr wlr_scene_tree; box: wlr_box; radius: cint): bool =
+    let pad = OverviewShadowPadding
+    let shadow = wlr_scene_shadow_create(parent, box.width + 2 * pad,
+      box.height + 2 * pad, radius, cfloat(pad), OverviewShadowColor)
+    if shadow == nil: return false
+    wlr_scene_node_set_position(addr shadow.node, -pad, -pad + 1)
+    true
 
 proc drawOverviewCard(entry: var OverviewEntry): bool =
   let box = entry.target
   let tile = wlr_scene_tree_create(overviewCards)
   if tile == nil: return false
   wlr_scene_node_set_position(addr tile.node, box.x, box.y)
+  var inset = OverviewBorder
+  when defined(sceneFx):
+    let radius = if activeConfig.overviewRoundedCorners:
+        min(OverviewCornerRadius, min(box.height div 2, (box.width - 1) div 2))
+      else: 0.cint
+    inset = max(inset, radius)
+    if activeConfig.overviewShadows and not addOverviewShadow(tile, box, radius):
+      return false
   entry.border = overviewRect(tile, wlr_box(width: box.width, height: box.height), OverviewFrameColor)
-  let innerWidth = box.width - 2 * OverviewBorder
+  if entry.border == nil: return false
   let innerHeight = box.height - 2 * OverviewBorder
-  if entry.border == nil or overviewRect(tile, wlr_box(x: OverviewBorder, y: OverviewBorder,
-      width: innerWidth, height: innerHeight), OverviewCardColor) == nil: return false
+  let background = overviewRect(tile, wlr_box(x: OverviewBorder, y: OverviewBorder,
+    width: box.width - 2 * OverviewBorder, height: innerHeight), OverviewCardColor)
+  if background == nil: return false
+  when defined(sceneFx):
+    if radius > 0:
+      wlr_scene_rect_set_corner_radius(entry.border, radius)
+      wlr_scene_rect_set_corner_radius(background, max(0.cint, radius - OverviewBorder))
+  # Keep the caption and the preview clear of the rounded corners.
+  let innerWidth = box.width - 2 * inset
   let c = entry.client
   let title = if client_has_title(c): $client_actual_title(c) else: $client_get_appid(c)
   let label = if title.len != 0 and validateUtf8(title) == -1: title else: "Untitled window"
-  overviewCaption(tile, OverviewBorder, OverviewBorder, innerWidth,
+  overviewCaption(tile, inset, OverviewBorder, innerWidth,
     if c.isminimized: "Minimized: " & label else: label)
   # Copy content only. In particular, popups, stack badges, and server-side
   # decorations are not part of the snapshot. Use committed content if a
@@ -209,7 +238,7 @@ proc drawOverviewCard(entry: var OverviewEntry): bool =
   if width > 0 and height > 0:
     let scale = min(innerWidth.float64 / width.float64, previewHeight.float64 / height.float64)
     snapshotOverview(source, tile, scale, -source.x, -source.y,
-      OverviewBorder + (innerWidth - cint(round(width.float64 * scale))) div 2,
+      inset + (innerWidth - cint(round(width.float64 * scale))) div 2,
       OverviewBorder + TitlebarHeight + (previewHeight - cint(round(height.float64 * scale))) div 2)
   if overviewFrames != nil:
     for side in entry.outline.mitems:

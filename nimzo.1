@@ -246,6 +246,26 @@ Set this to
 .Cm off
 to skip the animations without disabling those actions.
 Changes take effect on reload.
+.It Cm overview_shadows Ar on|off
+Draw drop shadows behind window overview cards in a SceneFX build.
+The default is
+.Cm off .
+.It Cm overview_rounded_corners Ar on|off
+Round window overview card corners in a SceneFX build.
+The default is
+.Cm off .
+Reload the configuration and reopen the overview to apply either setting.
+The standard build accepts these settings but does not render the effects.
+.It Cm window_shadows Ar on|off
+Draw drop shadows behind normal windows in a SceneFX build.
+Shadows do not receive pointer input.
+The default is
+.Cm off .
+.It Cm window_rounded_corners Ar on|off
+Round normal windows with a visible Nimzo titlebar in a SceneFX build.
+The default is
+.Cm off .
+Both window settings take effect on reload and leave fullscreen windows unchanged.
 .El
 .Ss Layout and zones
 .Bl -tag -width Ds

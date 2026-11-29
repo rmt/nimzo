@@ -89,6 +89,19 @@ DESTDIR=/tmp/nimzo-package PREFIX=/usr nimble installSystem
 If you're packaging nimzo, `nimble dist` builds a source tarball with all
 license notices from a clean checkout.
 
+### Optional SceneFX build
+
+Install SceneFX 0.5 development files (`scenefx` on Arch Linux). Build a
+separate executable so that you can keep the standard build:
+
+```sh
+NIMZO_SCENEFX=1 nim c -o:nimzo-fx nimzo.nim
+```
+
+This experimental build uses the SceneFX scene and EGL/GLES renderer.
+Effects are off by default. The build requires a DRM render device and
+does not fall back to Pixman. The standard build has no SceneFX dependency.
+
 ### Build in an Arch Linux container
 
 From the source directory, run this command with Podman:
@@ -169,6 +182,18 @@ In the CSV:
   identify which client buffer made it into a given frame. Use client-side
   `wp_presentation` feedback for that measurement.
 
+To compare the SceneFX build with the standard build, use the same display
+mode, configuration, and workload. Keep the baseline CSV and write the new
+trace to a different path:
+
+```sh
+./nimzo-fx -P "$HOME/nimzo-perf-scenefx.csv"
+```
+
+Compare frame callback p95 and p99, presentation gaps while the client
+updates continuously, and the fullscreen zero-copy rate. Also check capture,
+session lock, and output reconnect on the SceneFX build.
+
 ## See all windows on a workspace
 
 Add this binding to open or close the overview:
@@ -187,6 +212,30 @@ Click a card to focus its window, or use the arrow keys or Tab to select a
 card and press Enter. Selecting a minimized window restores it. Press Escape,
 repeat the shortcut, or click an empty area to close the overview without
 selecting a window. There is no built-in shortcut.
+
+With a SceneFX build, enable either or both card effects:
+
+```text
+overview_shadows on
+overview_rounded_corners on
+```
+
+Both settings default to `off`. Reload the configuration and reopen the
+overview to apply them. They affect only overview cards, not the windows
+themselves or the opening animation's frames. The standard build accepts
+the settings but does not render the effects.
+
+For normal windows, use:
+
+```text
+window_shadows on
+window_rounded_corners on
+```
+
+Both settings default to `off` and take effect on reload. Shadows do not
+receive pointer input. Rounded corners apply only to windows with a visible
+Nimzo titlebar. If a client buffer crosses a corner that SceneFX cannot
+clip, the frame stays square. Neither effect applies to fullscreen windows.
 
 ## Find hidden windows
 

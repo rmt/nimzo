@@ -68,16 +68,15 @@ before running its built-in `clean`.
 
 ## Native ABI maintenance
 
-Hand-written Nim and C sources are tracked. `bindings.nim` is tracked generated
-Nim; do not edit it by hand. The scanner creates untracked C and headers from
-the vendored XML and system protocol definitions during a regular build.
+Hand-written Nim and C sources are tracked. Do not edit the generated
+`bindings.nim` or `bindings_scenefx.nim` by hand. The scanner creates
+untracked C and headers from the protocol definitions during a regular build.
 
-`bindings.nim` is generated for the installed wlroots 0.20 and native system
-headers. The regular build does not need Futhark. Regenerate the binding when
-adding native APIs, changing the target ABI, or changing the wlroots series.
-Keep the generated binding and `nimzo_ffi.h` in the same change.
-The checked-in binding retains source-location comments from its last generation,
-with the checkout directory stripped automatically by the generator.
+The two binding files target wlroots 0.20 with and without the SceneFX 0.5
+scene header. Their scene structures differ. Regular builds do not need
+Futhark. Regenerate both files when a shared native API changes. Keep the
+generated bindings and `nimzo_ffi.h` in the same change. The generator
+removes the checkout directory from source-location comments.
 
 The generation tool uses Futhark 0.15. Its opir parser needs the supplied patch
 with Clang 23. Clang now exposes some named record fields as `CXType_Record`
@@ -101,6 +100,9 @@ Generate the protocol headers before running this command. The native developmen
 packages must include Xwayland and XCB headers for regeneration, even if the
 normal compositor build does not enable Xwayland.
 
+Repeat with `NIMZO_SCENEFX=1` in the environment to regenerate
+`bindings_scenefx.nim`. This also requires the SceneFX development headers.
+
 The generator scans a maintained list of top-level Nim modules for API roots.
 Update that list when moving native API use into a new module.
 The generator retains type dependencies and key and button constants.
@@ -110,4 +112,6 @@ Uppercase single-letter XKB symbols use `XKB_KEY_upper_A` through
 After regeneration, compare native record sizes and important offsets with the
 C headers before running the compositor. In particular, check scene nodes,
 outputs, surfaces, XDG surfaces, seats, keyboards, and input-method records.
-Then exercise real clients on a headless backend.
+Then exercise real clients on a headless backend with the standard build.
+For SceneFX, also verify that the dynamic linker resolves replacement
+scene symbols to SceneFX and exercise real clients with a DRM render device.

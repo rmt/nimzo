@@ -118,6 +118,7 @@ proc applygeom*(c: ptr Client) {.cdecl.} =
   updateTitlebar(c)
   client_get_clip(c, addr(clip))
   wlr_scene_subsurface_tree_set_clip(addr(c.scene_surface.node), addr(clip))
+  when defined(sceneFx): updateWindowEffects(c)
 
 proc applyrules*(c: ptr Client) {.cdecl.} =
   var
@@ -1191,13 +1192,21 @@ proc fullscreennotify*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   c = wl_container_of(listener, c, fullscreen)
   setfullscreen(c, client_wants_fullscreen(c))
 
+proc createRenderer(): ptr wlr_renderer =
+  when defined(sceneFx):
+    result = fx_renderer_create(backend)
+    if result == nil:
+      die("couldn't create SceneFX renderer (requires a DRM device and EGL/GLES)")
+  else:
+    result = wlr_renderer_autocreate(backend)
+    if result == nil:
+      die("couldn't create renderer")
+
 proc gpureset*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   var old_drw: ptr wlr_renderer = drw
   var old_alloc: ptr wlr_allocator = alloc
   var m: ptr Monitor
-  drw = wlr_renderer_autocreate(backend)
-  if drw == nil:
-    die("couldn\'t recreate renderer")
+  drw = createRenderer()
   alloc = wlr_allocator_autocreate(backend, drw)
   if alloc == nil:
     die("couldn\'t recreate allocator")
@@ -2074,6 +2083,9 @@ proc setfullscreen*(c: ptr Client; fullscreen: cint) {.cdecl.} =
   if c.mon == nil or not client_surface(c).mapped:
     return
   c.bw = if fullscreen != 0 or c.hideBorder: 0'u32 else: borderpx
+  when defined(sceneFx):
+    if fullscreen != 0 and c.windowShadow != nil:
+      wlr_scene_node_set_enabled(addr c.windowShadow.node, false)
   updateTitlebar(c)
   client_set_fullscreen(c, fullscreen)
   if fullscreen != 0:
@@ -2171,9 +2183,7 @@ proc setup*() {.cdecl.} =
     inc(i)
   drag_icon = wlr_scene_tree_create(addr(scene.tree))
   wlr_scene_node_place_below(addr(drag_icon.node), addr(layers[LyrBlock].node))
-  drw = wlr_renderer_autocreate(backend)
-  if drw == nil:
-    die("couldn\'t create renderer")
+  drw = createRenderer()
   wl_signal_add(addr(drw.events.lost), addr(gpuResetListener))
   discard wlr_renderer_init_wl_shm(drw, dpy)
   if wlr_renderer_get_texture_formats(drw, uint32(WLR_BUFFER_CAP_DMABUF)) != nil:
@@ -2317,6 +2327,10 @@ proc cloneSceneSubtree*(node: ptr wlr_scene_node; parent: ptr wlr_scene_tree; da
   of WLR_SCENE_NODE_RECT:
     rect = wlr_scene_rect_from_node(node)
     copy = addr(wlr_scene_rect_create(parent, rect.width, rect.height, rect.color).node)
+    when defined(sceneFx):
+      let copiedRect = wlr_scene_rect_from_node(copy)
+      wlr_scene_rect_set_corner_radii(copiedRect, rect.corners)
+      wlr_scene_rect_set_clipped_region(copiedRect, rect.clipped_region)
   of WLR_SCENE_NODE_BUFFER:
     src = wlr_scene_buffer_from_node(node)
     buffer = wlr_scene_buffer_create(parent, nil)
@@ -2330,6 +2344,7 @@ proc cloneSceneSubtree*(node: ptr wlr_scene_node; parent: ptr wlr_scene_tree; da
     wlr_scene_buffer_set_color_range(buffer, src.color_range)
     wlr_scene_buffer_set_source_box(buffer, addr(src.src_box))
     wlr_scene_buffer_set_transform(buffer, src.transform)
+    when defined(sceneFx): wlr_scene_buffer_set_corner_radii(buffer, src.corners)
     wlr_scene_buffer_set_buffer(buffer, src.buffer)
     copy = addr(buffer.node)
   else:
@@ -2558,6 +2573,10 @@ proc unmapnotify*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
     c.image_capture_scene = nil
     c.image_capture_source = nil
   wlr_scene_node_destroy(addr(c.scene.node))
+  when defined(sceneFx):
+    c.windowShadow = nil
+    c.roundedBorder = nil
+    c.windowRadius = 0
   c.titlebar = nil
   c.titlebarDirty = true
   c.titlebarWidth = 0

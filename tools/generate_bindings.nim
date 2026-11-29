@@ -6,6 +6,7 @@ import std/[json, macros, os, sets, strutils]
 import futhark
 
 const root = currentSourcePath.parentDir.parentDir
+const bindingFile = when defined(sceneFx): "bindings_scenefx.nim" else: "bindings.nim"
 
 proc nativeName(name: string; kind: SymbolKind; parent: string;
     overload: var bool): string =
@@ -36,9 +37,9 @@ proc scopeNativeDeclarations(nodes: JsonNode): JsonNode =
   var symbols = initHashSet[string]()
   for file in ["types.nim", "globals.nim", "compositor.nim", "client.nim",
       "input_method_relay.nim", "util.nim", "config_defaults.nim", "compat.nim", "output_recovery.nim",
-      "runtime_apply.nim", "output_rules.nim", "sway_ipc_compositor.nim",
+      "runtime_apply.nim", "output_rules.nim", "sway_ipc_compositor.nim", "performance_trace.nim",
       "titlebar_runtime.nim", "wayland_access.nim", "wlr_foreign_toplevel_management.nim",
-      "window_overview.nim", "zone_animation.nim", "zones_interaction.nim",
+      "window_fx.nim", "window_overview.nim", "zone_animation.nim", "zones_interaction.nim",
       "zones_runtime.nim"]:
     for symbol in readFile(root / file).split({'\0'..'/', ':'..'@', '['..'^', '`', '{'..'\255'}):
       if symbol.len != 0:
@@ -67,14 +68,18 @@ proc scopeNativeDeclarations(nodes: JsonNode): JsonNode =
 
 macro generate(): untyped =
   var body = newStmtList()
-  body.add newCall(ident("outputPath"), newLit(root / "bindings.nim"))
+  body.add newCall(ident("outputPath"), newLit(root / bindingFile))
   body.add newCall(ident("renameCallback"), bindSym"nativeName")
   body.add newCall(ident("pragmasCallback"), bindSym"libcHeader")
   let callback = quote do:
     (proc(nodes: JsonNode): JsonNode {.closure.} = scopeNativeDeclarations(nodes))
   body.add newCall(ident("addOpirCallback"), callback)
-  for flag in @["-DWLR_USE_UNSTABLE", "-DXWAYLAND", "-I" & root] &
-      staticExec("pkg-config --cflags wlroots-0.20 wayland-server xkbcommon libinput xcb xcb-icccm").splitWhitespace:
+  var flags = @["-DWLR_USE_UNSTABLE", "-DXWAYLAND", "-I" & root] &
+    staticExec("pkg-config --cflags wlroots-0.20 wayland-server xkbcommon libinput xcb xcb-icccm").splitWhitespace
+  when defined(sceneFx):
+    flags.add "-DNIMZO_SCENEFX"
+    flags.add staticExec("pkg-config --cflags scenefx-0.5").splitWhitespace
+  for flag in flags:
     body.add newCall(ident("compilerarg"), newLit(flag))
   body.add newLit(root / "nimzo_ffi.h")
   result = newCall(bindSym"importc", body)
@@ -85,7 +90,7 @@ generate()
 static:
   const header = "# Generated C ABI bindings for wlroots, Wayland, and supporting system\n" &
     "# libraries. Regenerate with tools/generate_bindings.nim; do not edit by hand.\n"
-  let path = root / "bindings.nim"
+  let path = root / bindingFile
   # Futhark embeds absolute import paths in its source-location comments.
   # Keep the locations, but not the checkout-specific directory.
   let original = readFile(path)
