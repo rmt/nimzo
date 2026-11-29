@@ -69,6 +69,7 @@ type
     focusedDecoration*, unfocusedDecoration*, urgentDecoration*: ClientColors
     font*: string
     titlebars*: bool
+    borderWidth*: uint32
     windowStackPicker*: bool
     windowAnimations*: bool
     overviewShadows*, overviewRoundedCorners*: bool
@@ -109,6 +110,7 @@ proc baseRuntimeConfig(): RuntimeConfig =
     unfocusedDecoration: defaultClientColors(border),
     urgentDecoration: defaultClientColors(urgent),
     fullscreen: fullscreen, font: "monospace 10", titlebars: false,
+    borderWidth: 2,
     windowStackPicker: false,
     windowAnimations: true,
     swayIpcRestricted: true, waylandProtocolsRestricted: true,
@@ -587,6 +589,12 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
         if font.strip.len == 0:
           raise valueError("font requires a Pango font description")
         result.font = font
+      of "border_width":
+        let values = words(remainder)
+        if values.len != 1: raise valueError("border_width requires an integer")
+        let width = parseInteger(values[0], "border_width")
+        if width notin 0..8: raise valueError("border_width must be between 0 and 8")
+        result.borderWidth = uint32(width)
       of "titlebars", "window_stack_picker", "window_animations",
           "overview_shadows", "overview_rounded_corners",
           "window_shadows", "window_rounded_corners",

@@ -60,16 +60,19 @@ proc updateTitlebar(c: ptr Client; force: bool) =
   wlr_scene_node_set_position(addr c.titlebar.node, 0, 0)
   wlr_scene_node_set_enabled(addr c.titlebar.node, true)
 
-proc applyFrameChange(c: ptr Client; dw, dh: cint; newWindow: bool) =
+proc applyFrameChange(c: ptr Client; dw, dh: cint; newWindow: bool; arrangeAfter = true) =
   c.titlebarDirty = true
   if dw == 0 and dh == 0: return
   let preserveContent = newWindow or client_places_manually(c) or c.isfixed != 0 or
     c.mon == nil or c.mon.lt[c.mon.sellt].arrange == nil
+  if preserveContent and c.outputPlacement.output != nil:
+    c.outputPlacement.normalGeometry.width += dw
+    c.outputPlacement.normalGeometry.height += dh
   if c.ismaximized and preserveContent:
     c.maximizeRestore.width += dw
     c.maximizeRestore.height += dh
   if c.isfullscreen != 0:
-    if preserveContent:
+    if preserveContent and not c.ismaximized:
       c.prev.width += dw
       c.prev.height += dh
     return
@@ -81,10 +84,10 @@ proc applyFrameChange(c: ptr Client; dw, dh: cint; newWindow: bool) =
     c.geom = geometry
   else:
     resize(c, geometry, 0)
-    arrange(c.mon)
+    if arrangeAfter: arrange(c.mon)
 
 proc applyTitlebarChange(c: ptr Client; hadBar: bool; newWindow = false) =
-  let border = if c.hideBorder: 0.cint else: cint(borderpx)
+  let border = if c.hideBorder: 0.cint else: cint(activeConfig.borderWidth)
   let delta = (if client_wants_titlebar(c): TitlebarHeight else: border) -
     (if hadBar: TitlebarHeight else: border)
   applyFrameChange(c, 0, delta, newWindow)
@@ -103,16 +106,21 @@ proc setClientTitlebar(c: ptr Client; value: cint; newWindow: bool) =
 proc setTitlebarWindow(arg: ptr Arg) {.cdecl.} =
   setClientTitlebar(focusedWindowForCommand(), if arg == nil: -1.cint else: arg.i)
 
+proc applyClientBorderWidth(c: ptr Client; previous, width: uint32; newWindow: bool;
+    arrangeAfter: bool) =
+  if c.isfullscreen == 0: c.bw = width
+  let delta = cint(width) - cint(previous)
+  applyFrameChange(c, 2 * delta, if client_wants_titlebar(c): delta else: 2 * delta,
+    newWindow, arrangeAfter)
+
 proc setClientBorder(c: ptr Client; value: cint; newWindow: bool) =
   if c == nil: return
   let hide = if value < 0: not c.hideBorder else: value == 0
   if hide == c.hideBorder: return
   c.hideBorder = hide
-  let delta = if hide: -cint(borderpx) else: cint(borderpx)
-  if c.isfullscreen == 0:
-    c.bw = if hide: 0'u32 else: borderpx
-  applyFrameChange(c, 2 * delta,
-    if client_wants_titlebar(c): delta else: 2 * delta, newWindow)
+  let width = activeConfig.borderWidth
+  applyClientBorderWidth(c, (if hide: width else: 0'u32), (if hide: 0'u32 else: width),
+    newWindow, true)
   updateTitlebar(c)
   publishCompositorState()
 

@@ -39,6 +39,7 @@ snap_distance 32
 zone L 0% 0% 50% 100%
 zone R 50% 0% 50% 100%
 zone C 12.5% 12.5% 75% 75%
+border_width 1
 for_window [app_id="^rule-fixed$"] fixedSize on
 for_window [app_id="^gamma$"] move container to zone C
 bindsym Super+KP_Left move container to zone L

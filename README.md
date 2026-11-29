@@ -233,9 +233,9 @@ window_rounded_corners on
 ```
 
 Both settings default to `off` and take effect on reload. Shadows do not
-receive pointer input. Rounded corners apply only to windows with a visible
-Nimzo titlebar. If a client buffer crosses a corner that SceneFX cannot
-clip, the frame stays square. Neither effect applies to fullscreen windows.
+receive pointer input. Rounding applies only to the top corners of a visible
+Nimzo titlebar. The side and bottom borders and the window content stay
+square. Neither effect applies to fullscreen windows.
 
 ## Find hidden windows
 

@@ -151,6 +151,15 @@ client.focused #010203 #040506 #070809 #0a0b0c #0d0e0f #101112
       expect ConfigError:
         discard parseConfig(text)
 
+  test "border width defaults to two and accepts zero":
+    check defaultRuntimeConfig().borderWidth == 2
+    check parseConfig("").borderWidth == 2
+    check parseConfig("border_width 0").borderWidth == 0
+    check parseConfig("border_width 8").borderWidth == 8
+    for value in ["-1", "9", "2.5"]:
+      expect ConfigError:
+        discard parseConfig("border_width " & value)
+
   test "zones are the default and explicit layout choices still work":
     let config = parseConfig("")
     check config.layout == "zones"

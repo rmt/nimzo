@@ -222,8 +222,6 @@ proc client_send_close(c: ptr Client) =
 
 proc client_set_border_color(c: ptr Client; color: array[4, cfloat]) =
   for i in 0 ..< 4: wlr_scene_rect_set_color(c.border[i], color)
-  when defined(sceneFx):
-    if c.roundedBorder != nil: wlr_scene_rect_set_color(c.roundedBorder, color)
   updateTitlebar(c)
 
 proc client_set_fullscreen(c: ptr Client; fullscreen: cint) =

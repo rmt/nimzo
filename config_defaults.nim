@@ -5,7 +5,6 @@ const
   TAGCOUNT = 9
   sloppyfocus = 1
   bypass_surface_visibility = 0
-  borderpx = 1'u32
   layoutMonocleIndex = 0
   layoutZonesIndex = 1
 var

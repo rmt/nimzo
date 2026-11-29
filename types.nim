@@ -130,7 +130,6 @@ type
     titlebar*: ptr wlr_scene_buffer
     when defined(sceneFx):
       windowShadow: ptr wlr_scene_shadow
-      roundedBorder: ptr wlr_scene_rect
       windowRadius: cint
     titlebarDirty*: bool
     titlebarWidth*: cint

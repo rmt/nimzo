@@ -784,7 +784,6 @@ proc handleNewXdgToplevel*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   c = cast[ptr Client](ecalloc(csize_t(1), csize_t(sizeof(Client))))
   toplevel.base.data = cast[pointer](c)
   c.surface.xdg = toplevel.base
-  c.bw = borderpx
   LISTEN(addr(toplevel.base.surface.events.commit), addr(c.commit), handleXdgSurfaceCommit)
   LISTEN(addr(toplevel.base.surface.events.map), addr(c.map), handleClientMap)
   LISTEN(addr(toplevel.base.surface.events.unmap), addr(c.unmap), unmapnotify)
@@ -1433,6 +1432,7 @@ proc handleClientMap*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
     c.titlebarInitialized = true
   c.hasTitle = client_has_title(c)
   c.titlebarDirty = true
+  c.bw = if c.hideBorder: 0'u32 else: activeConfig.borderWidth
   c.geom.width += 2 * cint(c.bw)
   c.geom.height += client_frame_height(c)
   c.isfixed = 0
@@ -2082,7 +2082,7 @@ proc setfullscreen*(c: ptr Client; fullscreen: cint) {.cdecl.} =
   c.isfullscreen = fullscreen
   if c.mon == nil or not client_surface(c).mapped:
     return
-  c.bw = if fullscreen != 0 or c.hideBorder: 0'u32 else: borderpx
+  c.bw = if fullscreen != 0 or c.hideBorder: 0'u32 else: activeConfig.borderWidth
   when defined(sceneFx):
     if fullscreen != 0 and c.windowShadow != nil:
       wlr_scene_node_set_enabled(addr c.windowShadow.node, false)
@@ -2327,10 +2327,6 @@ proc cloneSceneSubtree*(node: ptr wlr_scene_node; parent: ptr wlr_scene_tree; da
   of WLR_SCENE_NODE_RECT:
     rect = wlr_scene_rect_from_node(node)
     copy = addr(wlr_scene_rect_create(parent, rect.width, rect.height, rect.color).node)
-    when defined(sceneFx):
-      let copiedRect = wlr_scene_rect_from_node(copy)
-      wlr_scene_rect_set_corner_radii(copiedRect, rect.corners)
-      wlr_scene_rect_set_clipped_region(copiedRect, rect.clipped_region)
   of WLR_SCENE_NODE_BUFFER:
     src = wlr_scene_buffer_from_node(node)
     buffer = wlr_scene_buffer_create(parent, nil)
@@ -2575,7 +2571,6 @@ proc unmapnotify*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   wlr_scene_node_destroy(addr(c.scene.node))
   when defined(sceneFx):
     c.windowShadow = nil
-    c.roundedBorder = nil
     c.windowRadius = 0
   c.titlebar = nil
   c.titlebarDirty = true
@@ -2884,7 +2879,6 @@ when defined(XWAYLAND):
     xsurface.data = cast[pointer](c)
     c.surface.xwayland = xsurface
     c.`type` = X11
-    c.bw = if client_is_unmanaged(c) != 0: 0 else: borderpx
     LISTEN(addr(xsurface.events.associate), addr(c.associate), associatex11)
     LISTEN(addr(xsurface.events.destroy), addr(c.destroy), destroynotify)
     LISTEN(addr(xsurface.events.dissociate), addr(c.dissociate), dissociatex11)

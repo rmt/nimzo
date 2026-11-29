@@ -63,6 +63,8 @@ proc minimizeWindow(arg: ptr Arg) {.cdecl.}
 proc maximizeWindow(arg: ptr Arg) {.cdecl.}
 proc minimizenotify(listener: ptr wl_listener; data: pointer) {.cdecl.}
 proc refreshTitlebarConfig()
+proc applyClientBorderWidth(c: ptr Client; previous, width: uint32; newWindow: bool;
+    arrangeAfter: bool)
 proc cycleZones*(indices: openArray[cint])
 proc swapZones(target: int; focusSource: bool)
 proc focusLast(arg: ptr Arg) {.cdecl.}
@@ -594,7 +596,7 @@ proc installConfig(config: RuntimeConfig; compiled: CompiledConfig) =
   for button in buttons.mitems: button.`mod` = config.floatingModifiers
   for rule in monrules.mitems: rule.lt = configuredLayout(config.layout)
 
-proc refreshConfigColors() =
+proc refreshConfigColors(previousBorderWidth: uint32) =
   refreshTitlebarConfig()
   wlr_scene_rect_set_color(root_bg, rootcolor)
   var m: ptr Monitor
@@ -605,6 +607,8 @@ proc refreshConfigColors() =
   var c: ptr Client
   c = wl_list_first_link(addr clients, c)
   while wl_list_more_link(c, addr clients):
+    if not c.hideBorder and previousBorderWidth != activeConfig.borderWidth:
+      applyClientBorderWidth(c, previousBorderWidth, activeConfig.borderWidth, false, false)
     client_set_border_color(c, if c == focused_client: focuscolor
       elif c.isurgent != 0: urgentcolor else: bordercolor)
     c = wl_list_next_link(c)
@@ -622,7 +626,7 @@ proc reloadconfig(arg: ptr Arg) {.cdecl.} =
     closeWindowOverview()
     installConfig(candidate, compiled)
     activeConfigText = text
-    refreshConfigColors()
+    refreshConfigColors(previous.borderWidth)
     applyConfiguredOutputs(activeConfig)
     refreshZoneConfig(previous)
   except CatchableError as error:

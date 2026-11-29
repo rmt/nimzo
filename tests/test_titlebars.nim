@@ -15,6 +15,7 @@ var stackPeerPid: pid_t = -1
 var oldPixels: uint64
 var captureStarted: bool
 var stackCaptureStarted: bool
+var beforeBorderReload: wlr_box
 let runtimeDir = headlessRuntime("nimzo-titlebars-", 2)
 let testConfig = runtimeDir / "config"
 let baseConfig = """
@@ -22,6 +23,7 @@ sway_ipc_restricted off
 wayland_protocols_restricted off
 font pango:monospace 10
 titlebars on
+border_width 1
 client.focused #8b0000 #8b0000 #ffffff #8b0000 #8b0000 #c84040
 client.unfocused #500000 #500000 #dddddd #500000 #500000 #702020
 layout zones
@@ -429,9 +431,36 @@ proc checkStage(): bool =
     reloadconfig(nil)
   of 28:
     doAssert stackPicker == nil and not a.stackBadge.node.enabled
+    setClientFixedSize(b, 1)
+    beforeBorderReload = b.current
+    writeFile(testConfig, readFile(testConfig) & "\nborder_width 4\n")
+    reloadconfig(nil)
+  of 29:
+    doAssert b.current.width == beforeBorderReload.width + 6
+    doAssert b.current.height == beforeBorderReload.height + (if client_wants_titlebar(b): 3 else: 6)
+    doAssert b.scene_surface.node.x == 4 and b.border[2].width == 4
+    doAssert a.border[2].width == 4
+    setClientBorder(b, 0)
+    setfullscreen(a, 1)
+    writeFile(testConfig, readFile(testConfig) & "\nborder_width 2\n")
+    reloadconfig(nil)
+  of 30:
+    doAssert a.isfullscreen != 0 and a.bw == 0 and a.scene_surface.node.x == 0
+    doAssert b.hideBorder and b.scene_surface.node.x == 0 and not b.border[2].node.enabled
+    setClientBorder(b, 1)
+    setfullscreen(a, 0)
+  of 31:
+    doAssert a.scene_surface.node.x == 2 and a.border[2].width == 2
+    doAssert b.scene_surface.node.x == 2 and b.border[2].width == 2
+    writeFile(testConfig, readFile(testConfig) & "\nborder_width 0\n")
+    reloadconfig(nil)
+  of 32:
+    for c in [a, b]:
+      doAssert c.scene_surface.node.x == 0
+      for edge in c.border: doAssert not edge.node.enabled
     finishTestKeyboard()
     wl_display_terminate(dpy)
-    echo "PASS: titlebars, popup alignment, and hidden-window badge and picker"
+    echo "PASS: titlebars, runtime border widths, popup alignment, and hidden-window picker"
   else: discard
   true
 
@@ -445,7 +474,7 @@ proc tick(data: pointer): cint {.cdecl.} =
         else: echo name, " resize serial ", c.resize_serial, "; requested ", c.geom, "; committed ", c.current
       raise newException(ValueError, "titlebar test timed out at stage " & $stage)
     if checkStage(): inc stage
-    if stage <= 28: discard wl_event_source_timer_update(timer, 50)
+    if stage <= 32: discard wl_event_source_timer_update(timer, 50)
   except Exception as error:
     discard fprintf(stderr, "FAIL: %s\n", error.msg.cstring)
     exit(1)

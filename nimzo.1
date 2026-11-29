@@ -233,6 +233,11 @@ Fullscreen hides the frame without changing the window's titlebar choice.
 .Bd -literal -offset indent
 titlebars on
 .Ed
+.It Cm border_width Ar PIXELS
+Set the window border and titlebar highlight width in logical pixels.
+The default is 2. The allowed range is 0 through 8; 0 draws no border.
+Changes take effect on reload, including for existing windows.
+Fullscreen windows and windows with a per-window hidden border remain borderless.
 .It Cm window_stack_picker Ar on|off
 Show a titlebar badge and picker for covered windows.
 The default is
@@ -262,7 +267,8 @@ Shadows do not receive pointer input.
 The default is
 .Cm off .
 .It Cm window_rounded_corners Ar on|off
-Round normal windows with a visible Nimzo titlebar in a SceneFX build.
+Round only the top corners of a visible Nimzo titlebar in a SceneFX build.
+The window content and its border frame remain square, as do windows without a titlebar.
 The default is
 .Cm off .
 Both window settings take effect on reload and leave fullscreen windows unchanged.

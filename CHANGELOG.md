@@ -26,10 +26,12 @@
 * Add an optional `NIMZO_SCENEFX=1` build for SceneFX 0.5. The standard
   renderer remains the default.
 * Add opt-in overview-card shadows and rounded corners in SceneFX builds.
-* Add optional shadows for normal windows and rounded corners for windows
-  with Nimzo titlebars in SceneFX builds. Fullscreen windows are unchanged.
+* Add optional shadows for normal windows and rounding for the top corners of
+  visible Nimzo titlebars in SceneFX builds. Content and lower corners stay
+  square. Fullscreen windows are unchanged.
 * Draw titlebar border highlights around rounded corners instead of clipping
   a square highlight.
+* Add reloadable window border width. The default is two logical pixels.
 * Draw the straight sides of rounded window borders separately from the
   corner mask so they use normal output clipping at screen edges.
 

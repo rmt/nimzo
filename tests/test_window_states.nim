@@ -74,7 +74,7 @@ proc checkStage(): bool =
     chord(uint32(KEY_UP))
     doAssert a.ismaximized and a.isfloating == 1
     doAssert wlr_box_equal(addr a.geom, addr first.w)
-    doAssert a.showTitlebar and a.bw == borderpx
+    doAssert a.showTitlebar and a.bw == activeConfig.borderWidth
     request("state")
   of 2:
     if not replied("0 1"): return false
