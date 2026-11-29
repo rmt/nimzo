@@ -25,4 +25,5 @@ include titlebar_runtime
 include window_stack
 include window_overview
 include sway_ipc_compositor
+include performance_trace
 include compositor

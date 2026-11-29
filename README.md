@@ -133,6 +133,42 @@ direct VT session also needs access to input and display devices through
 logind or seatd. If you'd rather launch it from a display manager,
 `nimble installSystem` installs the Wayland session entry.
 
+## Measure focused and fullscreen updates
+
+Start Nimzo with `-P` and a path for the trace:
+
+```sh
+nimzo -P "$HOME/nimzo-perf.csv"
+```
+
+Run the same workload first in a focused window, then in fullscreen. Quit
+Nimzo normally or send it `SIGTERM`. Nimzo writes the CSV at shutdown and
+replaces any file at the specified path. It keeps the latest 32,768 events
+and reports how many it overwrote. Tracing is off unless you specify `-P`.
+
+On standard error, compare the count of `unchanged_geometry` events
+with the count of `surface_commit` events for each mode. The p50, p95, and
+p99 times show the cost of applying geometry when the outer window rectangle
+has not changed. The clip or other geometry inputs can still change. These
+counts cover native Wayland (XDG) toplevels, not Xwayland or subsurfaces.
+
+In the CSV:
+
+* Match `unchanged_geometry` to `surface_commit` by `client_id` and
+  `sequence`. The duration of `surface_commit` includes geometry work.
+  The `flags` bits are `1` for focused, `2` for fullscreen, and `4` for a
+  buffer attachment. A fullscreen sample can also be focused.
+* Match `frame_submit` to `present` or `present_fail` by `output_id` and
+  `sequence`. `frame_skip` did not submit an output commit, and `frame_fail`
+  records a failed frame attempt. Frame durations measure elapsed time in
+  Nimzo's output callback, not GPU execution time.
+* Compare successive `presentation_ns` values on the same output while the
+  client produces a steady stream of frames. `refresh_ns` is the backend's
+  predicted refresh interval when available. The `present` flags are
+  wlroots output flags; bit `8` means zero-copy. The output trace does not
+  identify which client buffer made it into a given frame. Use client-side
+  `wp_presentation` feedback for that measurement.
+
 ## See all windows on a workspace
 
 Add this binding to open or close the overview:

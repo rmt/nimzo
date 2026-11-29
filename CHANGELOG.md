@@ -21,6 +21,8 @@
   until the window reaches its destination and the client commits its redraw.
 * Add `window_animations off` to disable zone and overview animations.
   Animations are on by default. Changes take effect on reload.
+* Add `-P trace.csv` to measure output frames, presentation timing, and
+  unchanged geometry work on focused or fullscreen native Wayland commits.
 
 ## nimzo 0.9.3
 

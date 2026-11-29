@@ -11,6 +11,7 @@
 .Op Fl s Ar command
 .Op Fl c Ar config
 .Op Fl C
+.Op Fl P Ar trace.csv
 .Sh DESCRIPTION
 .Nm
 uses wlroots to provide a Wayland compositor with a zones layout.
@@ -30,6 +31,12 @@ Other policy and input settings remain in
 and require a rebuild.
 .Fl d
 turns on debug logging.
+.Fl P
+records a bounded performance trace of output frames and presentations,
+and native Wayland commits from focused or fullscreen windows.
+At shutdown, Nimzo replaces
+.Ar trace.csv
+with the retained events and writes a geometry timing summary to standard error.
 .Fl v
 prints the version.
 .Fl s

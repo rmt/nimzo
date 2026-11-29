@@ -18,11 +18,14 @@ proc acknowledgePresentedLock() =
   lock.acknowledged = true
   wlr_session_lock_v1_send_locked(lock.lock)
 
-proc presentLockFrame(listener: ptr wl_listener; data: pointer) {.cdecl.} =
-  if pendingLock() == nil: return
+proc presentOutputFrame(listener: ptr wl_listener; data: pointer) {.cdecl.} =
+  let lockPending = pendingLock() != nil
+  if not lockPending and not perfEnabled: return
   var m: ptr Monitor
   m = wl_container_of(listener, m, present)
   let event = cast[ptr wlr_output_event_present](data)
+  if perfEnabled: tracePresentation(m, event)
+  if not lockPending: return
   if m.lockFrame != LockFrameSubmitted or event.commit_seq != m.lockCommitSeq:
     return
   if event.presented:
@@ -371,6 +374,7 @@ proc checkidleinhibitor*(exclude: ptr wlr_surface) {.cdecl.} =
 
 proc cleanup*() {.cdecl.} =
   shuttingDown = true
+  finishPerfTrace()
   closeStackPicker()
   closeWindowOverview()
   stopSwayIpc()
@@ -554,15 +558,27 @@ proc handleXdgSurfaceCommit*(listener: ptr wl_listener; data: pointer) {.cdecl.}
   # An XDG client can acknowledge a configure without attaching a new
   # buffer. Keep the animated snapshot until the redraw is committed.
   const SurfaceCommitBuffer = 1'u32 shl 0 # WLR_SURFACE_STATE_BUFFER
-  let redraw = c.zoneMoveStart == 0 or
+  let bufferAttached = (c.zoneMoveStart != 0 or perfEnabled) and
     (client_surface(c).current.committed and SurfaceCommitBuffer) != 0
+  var traceFlags: uint32
+  var traceStart: int64
+  if perfEnabled and c.mon != nil and c.mon != addr(parkingMonitor) and
+      c.mon.wlr_output.enabled and client_surface(c).mapped and c.scene.node.enabled:
+    if c == focused_client: traceFlags = traceFlags or PerfFocused
+    if c.isfullscreen != 0: traceFlags = traceFlags or PerfFullscreen
+    if traceFlags != 0:
+      if bufferAttached: traceFlags = traceFlags or PerfBufferAttached
+      traceStart = perfNow()
+  let redraw = c.zoneMoveStart == 0 or bufferAttached
   if redraw and c.late_serial != 0 and c.surface.xdg.current.configure_serial >= c.late_serial:
     c.late_serial = 0
     if c.zoneMoveLanded and c.zoneMoveStart != 0: transactionschedule()
     discard wl_event_loop_add_idle(event_loop, refocuspointer, nil)
   transactioncommit(c, cint(redraw and c.resize_serial != 0 and
       c.surface.xdg.current.configure_serial >= c.resize_serial))
-  resize(c, c.geom, cint(client_places_manually(c) and c.isfullscreen == 0))
+  resizeClient(c, c.geom, cint(client_places_manually(c) and c.isfullscreen == 0),
+    false, traceFlags)
+  if traceFlags != 0: traceSurface(PerfSurface, c, traceStart, traceFlags)
 
 proc commitpopup*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   var surface: ptr wlr_surface = cast[ptr wlr_surface](data)
@@ -710,6 +726,7 @@ proc createmon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   wlr_output.data = cast[pointer](m)
   wlrForeignToplevelOutputAdd(wlr_output)
   m.wlr_output = wlr_output
+  if perfEnabled: traceOutput(m)
   i = 0
   while i < csize_t(LENGTH(m.layers)):
     wl_list_init(addr(m.layers[i]))
@@ -733,7 +750,7 @@ proc createmon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
       break
     r = cast[ptr MonitorRule](cast[uint](r) + cast[uint](sizeof(MonitorRule)))
   LISTEN(addr(wlr_output.events.frame), addr(m.frame), rendermon)
-  LISTEN(addr(wlr_output.events.present), addr(m.present), presentLockFrame)
+  LISTEN(addr(wlr_output.events.present), addr(m.present), presentOutputFrame)
   LISTEN(addr(wlr_output.events.destroy), addr(m.destroy), cleanupmon)
   LISTEN(addr(wlr_output.events.request_state), addr(m.request_state),
          requestmonstate)
@@ -1879,6 +1896,12 @@ proc refocuspointer*(data: pointer) {.cdecl.} =
 proc rendermon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   var m: ptr Monitor
   m = wl_container_of(listener, m, frame)
+  let tracing = perfEnabled
+  let traceStart = if tracing: perfNow() else: 0'i64
+  let tracePrevious = if tracing: m.wlr_output.commit_seq else: 0'u32
+  var traceFailed = false
+  defer:
+    if tracing: traceFrame(m, traceStart, tracePrevious, traceFailed)
   animateZoneMoves(m)
   # Request another frame after this commit, even if rounding left the scene
   # unchanged. The animation clock must not depend on scene damage.
@@ -1892,17 +1915,19 @@ proc rendermon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
     defer: wlr_output_state_finish(addr state)
     if not wlr_scene_output_build_state(m.scene_output, addr state, nil) or
         state.buffer == nil:
+      traceFailed = true
       wlr_output_schedule_frame(m.wlr_output)
       return
     m.lockCommitSeq = m.wlr_output.commit_seq + 1'u32
     m.lockFrame = LockFrameSubmitted
     if not wlr_output_commit_state(m.wlr_output, addr state):
+      traceFailed = true
       m.lockFrame = LockFrameNeeded
       wlr_output_schedule_frame(m.wlr_output)
       return
   else:
     if not wlr_scene_output_needs_frame(m.scene_output): return
-    discard wlr_scene_output_commit(m.scene_output, nil)
+    traceFailed = not wlr_scene_output_commit(m.scene_output, nil)
   var now: timespec
   discard clock_gettime(CLOCK_MONOTONIC, addr(now))
   wlr_scene_output_send_frame_done(m.scene_output, addr(now))
@@ -1928,7 +1953,8 @@ proc requestmonstate*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
   dec outputLayoutUpdates
   updatemons(nil, nil)
 
-proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool) =
+proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool;
+    traceFlags: uint32) =
   var bbox: ptr wlr_box
   var serial: uint32
   if c.mon == nil or not client_surface(c).mapped:
@@ -1958,8 +1984,15 @@ proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool
   if interact != 0 or
       (c.resize_serial == 0 and wlr_box_equal(addr(c.geom), addr(c.current))):
     let movedStackMember = interact != 0 and not wlr_box_equal(addr c.current, addr c.geom)
+    let traceGeometry = traceFlags != 0 and c.resize_serial == 0 and
+      c.snapshot == nil and not movedStackMember
     c.resize_serial = 0
-    applygeom(c)
+    if traceGeometry:
+      let start = perfNow()
+      applygeom(c)
+      traceSurface(PerfGeometry, c, start, traceFlags)
+    else:
+      applygeom(c)
     if movedStackMember: refreshWindowStacks()
     return
   if c.resize_serial != 0:
@@ -2887,9 +2920,10 @@ proc main*(argc: cint; argv: ptr cstring): cint {.cdecl.} =
   var startup_cmd: cstring = nil
   var c: cint
   var requestedConfig: string
+  var requestedTrace: string
   var validateConfig = false
   while true:
-    c = getopt(argc, argv, "s:c:Chdv")
+    c = getopt(argc, argv, "s:c:P:Chdv")
     if c == -1:
       break
     if c == cint(ord('s')):
@@ -2898,14 +2932,16 @@ proc main*(argc: cint; argv: ptr cstring): cint {.cdecl.} =
       requestedConfig = $optarg
     elif c == cint(ord('C')):
       validateConfig = true
+    elif c == cint(ord('P')):
+      requestedTrace = $optarg
     elif c == cint(ord('d')):
       log_level = WLR_DEBUG
     elif c == cint(ord('v')):
       die("nimzo " & VERSION)
     else:
-      die("Usage: %s [-v] [-d] [-c config] [-C] [-s startup command]", argv[0])
+      die("Usage: %s [-v] [-d] [-c config] [-C] [-P trace.csv] [-s startup command]", argv[0])
   if optind < argc:
-    die("Usage: %s [-v] [-d] [-c config] [-C] [-s startup command]", argv[0])
+    die("Usage: %s [-v] [-d] [-c config] [-C] [-P trace.csv] [-s startup command]", argv[0])
   try:
     loadInitialConfig(requestedConfig, validateConfig)
   except CatchableError as error:
@@ -2916,6 +2952,7 @@ proc main*(argc: cint; argv: ptr cstring): cint {.cdecl.} =
     return EXIT_SUCCESS
   if c_getenv("XDG_RUNTIME_DIR") == nil:
     die("XDG_RUNTIME_DIR must be set")
+  startPerfTrace(requestedTrace)
   setup()
   run(startup_cmd)
   cleanup()

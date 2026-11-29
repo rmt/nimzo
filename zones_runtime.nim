@@ -80,7 +80,8 @@ proc centerInArea(c: ptr Client; area: ZoneBox): ZoneBox {.inline.} =
     return
   ZoneBox(x: x.int32, y: y.int32, width: width.int32, height: height.int32)
 
-proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool)
+proc resizeClient(c: ptr Client; geo: wlr_box; interact: cint; animateZone: bool;
+    traceFlags: uint32 = 0)
 
 proc resizeZoneClient(c: ptr Client; placement: ZoneBox; animate = false) {.inline.} =
   if c == nil or not zoneBoxValid(placement) or c.mon == nil or
