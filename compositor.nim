@@ -1936,7 +1936,7 @@ proc rendermon*(listener: ptr wl_listener; data: pointer) {.cdecl.} =
       return
   else:
     if not wlr_scene_output_needs_frame(m.scene_output): return
-    traceFailed = not wlr_scene_output_commit(m.scene_output, nil)
+    traceFailed = not commitDesktopFrame(m)
   var now: timespec
   discard clock_gettime(CLOCK_MONOTONIC, addr(now))
   wlr_scene_output_send_frame_done(m.scene_output, addr(now))
@@ -2211,6 +2211,8 @@ proc setup*() {.cdecl.} =
   discard wlr_single_pixel_buffer_manager_v1_create(dpy)
   discard wlr_fractional_scale_manager_v1_create(dpy, 1)
   discard wlr_presentation_create(dpy, backend, 2)
+  tearingControl = wlr_tearing_control_manager_v1_create(dpy, 1)
+  if tearingControl == nil: die("couldn't create tearing-control manager")
   discard wlr_alpha_modifier_v1_create(dpy)
   activation = wlr_xdg_activation_v1_create(dpy)
   wl_signal_add(addr(activation.events.request_activate), addr(request_activate))

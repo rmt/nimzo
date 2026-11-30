@@ -72,6 +72,7 @@ type
     borderWidth*: uint32
     windowStackPicker*: bool
     windowAnimations*: bool
+    allowTearing*: bool
     overviewShadows*, overviewRoundedCorners*: bool
     windowShadows*, windowRoundedCorners*: bool
     swayIpcRestricted*, waylandProtocolsRestricted*: bool
@@ -599,6 +600,7 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
         result.borderWidth = uint32(width)
       of "titlebars", "window_stack_picker", "window_animations",
           "overview_shadows", "overview_rounded_corners",
+          "allow_tearing",
           "window_shadows", "window_rounded_corners",
           "sway_ipc_restricted", "wayland_protocols_restricted":
         let values = words(remainder)
@@ -609,6 +611,7 @@ proc parseConfig*(text: string; path = "<config>"): RuntimeConfig =
         of "titlebars": result.titlebars = enabled
         of "window_stack_picker": result.windowStackPicker = enabled
         of "window_animations": result.windowAnimations = enabled
+        of "allow_tearing": result.allowTearing = enabled
         of "overview_shadows": result.overviewShadows = enabled
         of "overview_rounded_corners": result.overviewRoundedCorners = enabled
         of "window_shadows": result.windowShadows = enabled

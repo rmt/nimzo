@@ -194,6 +194,17 @@ Compare frame callback p95 and p99, presentation gaps while the client
 updates continuously, and the fullscreen zero-copy rate. Also check capture,
 session lock, and output reconnect on the SceneFX build.
 
+## Allow tearing in fullscreen
+
+Set `allow_tearing on` in the Nimzo config and reload. Enable tearing in
+the game or app as well. Nimzo requests asynchronous page flips only for
+the focused fullscreen window on a DRM output, and only if the client
+requests them through Wayland tearing control. If the driver rejects the
+request, Nimzo submits the same frame with synchronization.
+
+The default is `off`. Windowed apps, nested sessions, and the lock screen
+stay synchronized.
+
 ## See all windows on a workspace
 
 Add this binding to open or close the overview:

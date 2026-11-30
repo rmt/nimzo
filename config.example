@@ -41,6 +41,8 @@ border_width 2
 window_stack_picker off
 # Set to off to skip zone moves and overview animations, not the actions.
 window_animations on
+# Allow client-requested tearing for focused fullscreen windows on DRM.
+allow_tearing off
 # Optional overview-card effects. Requires a SceneFX build.
 overview_shadows off
 overview_rounded_corners off

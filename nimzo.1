@@ -251,6 +251,14 @@ Set this to
 .Cm off
 to skip the animations without disabling those actions.
 Changes take effect on reload.
+.It Cm allow_tearing Ar on|off
+Allow asynchronous page flips on DRM outputs for a focused fullscreen
+window that requests them through Wayland tearing control.
+The default is
+.Cm off .
+Changes take effect on reload.
+If the output rejects the request, Nimzo presents the frame with synchronization.
+Windowed apps, nested sessions, and the lock screen stay synchronized.
 .It Cm overview_shadows Ar on|off
 Draw drop shadows behind window overview cards in a SceneFX build.
 The default is
