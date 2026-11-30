@@ -25,6 +25,7 @@ Install Xwayland for the X11 client tests. Also run `NIMZO_XWAYLAND=0 nimble tes
 in a separate clean source tree when changing native code. The tests do not
 need a desktop or physical monitors. `nimble testWaybar` also needs Python 3
 and a real Waybar executable. Use `WAYBAR=/path/to/waybar` to select it.
+Both test tasks build with stock wlroots for Pixman support.
 
 The build accepts `PKG_CONFIG`, `WLR_INCS`, `WLR_LIBS`, `CPPFLAGS`, `CFLAGS`,
 `LDFLAGS`, and `LIBS`. Use `WAYLAND_SCANNER` and `WAYLAND_PROTOCOLS` to select
@@ -92,7 +93,7 @@ work="$(mktemp -d)"
 cp "$futhark/futhark/opir.nim" "$futhark/futhark/libclang.nim" "$work/"
 patch -d "$work" -p1 < tools/opir-clang23.patch
 nim c -d:release --passL:-lclang -o:"$work/opir" "$work/opir.nim"
-PATH="$work:$PATH" nim c -d:opirRebuild --maxLoopIterationsVM:1000000000 \
+PATH="$work:$PATH" NIMZO_SCENEFX=0 nim c -d:opirRebuild --maxLoopIterationsVM:1000000000 \
   --path:"$futhark" -o:"$work/generate" tools/generate_bindings.nim
 ```
 

@@ -1,4 +1,4 @@
-version = "0.9.3"
+version = "0.9.4"
 author = "nimzo contributors"
 description = "A Wayland compositor built with Nim and wlroots 0.20"
 license = "GPL-3.0-or-later"
@@ -17,6 +17,7 @@ proc temporaryDirectory(): string =
   response.output.strip
 
 task test, "Run parser, geometry, IPC, and headless real-client tests":
+  putEnv("NIMZO_SCENEFX", "0") # Headless tests use Pixman.
   let work = temporaryDirectory()
   try:
     for name in ["runtime_config", "zones_geometry", "sway_ipc"]:
@@ -39,6 +40,7 @@ task test, "Run parser, geometry, IPC, and headless real-client tests":
     rmDir(work)
 
 task testWaybar, "Run a real Waybar against private headless outputs":
+  putEnv("NIMZO_SCENEFX", "0") # The Waybar test uses a headless output.
   let work = temporaryDirectory()
   try:
     compileProgram(buildRoot / "nimzo.nim", work / "nimzo")

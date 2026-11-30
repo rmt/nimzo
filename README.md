@@ -89,18 +89,17 @@ DESTDIR=/tmp/nimzo-package PREFIX=/usr nimble installSystem
 If you're packaging nimzo, `nimble dist` builds a source tarball with all
 license notices from a clean checkout.
 
-### Optional SceneFX build
+### SceneFX and stock wlroots builds
 
-Install SceneFX 0.5 development files (`scenefx` on Arch Linux). Build a
-separate executable so that you can keep the standard build:
+The default build requires SceneFX 0.5 development files (`scenefx` on Arch
+Linux). It uses the SceneFX EGL/GLES renderer and requires a DRM render
+device. Visual effects remain off unless enabled in the configuration.
+
+To build without SceneFX, for example to run with Pixman:
 
 ```sh
-NIMZO_SCENEFX=1 nim c -o:nimzo-fx nimzo.nim
+NIMZO_SCENEFX=0 nimble build
 ```
-
-This experimental build uses the SceneFX scene and EGL/GLES renderer.
-Effects are off by default. The build requires a DRM render device and
-does not fall back to Pixman. The standard build has no SceneFX dependency.
 
 ### Build in an Arch Linux container
 
@@ -187,7 +186,7 @@ mode, configuration, and workload. Keep the baseline CSV and write the new
 trace to a different path:
 
 ```sh
-./nimzo-fx -P "$HOME/nimzo-perf-scenefx.csv"
+./nimzo -P "$HOME/nimzo-perf-scenefx.csv"
 ```
 
 Compare frame callback p95 and p99, presentation gaps while the client

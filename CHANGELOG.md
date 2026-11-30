@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## nimzo 0.9.4
+
 * Build the staged install tree and Arch packages in `Dockerfile.archlinux`.
 * Add an AUR package recipe for the tagged release. It accepts system Nim or
   a compiler selected with choosenim and checks the version before compiling.
@@ -23,8 +25,8 @@
   Animations are on by default. Changes take effect on reload.
 * Add `-P trace.csv` to measure output frames, presentation timing, and
   unchanged geometry work on focused or fullscreen native Wayland commits.
-* Add an optional `NIMZO_SCENEFX=1` build for SceneFX 0.5. The standard
-  renderer remains the default.
+* Build with SceneFX 0.5 by default. Set `NIMZO_SCENEFX=0` to build with
+  stock wlroots. Visual effects remain opt-in.
 * Add opt-in overview-card shadows and rounded corners in SceneFX builds.
 * Add optional shadows for normal windows and rounding for the top corners of
   visible Nimzo titlebars in SceneFX builds. Content and lower corners stay

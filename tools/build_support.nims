@@ -38,7 +38,7 @@ proc generateProtocols() =
     let directory = if spec.vendored: buildRoot / "protocols" else: systemProtocols
     generateProtocol(spec.mode, directory / spec.source, buildRoot / spec.target)
 
-proc sceneFxBuild(): bool = getEnv("NIMZO_SCENEFX") == "1"
+proc sceneFxBuild(): bool = getEnv("NIMZO_SCENEFX", "1") != "0"
 
 proc nativeFlags(): tuple[cflags, libs: string] =
   let xwayland = getEnv("NIMZO_XWAYLAND", "1") != "0"

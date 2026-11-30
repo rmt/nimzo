@@ -2,7 +2,7 @@ FROM docker.io/library/archlinux:base AS build
 
 RUN pacman -Syu --noconfirm --needed \
     base-devel cairo glib2 glibc harfbuzz libinput libxcb libxkbcommon \
-    mesa nim pango pcre wayland wayland-protocols wlroots0.20 xcb-util-wm
+    mesa nim pango pcre scenefx wayland wayland-protocols wlroots0.20 xcb-util-wm
 
 WORKDIR /src
 COPY . .

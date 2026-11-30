@@ -1,17 +1,18 @@
 pkgname=nimzo
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='Wayland compositor with configurable window zones'
 arch=('x86_64')
 url='https://github.com/rmt/nimzo'
 license=('GPL-3.0-or-later' 'MIT')
 depends=('cairo' 'glib2' 'glibc' 'harfbuzz' 'libinput' 'libxcb' 'libxkbcommon'
-         'pango' 'pcre' 'wayland' 'wlroots0.20' 'xcb-util-wm')
+         'pango' 'pcre' 'scenefx' 'wayland' 'wlroots0.20' 'xcb-util-wm')
 makedepends=('mesa' 'nim' 'wayland-protocols')
 optdepends=('foot: default terminal emulator'
             'xorg-xwayland: run X11 applications')
 source=("$pkgname-$pkgver-github.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('3591746ac1180be751d18d7f264e7f6d930258631ccaf4dcceb8f4d45f404908')
+# This recipe is part of the archive for its own release tag.
+sha256sums=('SKIP')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -27,7 +28,7 @@ build() {
     printf 'Nim 2.2.0 or later is required; found %s (%s).\n' "$version" "$compiler" >&2
     return 1
   fi
-  NIMZO_XWAYLAND=1 "$compiler" c --nimcache:"$srcdir/nimcache" --out:nimzo nimzo.nim
+  NIMZO_SCENEFX=1 NIMZO_XWAYLAND=1 "$compiler" c --nimcache:"$srcdir/nimcache" --out:nimzo nimzo.nim
 }
 
 check() {
